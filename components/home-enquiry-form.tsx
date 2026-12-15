@@ -1,7 +1,7 @@
 "use client";
 
 import { SiteIcon } from "@/components/site-icon";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site-config";
 
 const courses = [
@@ -24,6 +24,12 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
   const [studentPhone, setStudentPhone] = useState("");
   const [guardianPhone, setGuardianPhone] = useState("");
   const underEighteen = age !== "" && Number(age) < 18;
+
+  useEffect(() => {
+    if (!message || messageType !== "success") return;
+    const timeout = window.setTimeout(() => setMessage(""), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [message, messageType]);
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -25,8 +25,8 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
   }, []);
 
   useEffect(() => {
-    if (!message || messageType !== "error") return;
-    const timeout = window.setTimeout(() => setMessage(""), 5000);
+    if (!message) return;
+    const timeout = window.setTimeout(() => setMessage(""), messageType === "success" ? 2000 : 5000);
     return () => window.clearTimeout(timeout);
   }, [message, messageType]);
 
@@ -88,8 +88,8 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
   const [formKey, setFormKey] = useState(0);
 
   useEffect(() => {
-    if (!message || messageType !== "error") return;
-    const timeout = window.setTimeout(() => setMessage(""), 5000);
+    if (!message) return;
+    const timeout = window.setTimeout(() => setMessage(""), messageType === "success" ? 2000 : 5000);
     return () => window.clearTimeout(timeout);
   }, [message, messageType]);
 

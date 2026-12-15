@@ -35,17 +35,28 @@ const optionalColumns = [
   "state",
 ] as const;
 
-export function getEnquiryWriteClient(): SupabaseClient | null {
+function createSupabaseServerClient(key?: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  )?.trim();
-  if (!url || !key) return null;
-  return createClient(url, key, {
+  const trimmedKey = key?.trim();
+  if (!url || !trimmedKey) return null;
+  return createClient(url, trimmedKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+}
+
+export function getEnquiryWriteClient(): SupabaseClient | null {
+  return (
+    createSupabaseServerClient(process.env.SUPABASE_SERVICE_ROLE_KEY) ||
+    createSupabaseServerClient(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) ||
+    createSupabaseServerClient(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  );
+}
+
+export function getEnquiryPublicClient(): SupabaseClient | null {
+  return (
+    createSupabaseServerClient(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) ||
+    createSupabaseServerClient(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  );
 }
 
 function appendExtraDetails(baseMessage: string | null, extras: string[]) {
@@ -74,11 +85,7 @@ function collectDroppedNotes(payload: Record<string, unknown>, dropped: Set<stri
   return notes;
 }
 
-/**
- * Inserts an enquiry row into Supabase and falls back gracefully if an older
- * database instance has not yet run optional column or constraint migrations.
- */
-export async function insertEnquiryRecord(client: SupabaseClient, payload: EnquiryInsertPayload) {
+async function insertWithSchemaFallback(client: SupabaseClient, payload: EnquiryInsertPayload) {
   const record: Record<string, unknown> = { ...payload };
   const dropped = new Set<string>();
 
@@ -125,4 +132,25 @@ export async function insertEnquiryRecord(client: SupabaseClient, payload: Enqui
   }
 
   return { error: { message: "Enquiry insert exceeded retry attempts.", code: "RETRY_LIMIT" } };
+}
+
+/**
+ * Inserts an enquiry row into Supabase. Tries the primary client first and,
+ * if `service_role` lacks table `INSERT` privileges (`42501`), falls back to
+ * the public/anon client (which has `Allow public enquiry submissions` RLS),
+ * while also adapting if newer optional columns are not yet migrated.
+ */
+export async function insertEnquiryRecord(
+  client: SupabaseClient,
+  payload: EnquiryInsertPayload,
+  fallbackClient: SupabaseClient | null = getEnquiryPublicClient(),
+) {
+  const primary = await insertWithSchemaFallback(client, payload);
+  if (!primary.error) return primary;
+
+  if (primary.error.code === "42501" && fallbackClient && fallbackClient !== client) {
+    return insertWithSchemaFallback(fallbackClient, payload);
+  }
+
+  return primary;
 }

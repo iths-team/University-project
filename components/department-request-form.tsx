@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { SiteIcon } from "@/components/site-icon";
 import { siteConfig } from "@/lib/site-config";
 
@@ -13,6 +13,12 @@ export function DepartmentRequestForm({ course, levels, campuses }: Props) {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const isMinor = age !== "" && Number(age) < 18;
+
+  useEffect(() => {
+    if (!message || messageType !== "success") return;
+    const timeout = window.setTimeout(() => setMessage(""), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [message, messageType]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
