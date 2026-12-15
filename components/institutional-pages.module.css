@@ -106,7 +106,7 @@
 .newPartnersSection { margin-block:0; background:#f2f4f8; }
 .newPartnersSection .partnerCard { border-color:#dce8f2; }
 .newPartnersSection .partnerInfo { padding:24px; }
-.newPartnerMeta { display:flex; min-height:48px; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+.newPartnerMeta { display:flex; flex-wrap:wrap; min-height:48px; align-items:center; justify-content:space-between; gap:10px 14px; margin-bottom:16px; }
 .newPartnerLogo { width:auto; max-width:132px; height:48px; object-fit:contain; object-position:left center; }
 .newPartnersSection .partnerCity { position:static; max-width:none; margin:0; padding:6px 10px; border:0; background:#eef2f7; color:#52647c; box-shadow:none; }
 .newPartnersSection .partnerInfo { background:#fff; }

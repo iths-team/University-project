@@ -158,7 +158,7 @@
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap::after) { display: none !important; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-profile-photo) { position: relative; z-index: 2; width: 100%; height: 100%; padding: 0; object-fit: contain; object-position: center bottom; transition: transform .42s cubic-bezier(.2,.8,.2,1); }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card:hover .leadership-profile-photo) { transform: none; }
-.aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { position: absolute; z-index: 5; top: 24px; left: 28px; min-height: 0; padding: 0; pointer-events: none; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { position: absolute; z-index: 5; top: 24px; right: 28px; left: 28px; min-height: 0; padding: 0; pointer-events: none; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-summary) { max-width: 365px; margin: 13px 0 0; color: #e1ebf7; font-size: 13px; line-height: 1.45; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-message-link) { display: inline-flex; align-items: center; gap: 8px; margin-top: 9px; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; pointer-events: auto; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-message-link span) { color: #ff5268; }
@@ -184,6 +184,12 @@
 }
 .aboutShell :global(.page-related h2) { margin-bottom: 18px; font-size: 25px; }
 
+@media (max-width: 850px) {
+  .founderMessagePage :global(.leader-message) { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+  .founderMessagePage :global(.leader-message > img) { width: 100%; max-width: none; height: 340px; min-height: 0; justify-self: center; }
+  .founderMessagePage :global(.leader-message > div) { padding: 28px; }
+}
+
 @media (max-width: 760px) {
   .aboutShell :global(.page-banner) { min-height: 520px; margin-bottom:0; padding: 0; border:0; outline:0; box-shadow:none; background-position: center, 65% center; }
   .aboutShell :global(.page-banner)::before,.aboutShell :global(.page-banner)::after { display:none; }
@@ -197,7 +203,7 @@
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card) { width: 100%; max-width: 440px; height: 580px; min-height: 580px; justify-self: center; }
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap) { height: 454px; min-height: 454px; }
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-profile-photo) { padding: 0; }
-  .aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { top: 24px; left: 22px; }
+  .aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { top: 24px; right: 22px; left: 22px; }
   .aboutShell :global(.page-banner-inner) { width: calc(100% - 40px); }
   .aboutShell :global(.page-banner-copy) { padding: 48px 0 76px; }
   .aboutShell :global(.page-banner)::before { height: 46px; }
@@ -259,6 +265,12 @@
 .founderMessagePage :global(.page-article > .text-link:hover span) { transform: translateX(3px); }
 .founderMessagePage :global(.page-related .related-links a) { background: #f2f5f9; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
 .founderMessagePage :global(.page-related .related-links a:hover) { transform: translateY(-2px); border-color: #cbd7e6; background: #eaf0f7; }
+
+@media (max-width: 850px) {
+  .founderMessagePage :global(.leader-message) { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+  .founderMessagePage :global(.leader-message > img) { width: 100%; max-width: none; height: 340px; min-height: 0; justify-self: center; }
+  .founderMessagePage :global(.leader-message > div) { padding: 28px; }
+}
 
 @media (max-width: 760px) {
   .founderMessagePage :global(.page-banner) { min-height: 520px; margin-bottom:0; padding: 0; border:0; outline:0; box-shadow:none; background-image: linear-gradient(90deg, #10063ff5 0%, #10063fe8 48%, #1027489c 100%), url("/images/founder-director-hero.png"); background-position: center, 58% center; }
@@ -373,6 +385,12 @@
 .partnerGrid h3 { color: #101c34; }
 .partnerGrid p { color: #718096; }
 
+@media (max-width: 850px) {
+  .founderMessagePage :global(.leader-message) { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+  .founderMessagePage :global(.leader-message > img) { width: 100%; max-width: none; height: 340px; min-height: 0; justify-self: center; }
+  .founderMessagePage :global(.leader-message > div) { padding: 28px; }
+}
+
 @media (max-width: 760px) {
   .hero { min-height: 0; grid-template-columns: minmax(0, 1fr); }
   .heroCopy { grid-column: 1; grid-row: 1; justify-self: stretch; width: calc(100% - 40px); margin-inline: auto; padding: 50px 0 36px; }
@@ -425,6 +443,12 @@
 .hero.consistentHero .heroCopy h1::after { display: block; width: 88px; height: 5px; margin-top: 24px; border-radius: 3px; background: #d8202f; content: ""; }
 .hero.consistentHero .heroCopy > p:last-child { max-width: 730px; margin-top: 18px; color: #d7e1ed; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; }
 .hero.approvalsHero .heroImage::after { background: linear-gradient(90deg, #10063f99 0%, #10063f55 38%, #10063f12 72%, transparent 100%); }
+
+@media (max-width: 850px) {
+  .founderMessagePage :global(.leader-message) { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+  .founderMessagePage :global(.leader-message > img) { width: 100%; max-width: none; height: 340px; min-height: 0; justify-self: center; }
+  .founderMessagePage :global(.leader-message > div) { padding: 28px; }
+}
 
 @media (max-width: 760px) {
   .hero.consistentHero { min-height: 520px; margin-bottom:0; border:0; outline:0; box-shadow:none; }

@@ -97,6 +97,7 @@ export function ApplyLandingPage() {
   const [programme, setProgramme] = useState("");
   const [course, setCourse] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const [submittedState, setSubmittedState] = useState<{ reference: string; underEighteenStudent: boolean } | null>(null);
   const [formMessage, setFormMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
@@ -151,7 +152,7 @@ export function ApplyLandingPage() {
 
     try {
       const response = await fetch("/api/applications", { method: "POST", body: data });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your application. Please try again.");
       setSubmittedState({ reference: result.reference, underEighteenStudent: Boolean(result.underEighteenStudent) });
       form.reset();
@@ -162,6 +163,7 @@ export function ApplyLandingPage() {
       setCampus("");
       setProgramme("");
       setCourse("");
+      setFormKey(current => current + 1);
     } catch (error) {
       setFormMessage(error instanceof Error ? error.message : "We could not save your application. Please try again.");
     } finally {
@@ -249,7 +251,7 @@ export function ApplyLandingPage() {
               <p>It takes a few minutes.</p>
             </div>
 
-            <form ref={formRef} className={styles.form} id="application-form" onSubmit={submitApplication}>
+            <form key={formKey} ref={formRef} className={styles.form} id="application-form" onSubmit={submitApplication}>
               <fieldset className={styles.fieldset}>
                 <legend>Who is filling in this form? <span>*</span></legend>
                 <div className={styles.roleOptions}>

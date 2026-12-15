@@ -18,6 +18,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const [age, setAge] = useState("");
   const [role, setRole] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
@@ -41,7 +42,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), formType: "admissions", topic: variant === "home" ? "homepage-enquiry" : "enquire-page" }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
       setMessageType("success");
       setMessage("Thank you. Your enquiry has been sent.");
@@ -50,6 +51,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       setRole("");
       setStudentPhone("");
       setGuardianPhone("");
+      setFormKey(current => current + 1);
     } catch (error) {
       setMessageType("error");
       setMessage(error instanceof Error ? error.message : "We could not save your enquiry. Please try again.");
@@ -58,7 +60,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
     }
   }
 
-  return <form className="home-enquiry-card" id={variant === "home" ? "home-enquiry" : "enquiry-form"} onSubmit={submitEnquiry}>
+  return <form key={formKey} className="home-enquiry-card" id={variant === "home" ? "home-enquiry" : "enquiry-form"} onSubmit={submitEnquiry}>
     <div className="home-enquiry-head">
       <h2>{variant === "enquire" ? "Share your question" : "Ask an admissions counsellor"}</h2>
       {variant === "home" ? <p>Tell us what you would like to study. A counsellor will call you back.</p> : <p>Call or WhatsApp <a href={`https://wa.me/${siteConfig.admissionsPhone.replaceAll(" ", "").replace("+", "")}`}>{siteConfig.admissionsPhone}</a> · Email <a href={`mailto:${siteConfig.admissionsEmail}`}>{siteConfig.admissionsEmail}</a></p>}

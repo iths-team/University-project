@@ -565,3 +565,23 @@
     padding: 22px;
   }
 }
+
+@media (max-width: 560px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  .registration {
+    padding: 22px 16px 40px;
+  }
+  .form {
+    padding: 18px 16px;
+  }
+  .tableWrap th,
+  .tableWrap td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .tableWrap tbody th {
+    width: auto;
+  }
+}

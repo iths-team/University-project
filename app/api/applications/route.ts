@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { sendAdmissionsNotification } from "@/lib/email-notifications";
+import { insertEnquiryRecord } from "@/lib/supabase/enquiries";
 
 export const runtime = "nodejs";
 
@@ -43,16 +44,16 @@ const campusLabels: Record<string, string> = {
 };
 
 function getAdminClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   return url && key
     ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
     : null;
 }
 
 function getPublicClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)?.trim();
   return url && key
     ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
     : null;
@@ -177,7 +178,7 @@ export async function POST(request: Request) {
       ...(parentUnderEighteen ? [`Direct child contact consent: ${childConsent ? "Yes" : "No"}`] : []),
     ].join(" | ");
 
-    const { error: enquiryError } = await fallbackClient.from("enquiries").insert({
+    const { error: enquiryError } = await insertEnquiryRecord(fallbackClient, {
       form_type: "admissions",
       full_name: name,
       phone,

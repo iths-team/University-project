@@ -16,6 +16,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const [topic, setTopic] = useState("admissions");
 
   useEffect(() => {
@@ -24,11 +25,8 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
   }, []);
 
   useEffect(() => {
-    if (!message) return;
-    const timeout = window.setTimeout(() => {
-      if (messageType === "success") window.location.reload();
-      else setMessage("");
-    }, 2000);
+    if (!message || messageType !== "error") return;
+    const timeout = window.setTimeout(() => setMessage(""), 5000);
     return () => window.clearTimeout(timeout);
   }, [message, messageType]);
 
@@ -45,11 +43,12 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, formType: variant, topic: values.topic || topic }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
       setMessageType("success");
       setMessage(variant === "contact" ? "Thank you. Your message has been sent to ITHS." : "Thank you. Your enquiry has been sent.");
       form.reset();
+      setFormKey(current => current + 1);
     } catch (error) {
       setMessageType("error");
       setMessage(error instanceof Error ? error.message : "We could not save your enquiry. Please try again.");
@@ -58,7 +57,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
     }
   }
 
-  if (variant === "contact") return <form className="enquiry-form admission-enquiry-form contact-message-form" onSubmit={handleSubmit}>
+  if (variant === "contact") return <form key={formKey} className="enquiry-form admission-enquiry-form contact-message-form" onSubmit={handleSubmit}>
     <label><span>Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter Your Name" required /></label>
     <label><span>Phone number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="10-digit mobile number" required /></label>
     <label><span>Email address <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
@@ -69,7 +68,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
   </form>;
 
-  return <form className="enquiry-form admission-enquiry-form" onSubmit={handleSubmit}>
+  return <form key={formKey} className="enquiry-form admission-enquiry-form" onSubmit={handleSubmit}>
     <label><span>Full Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter your full name" required /></label>
     <label><span>Email Address <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="Enter your email address" required /></label>
     <label><span>Phone Number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="10-digit mobile number" required /></label>
@@ -86,13 +85,11 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
 
   useEffect(() => {
-    if (!message) return;
-    const timeout = window.setTimeout(() => {
-      if (messageType === "success") window.location.reload();
-      else setMessage("");
-    }, 2000);
+    if (!message || messageType !== "error") return;
+    const timeout = window.setTimeout(() => setMessage(""), 5000);
     return () => window.clearTimeout(timeout);
   }, [message, messageType]);
 
@@ -108,11 +105,12 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), formType: "admissions", topic: campaign ? "campaign" : compact ? "course-callback" : undefined }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
       setMessageType("success");
       setMessage("Thank you. Your enquiry has been sent.");
       form.reset();
+      setFormKey(current => current + 1);
     } catch (error) {
       setMessageType("error");
       setMessage(error instanceof Error ? error.message : "We could not save your enquiry. Please try again.");
@@ -121,7 +119,7 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
     }
   }
 
-  if (campaign) return <form className="enquiry-card enquiry-card-course enquiry-card-campaign" onSubmit={handleSubmit}>
+  if (campaign) return <form key={formKey} className="enquiry-card enquiry-card-course enquiry-card-campaign" onSubmit={handleSubmit}>
     <h2>2026 Admissions Open - Limited Seats</h2>
     <label><span>Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter Your Name" required /></label>
     <label><span>Mobile Number <b>*</b></span><div className="campaign-phone"><input name="phone" type="tel" autoComplete="tel-national" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="Enter Your Number" required /><span aria-hidden="true"><SiteIcon name="phone" /></span></div></label>
@@ -136,7 +134,7 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
     <a className="enquiry-call" href="tel:+917696614978">Or call: +91 76966 14978</a>
   </form>;
 
-  return <form className={compact ? "enquiry-card enquiry-card-course" : "enquiry-form"} onSubmit={handleSubmit}>
+  return <form key={formKey} className={compact ? "enquiry-card enquiry-card-course" : "enquiry-form"} onSubmit={handleSubmit}>
     {compact && <><h2>Request a call back</h2><p className="enquiry-subtitle">Takes under a minute</p></>}
     <label>{compact ? <span>Full name <b>*</b></span> : "Your name"}<input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter Your Name" required /></label>
     <label>{compact ? <span>Mobile number <b>*</b></span> : "Mobile number"}<div className={compact ? "enquiry-phone" : undefined}>{compact && <><span aria-hidden="true"><SiteIcon name="phone" /></span><span>+91</span></>}<input name="phone" type="tel" autoComplete="tel-national" inputMode="numeric" pattern={compact ? "[0-9]{10}" : "[0-9+() -]{10,18}"} maxLength={compact ? 10 : undefined} placeholder={compact ? "Enter your phone number" : "10-digit mobile number"} required /></div></label>

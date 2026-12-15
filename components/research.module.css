@@ -226,12 +226,15 @@
   .directory { padding-block:50px 58px; }
   .directoryHeading { display:block; }
   .researchBody { grid-template-columns:minmax(0,1fr); }
-  .sectionGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sectionGrid,
+  .researchBody .sectionGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sectionCard { min-height:235px; padding:19px; }
   .researchBody .helpCard { min-height:0; }
 }
 @media (max-width:480px) {
-  .sectionGrid,.subjectGrid { grid-template-columns:minmax(0,1fr); }
+  .sectionGrid,
+  .researchBody .sectionGrid,
+  .subjectGrid { grid-template-columns:minmax(0,1fr); }
   .sectionCard { min-height:210px; }
   .directoryHeading h2 { font-size:32px; }
 }

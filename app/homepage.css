@@ -4112,9 +4112,14 @@ body:has([data-notice-dock]) {
   }
 }
 
+@media (max-width: 900px) {
+  .home-final-cta-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .home-final-cta-actions { max-width: 520px; padding: 24px; }
+}
+
 @media (max-width: 760px) {
   .home-final-cta-inner { grid-template-columns: 1fr; gap: 28px; }
-  .home-final-cta-actions { padding: 22px; }
+  .home-final-cta-actions { max-width: none; padding: 22px; }
 }
 
 .home-floating-enquire {

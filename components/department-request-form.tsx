@@ -8,6 +8,7 @@ type Props = { course: string; levels: string[]; campuses: string[] };
 
 export function DepartmentRequestForm({ course, levels, campuses }: Props) {
   const [age, setAge] = useState("");
+  const [formKey, setFormKey] = useState(0);
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
@@ -25,12 +26,13 @@ export function DepartmentRequestForm({ course, levels, campuses }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), formType: "admissions", topic: "department-callback" }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Your request could not be sent. Please try again.");
       setMessageType("success");
       setMessage("Thank you. An admissions counsellor will contact you.");
       form.reset();
       setAge("");
+      setFormKey(current => current + 1);
     } catch (reason) {
       setMessageType("error");
       setMessage(reason instanceof Error ? reason.message : "Your request could not be sent. Please try again.");
@@ -39,7 +41,7 @@ export function DepartmentRequestForm({ course, levels, campuses }: Props) {
     }
   }
 
-  return <form className="home-enquiry-card department-callback-form" onSubmit={submit}>
+  return <form key={formKey} className="home-enquiry-card department-callback-form" onSubmit={submit}>
     <div className="home-enquiry-head"><h2>Request a call back</h2><p>A counsellor will call you about this course.</p></div>
     <input type="hidden" name="programme" value={course} />
     <fieldset><legend>Who is filling in this form?</legend><div className="home-role-options">

@@ -180,7 +180,7 @@
 .page > .section.studyPath { background: #e9f0f8; }
 .page > .section.studyPath .steps li { text-align: center; }
 .page > .section.studyPath .steps span { text-align: center; }
-.page > .section.studyPath > .primary { display: flex; width: max-content; margin: 0 auto; }
+.page > .section.studyPath > .primary { display: flex; width: max-content; max-width: 100%; margin: 0 auto; text-align: center; }
 .page > .section.eligibility { background: #f7f9fc; }
 .page > .section.campusSection { background: #edf3f8; }
 .page > .section.why { background: #f3f6fa; }

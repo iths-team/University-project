@@ -35,6 +35,7 @@ export function IthsSetRegistrationForm() {
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
 
   const age = computeAge(dob);
   const isUnderEighteen = age !== null && age < 18;
@@ -69,13 +70,14 @@ export function IthsSetRegistrationForm() {
           topic: "ask-about-iths-set",
         }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not send your details. Please try again.");
       form.reset();
       setRole("");
       setDob("");
       setStudentPhone("");
       setGuardianPhone("");
+      setFormKey(current => current + 1);
       setMessage(
         studentUnderEighteen
           ? "Details received. Please ask your parent or guardian to call or WhatsApp +91 76966 14978 to give consent."
@@ -90,7 +92,7 @@ export function IthsSetRegistrationForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form key={formKey} className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.formHeader}>
         <h2>Ask about ITHS-SET</h2>
         <p>A counsellor will tell you how to register.</p>

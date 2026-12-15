@@ -34,6 +34,7 @@ export function ApplicationPreviewForm() {
 export function IthsSetPreviewForm() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -44,14 +45,14 @@ export function IthsSetPreviewForm() {
     data.set("level", String(data.get("course") || ""));
     try {
       const response = await fetch("/api/enquiries", { method: "POST", body: JSON.stringify(Object.fromEntries(data)), headers: { "Content-Type": "application/json" } });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your registration. Please try again.");
-      form.reset(); setMessage("Registration received. The admissions team can now review your details.");
+      form.reset(); setFormKey(current => current + 1); setMessage("Registration received. The admissions team can now review your details.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "We could not save your registration. Please try again.");
     } finally { setSubmitting(false); }
   }
-  return <form className="enquiry-form test-registration-form" onSubmit={handleSubmit}>
+  return <form key={formKey} className="enquiry-form test-registration-form" onSubmit={handleSubmit}>
     <p className="eyebrow">ITHS-SET 2026�27</p><h2>Registration preview</h2>
     <label>Student name<input name="name" autoComplete="name" minLength={2} required /></label>
     <label>Email address<input name="email" type="email" autoComplete="email" required /></label>

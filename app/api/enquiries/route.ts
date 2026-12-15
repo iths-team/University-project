@@ -1,6 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { sendAdmissionsNotification } from "@/lib/email-notifications";
+import { getEnquiryWriteClient, insertEnquiryRecord } from "@/lib/supabase/enquiries";
 
 export const runtime = "nodejs";
 
@@ -79,17 +79,12 @@ export async function POST(request: Request) {
     }
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-    || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !supabasePublishableKey) {
+  const supabase = getEnquiryWriteClient();
+  if (!supabase) {
     return NextResponse.json({ error: "Enquiry storage is not configured yet." }, { status: 503 });
   }
 
-  const supabase = createClient(supabaseUrl, supabasePublishableKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { error } = await supabase.from("enquiries").insert({
+  const { error } = await insertEnquiryRecord(supabase, {
     form_type: formType,
     full_name: enquiry.name,
     phone: enquiry.phone,
@@ -111,7 +106,7 @@ export async function POST(request: Request) {
   });
 
   if (error) {
-    console.error("Supabase enquiry insert failed:", error.code);
+    console.error("Supabase enquiry insert failed:", error.code, error.message);
     return NextResponse.json({ error: "We could not save your enquiry. Please try again." }, { status: 500 });
   }
 

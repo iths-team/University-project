@@ -67,4 +67,8 @@
   .facts > div { min-height: 106px; }
   .directory { padding-block: 45px; }
 }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cardBody { padding: 20px; }
+}
 @media (max-width: 420px) { .container { width: calc(100% - 32px); } .hero > .container { width: calc(100% - 32px); } .hero { padding-block: 38px 48px; } .hero h1 { font-size: 40px; } .hero p:not(.eyebrow) { font-size: 15px; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .facts > div { min-height: 98px; padding-inline: 5px; } .facts > div:last-child { grid-column: 1 / -1; } .facts strong { font-size: 21px; } .facts span { font-size: 10px; } .heroActions { gap: 16px; } .learnMore { min-height: 48px; gap: 8px; font-size: 14px; } }
