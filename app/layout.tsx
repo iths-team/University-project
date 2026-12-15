@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "Biomedical science courses from B.Sc to PhD, clinical embryology to neuroscience. The partner university at your campus awards the degree or diploma.",
   metadataBase: new URL("https://ithsedu.in"),
   alternates: { canonical: "https://ithsedu.in/" },
+  appleWebApp: {
+    title: siteConfig.shortName,
+  },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

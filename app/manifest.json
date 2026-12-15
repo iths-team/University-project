@@ -1,6 +1,7 @@
 {
-  "name": "MyWebSite",
+  "name": "Institute of Translational Health Science",
   "short_name": "ITHS",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
