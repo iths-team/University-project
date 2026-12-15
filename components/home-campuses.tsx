@@ -31,7 +31,7 @@ export function HomeCampuses() {
   return (
     <div className={styles.grid}>
       {campuses.filter(campus => campus.href !== "/campuses/vaishali/" && campus.href !== "/campuses/hazaribagh/").map((campus, index) => {
-        const title = campus.title.replace(/\s*\([^)]*\)/g, "");
+        const title = campus.title;
         const stateName = getStateName(campus.location);
         const indexLabel = String(index + 1).padStart(2, "0");
         const detail = campusDetails[campusDetailKeyByHref[campus.href] ?? "bhopal"];
@@ -58,7 +58,7 @@ export function HomeCampuses() {
               </div>
 
               <h3>{title}</h3>
-              <p className={styles.cardIntro}>{detail.introduction}</p>
+              <p className={styles.cardIntro}>{title}: ITHS in collaboration with {campus.partner}</p>
 
               <div className={styles.cardFooter}>
                 <div className={styles.cardPartner}>
@@ -69,7 +69,7 @@ export function HomeCampuses() {
                 </div>
 
                 <span className={styles.cardAction}>
-                  Explore{" "}
+                  View campus{" "}
                   <span aria-hidden="true">
                     <SiteIcon name="arrowRight" />
                   </span>

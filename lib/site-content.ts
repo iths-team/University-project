@@ -17,23 +17,23 @@ export const programmeCategories = [
 export const leadership = [
   {
     name: "Ms. Jyoti Garhewal",
-    title: "Founder",
+    title: "Founder & Director",
     badge: "Founder & Director",
     image: "/home/founder.png",
     href: "/about/founder-message/",
+    messageLabel: "Read her message",
     credentials: [] as string[],
     description: "Brings a focus on genetics, nutrition and personalized health to the ITHS community.",
-    message: "We want every student who dreams of a career in healthcare to have the chance to grow in it. Fields like cancer biology, embryology and stem cell science are shaping the future of medicine, and India needs well-trained young scientists to lead them. That is why we offer scholarships of up to ₹1 Lakh through ITHS-SET: so that talent, and not financial limits, decides who gets to learn.",
   },
   {
     name: "Prof. Pulakes Purkait",
-    title: "Co-Founder",
+    title: "Co-Founder & Director",
     badge: "Co-Founder & Director",
     image: "/home/director.webp",
     href: "/about/director-message/",
+    messageLabel: "Read his message",
     credentials: [] as string[],
-    description: "Connects specialist health science education with practical laboratory learning.",
-    message: "Our aim is to help students move from classroom learning to real laboratory practice. We hope you will work hard, stay curious and use this opportunity to build a meaningful career. We are proud to support deserving students with scholarships of up to ₹1 Lakh through ITHS-SET, and our team will stand by you at every step of your journey with ITHS.",
+    description: "Connects specialist health science education with practical laboratory learning. Session Chair, ISNN 2026, Malaysia.",
   },
 ];
 

@@ -28,7 +28,7 @@
 .sectionHeading > div, .campusHeading > div { max-width:none; }
 .sectionHeading h2, .campusHeading h2 { margin:0; color:#102748; font-size:clamp(28px,3.4vw,42px); letter-spacing:-.035em; line-height:1.16; }
 .sectionHeading > p:last-child, .campusHeading > p { max-width:600px; margin:0; }
-.contactCards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.contactCards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .contactCards > a,.contactCards > article { display:flex; min-width:0; align-items:center; gap:13px; padding:18px 15px; border:1px solid #e1e6ee; border-radius:12px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 8px 24px #132b4610; transition:transform .2s ease,box-shadow .2s ease; }
 .contactCards > a:hover { transform:translateY(-3px); box-shadow:0 14px 32px #132b4618; }
 .contactIcon { display:grid; width:48px; height:48px; flex:0 0 auto; place-items:center; border-radius:50%; background:#fff0f1; color:#c71928; font-size:23px; }

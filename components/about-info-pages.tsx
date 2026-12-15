@@ -6,12 +6,12 @@ import { labPhotos } from "@/lib/lab-photos";
 import styles from "./about-info-pages.module.css";
 
 const labAreas = [
-  { title: "Laboratory equipment", text: "Microscopes, instruments and the bench.", photo: labPhotos.equipment },
-  { title: "Learning through microscopy", text: "Students observe samples and record what they see.", photo: labPhotos.microscopy },
-  { title: "Laminar airflow workstation", text: "Pipette work at a laminar airflow workstation.", photo: labPhotos.airflow },
-  { title: "Inside the teaching laboratory", text: "The benches, equipment and shared spaces.", photo: labPhotos.teachingLab },
-  { title: "Pipetting practice", text: "Handling micropipettes and samples.", photo: labPhotos.pipetting },
-  { title: "Sample study", text: "Observing biological samples in the laboratory.", photo: labPhotos.nutrition },
+  { title: "Laboratory equipment", text: "Microscopes, instruments and the bench (Mohali campus).", photo: labPhotos.equipment },
+  { title: "Learning through microscopy", text: "Students observe samples and record what they see (Mohali campus).", photo: labPhotos.microscopy },
+  { title: "Laminar airflow workstation", text: "Pipette work at a laminar airflow workstation (Mohali campus).", photo: labPhotos.airflow },
+  { title: "Inside the teaching laboratory", text: "The benches, equipment and shared spaces (Mohali campus).", photo: labPhotos.teachingLab },
+  { title: "Pipetting practice", text: "Handling micropipettes and samples (Mohali campus).", photo: labPhotos.pipetting },
+  { title: "Sample study", text: "Observing biological samples in the laboratory (Mohali campus).", photo: labPhotos.nutrition },
 ];
 
 function DetailHero({ eyebrow, title, text, image, alt, className }: { eyebrow: string; title: string; text: string; image: string; alt: string; className?: string }) {
@@ -43,6 +43,6 @@ export function AboutAwardsPage() {
 export function AboutApprovalsPage() {
   return <main id="main-content" className={`${styles.page} ${styles.whiteSectionPage}`}>
     <DetailHero className={`${styles.consistentHero} ${styles.approvalsHero}`} eyebrow="University collaborations" title="Approvals & recognition" text="ITHS programmes are delivered in association with university partners. Check the awarding university and current approval details for your specific course and campus before applying." image="/images/campuses/approvals-hero-az.png" alt="University campus with the Indian flag" />
-    <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Partner universities</p><h2>Confirm the right campus and awarding body</h2><p>ITHS lists the following university partners across its campus network. Programme availability differs by location.</p></header><div className={styles.partnerGrid}>{universityPartners.map(partner=><article key={partner.name}><div>{partner.logo && <Image src={partner.logo.replace("https://www.translationalhealthscience.in/wp-content/uploads/2026/03/1.png", "/home/partner-rbu.png").replace("https://www.translationalhealthscience.in/wp-content/uploads/2026/03/2.png", "/home/partner-bahra.png").replace("https://www.translationalhealthscience.in/wp-content/uploads/2026/03/3.png", "/home/partner-rbpu.png").replace("https://www.translationalhealthscience.in/wp-content/uploads/2026/03/4.png", "/home/partner-scope.png")} alt={`${partner.name} logo`} width={240} height={90} />}</div><h3>{partner.name}</h3><p>{partner.city}</p></article>)}</div><div className={styles.disclosurePanel}><strong>Before you apply</strong><p>Ask admissions to confirm the awarding university, current programme approval, campus availability and the relevant official documentation for your chosen course.</p><Link className={styles.button} href="/contact/">Contact admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
+    <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Partner universities</p><h2>Confirm the right campus and awarding body</h2><p>ITHS lists the following university partners across its campus network. Programme availability differs by location.</p></header><div className={styles.partnerGrid}>{universityPartners.map(partner=><article key={partner.name}><div>{partner.logo && <Image src={partner.logo} alt={`${partner.name} logo`} width={240} height={90} />}</div><h3>{partner.name}</h3><p>{partner.city}</p></article>)}</div><div className={styles.disclosurePanel}><strong>Before you apply</strong><p>Ask admissions to confirm the awarding university, current programme approval, campus availability and the relevant official documentation for your chosen course.</p><Link className={styles.button} href="/contact/">Contact admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
   </main>;
 }

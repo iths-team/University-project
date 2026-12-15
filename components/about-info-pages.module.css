@@ -405,6 +405,7 @@
 .whiteSectionPage .partnerGrid article,
 .whiteSectionPage .disclosurePanel { background: #f2f5f9; }
 .whiteSectionPage .noteSection { background: #fff; color: #334155; }
+.whiteSectionPage .noteSection > div { padding: 34px 38px; border: 1px solid #dfe6ee; border-radius: 18px; background: #f3f6f9; box-shadow: 0 14px 34px #10274810; }
 .whiteSectionPage .noteSection .eyebrow { color: #c51f2d; }
 .whiteSectionPage .noteSection h2 { color: #101c34; }
 .whiteSectionPage .noteSection p:not(.eyebrow) { color: #64748b; }
@@ -412,7 +413,7 @@
 .hero.consistentHero { position: relative; display: flex; min-height: 620px; align-items: center; overflow: hidden; margin: 0; padding: 0; border-radius: 0; background: #10063f; }
 .hero.consistentHero .heroImage { position: absolute; z-index: 0; inset: 0; grid-column: auto; grid-row: auto; min-height: 0; margin: 0; border-radius: 0; box-shadow: none; }
 .hero.consistentHero .heroImage img { object-position: center 46%; }
-.hero.consistentHero.labsHero .heroImage img { object-position: center 30%; }
+.hero.consistentHero.labsHero .heroImage img { object-position: center 55%; }
 .hero.consistentHero .heroImage::after { background: linear-gradient(90deg, #10063fe8 0%, #10063fc7 36%, #10063f60 70%, #10063f20 100%); }
 .hero.consistentHero::before,
 .hero.consistentHero::after { position: absolute; z-index: 1; right: 0; bottom: -1px; left: 0; width: 100%; border: 0; border-radius: 0; box-shadow: none; content: ""; pointer-events: none; }
@@ -431,5 +432,6 @@
   .hero.consistentHero .heroImage::after { background: linear-gradient(90deg, #10063ff2 0%, #10063fce 48%, #10063f68 100%); }
   .hero.consistentHero .heroCopy { width: calc(100% - 40px); margin-inline: auto; padding: 48px 0 76px; }
   .hero.consistentHero .heroCopy h1 { font-size: clamp(36px, 9vw, 50px); }
+  .whiteSectionPage .noteSection > div { padding: 26px 22px; border-radius: 15px; }
   .hero.consistentHero.approvalsHero .heroImage::after { background: linear-gradient(90deg, #10063fa8 0%, #10063f66 48%, #10063f18 100%); }
 }

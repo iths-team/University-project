@@ -4,8 +4,8 @@ import { useState } from "react";
 import { SiteIcon } from "@/components/site-icon";
 import styles from "./campuses-page.module.css";
 
-export function CampusFaqAccordion({ questions }: { questions: string[][] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export function CampusFaqAccordion({ questions }: { questions: readonly (readonly string[])[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return <div className={styles.faqs} role="region" aria-label="Campus frequently asked questions">
     {questions.map(([question, answer], index) => {

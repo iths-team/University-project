@@ -9,7 +9,7 @@ const pages = (items: [string, string, string?][]): SitePage[] => items.map(([ti
 export const navigation: NavigationGroup[] = [
   {
     label: "About", href: "/about/", columns: [
-      { title: "About ITHS", items: pages([["About ITHS", "/about/"], ["Founder’s Message", "/about/founder-message/"], ["Director’s Message", "/about/director-message/"], ["Awards and Recognitions", "/about/awards-and-recognitions/"], ["Leadership", "/about/leadership/"], ["Faculty", "/about/faculty/"], ["Labs", "/about/labs/"], ["Approvals and Recognition", "/about/approvals-and-recognition/"]]) },
+      { title: "About ITHS", items: pages([["About ITHS", "/about/"], ["Founder’s Message", "/about/founder-message/"], ["Co-Founder’s Message", "/about/director-message/"], ["Awards and Recognitions", "/about/awards-and-recognitions/"], ["Leadership", "/about/leadership/"], ["Faculty", "/about/faculty/"], ["Labs", "/about/labs/"], ["Approvals and Recognition", "/about/approvals-and-recognition/"]]) },
       { title: "Governance", items: pages([["Governance", "/governance/"], ["Board of Governance", "/governance/board-of-governance/"], ["Board of Management", "/governance/board-of-management/"], ["IQAC", "/governance/iqac/", "Shown when constituted by ITHS"]]) },
       { title: "Partnerships", items: pages([["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
     ]
@@ -33,9 +33,9 @@ export const navigation: NavigationGroup[] = [
   },
   {
     label: "Admission", href: "/admissions/", columns: [
-      { title: "Find your course", items: pages([["Courses After 10th", "/admissions/courses-after-10th/"], ["Courses After 10+2", "/admissions/courses-after-12th/"], ["Courses After Graduation", "/admissions/courses-after-graduation/"], ["Courses After Post Graduation", "/admissions/courses-after-post-graduation/"], ["Industry Embedded Courses", "/admissions/industry-embedded-courses/"], ["Lateral Entry Programmes", "/admissions/lateral-entry-programmes/"], ["Specialised Courses", "/admissions/specialised-courses/"]]) },
-      { title: "Apply and pay", items: pages([["Admissions Overview", "/admissions/"], ["How to Apply", "/admissions/how-to-apply/"], ["Eligibility", "/admissions/eligibility/"], ["Important Dates", "/admissions/important-dates/"], ["Apply Online", "/apply/"], ["Enquire", "/enquire/"]]) },
-      { title: "Scholarships and help", items: pages([["ITHS-SET", "/iths-set/"], ["Register for ITHS-SET", "/iths-set/#register"], ["Scholarships and ITHS-SET", "/admissions/scholarships-iths-set/"], ["National Scholarship Portal (NSP)", "/admissions/national-scholarship-portal/"], ["FAQs", "/faqs/"], ["For Parents", "/admissions/for-parents/"], ["Fee Details", "/enquire/?topic=fees"], ["Contact Admissions", "/contact/#admissions"]]) },
+      { title: "Find your course", items: pages([["Courses after Class 12", "/admissions/courses-after-12th/"], ["Courses after graduation", "/admissions/courses-after-graduation/"], ["Courses after post-graduation", "/admissions/courses-after-post-graduation/"]]) },
+      { title: "Apply online", items: pages([["Admissions overview", "/admissions/"], ["How to apply", "/admissions/how-to-apply/"], ["Eligibility", "/admissions/eligibility/"], ["Important dates", "/admissions/important-dates/"], ["Apply online", "/apply/"], ["Enquire", "/enquire/"]]) },
+      { title: "Scholarships and help", items: pages([["ITHS-SET", "/iths-set/"], ["Ask about ITHS-SET", "/iths-set/#register"], ["FAQs", "/faqs/"], ["For parents", "/admissions/for-parents/"], ["Fee details", "/enquire/?topic=fees"], ["Contact admissions", "/contact/#admissions"]]) },
     ]
   },
   {
@@ -75,6 +75,7 @@ export const routePages: SitePage[] = [
     ...(group.items ?? []),
     ...(group.columns ?? []).flatMap(column => column.items),
   ]),
+  { title: "Scholarships and ITHS-SET", href: "/admissions/scholarships-iths-set/" },
   ...quickLinks,
   ...headerUtilityLinks,
   ...courseCatalogue.map(course => ({ title: course.title, href: course.href })),
@@ -102,16 +103,25 @@ export const pageDescriptions: Record<string, string> = {
   "/departments/molecular-medicine/": "Molecular medicine courses at Mohali with Rayat Bahra University: B.Sc, M.Sc and PhD. What the subject is, who can apply and how long each course takes.",
   "/departments/neuroscience/": "M.Sc and PhD in Neuroscience at Mohali with Rayat Bahra University. Who can apply, how long the M.Sc takes, and how PhD admission works.",
   "/about/": "ITHS is an institute that has taught courses from B.Sc to PhD since 2023, with partner universities that award the degree. Departments, campuses, leaders.",
-  "/about/leadership/": "The leadership of the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
-  "/about/founder-message/": "Ms. Jyoti Garhewal, Founder & Director at the Institute of Translational Health Science (ITHS).",
-  "/about/director-message/": "Prof. Pulakes Purkait, Co-Founder & Director at the Institute of Translational Health Science (ITHS).",
+  "/about/leadership/": "Who leads the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
+  "/about/founder-message/": "A message from Ms. Jyoti Garhewal, Founder & Director of the Institute of Translational Health Science (ITHS), to students and their families.",
+  "/about/director-message/": "A message from Prof. Pulakes Purkait, Co-Founder & Director of the Institute of Translational Health Science (ITHS), to students joining ITHS.",
   "/about/labs/": "Laboratory learning at ITHS: photos of the teaching labs, microscopes and bench work. Facilities differ by campus; ask the campus about your course.",
   "/partnerships/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
   "/partnerships/university-partners/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
   "/academics/": "Explore ITHS departments and study areas across the health sciences.",
   "/programmes/": "Browse undergraduate, postgraduate, diploma, doctoral, certificate, fellowship, and training programmes.",
   "/programs/cancer-biology/": "Explore undergraduate and postgraduate Cancer Biology study pathways at ITHS.",
-  "/admissions/": "Find course guidance, eligibility information, important dates, and ways to apply to ITHS.",
+  "/admissions/": "Admissions 2027-28 at ITHS: who can apply, five steps, documents and ITHS-SET scholarships up to ₹1 Lakh. No entrance test for B.Sc, M.Sc or PG Diploma.",
+  "/admissions/courses-after-12th/": "B.Sc courses after Class 12 with PCB at ITHS: clinical embryology, cancer biology, stem cell, nutrigenetics and molecular medicine. No entrance test.",
+  "/admissions/courses-after-graduation/": "M.Sc courses in six departments and PG Diplomas in clinical embryology and nutrigenetics at ITHS. Who can apply, how long each takes, and where.",
+  "/admissions/courses-after-post-graduation/": "PhD at ITHS in six departments, at Mohali with Rayat Bahra University. Who can apply, and how admission works: an entrance test and an interview.",
+  "/admissions/eligibility/": "Who can apply to ITHS: Class 12 with PCB for the B.Sc, a bachelor's degree for the M.Sc and PG Diploma, and a master's degree for the PhD.",
+  "/admissions/how-to-apply/": "How to apply to ITHS for 2027-28 in five steps: enquiry, online application, counselling, document verification and seat confirmation. Documents you need.",
+  "/admissions/important-dates/": "Important dates for ITHS admissions 2027-28. The last date to apply for ITHS-SET is May 2027. Other dates are listed here once ITHS announces them.",
+  "/admissions/for-parents/": "A guide for parents: who awards the degree or diploma, hostels and security, fees and scholarships, and how to reach an ITHS admissions counsellor.",
+  "/apply/": "Apply online to ITHS for 2027-28. Choose your campus and course, send your details, and an admissions counsellor will contact you about the next steps.",
+  "/iths-set/": "ITHS-SET is a free, optional online scholarship test: 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it. Apply by May 2027.",
   "/research/": "Discover research activity, publications, projects, patents, and collaboration at ITHS.",
   "/research/research-and-development/": "Explore health science research directions, laboratory learning and how to discuss research opportunities with ITHS.",
   "/research/research-club/": "Explore research skills, scientific reading and participation enquiries for undergraduate and postgraduate students at ITHS.",
@@ -121,7 +131,7 @@ export const pageDescriptions: Record<string, string> = {
   "/research/projects/": "Explore ITHS health science research directions and discuss project ideas.",
   "/research/cipri/": "Contact ITHS about the Centre for Intellectual Property Rights and Innovation.",
   "/research/collaborators/": "Enquire about research collaboration with ITHS and its university partners.",
-  "/campuses/": "Explore ITHS campus locations and university collaborations.",
+  "/campuses/": "ITHS teaches at four campuses with partner universities in Punjab, Himachal Pradesh and Madhya Pradesh. See the courses, address and phone for each.",
   "/campus-life/": "Explore student life, campus events, workshops, and wellbeing initiatives across the ITHS community.",
   "/placed-students/": "Explore career pathways and alumni stories shared only with graduates’ written consent.",
   "/events/": "Explore events, workshops, and moments from the ITHS campus community.",

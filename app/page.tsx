@@ -12,12 +12,16 @@ import { PartnerUniversitiesSection } from "@/components/partner-universities-se
 import { HomeFaqAccordion } from "@/components/home-faq-accordion";
 import { labPhotos } from "@/lib/lab-photos";
 import { HomeAboutSection } from "@/components/home-about-section";
+import { HomeCoursesSection } from "@/components/home-courses-section";
+import { HomeWhySection } from "@/components/home-why-section";
 import { HomeNotices } from "@/components/home-notices";
 import guideCoursesImage from "@/public/images/guidance/courses-after-12th.jpg";
 import guideEmbryologyImage from "@/public/images/guidance/clinical-embryology-pathway.jpg";
 import guideDegreeImage from "@/public/images/guidance/partner-university-degree.jpg";
 
 const faqs = [
+  ["What is ITHS?", "The Institute of Translational Health Science (ITHS) is an institute that teaches biomedical science, from B.Sc to PhD, in collaboration with partner universities. It has six departments, from clinical embryology to neuroscience. The partner university at each campus awards the degree or diploma."],
+  ["Which universities does ITHS work with?", "ITHS works with six universities: Rayat Bahra University (Mohali), Rayat Bahra Professional University (Hoshiarpur), Bahra University (Shimla Hills, Waknaghat), Scope Global Skills University (Bhopal), Dr. C.V. Raman University (Vaishali, Bihar) and AISECT University (Hazaribagh, Jharkhand). The campus pages for Mohali, Hoshiarpur, Shimla Hills and Bhopal give the courses taught there."],
   ["Which courses can I study?", "ITHS teaches Clinical Embryology & ART, Cancer Biology, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition, Molecular Medicine and Neuroscience across B.Sc, M.Sc, PG Diploma and PhD levels. Not every level runs at every campus; each department page lists the levels available."],
   ["Is there an entrance test for admission?", "There is no entrance test for B.Sc, M.Sc and PG Diploma admission. ITHS-SET is an optional scholarship test and does not decide admission. PhD admission includes an entrance test and an interview."],
   ["What is ITHS-SET?", "ITHS-SET is an optional, free online scholarship test run by ITHS. Anyone can take it. It has 50 questions in 30 minutes. Scholarships go up to \u20B91 Lakh, based on the score. The last date to apply is May 2027. Admission does not depend on ITHS-SET."],
@@ -32,7 +36,7 @@ function SectionHead({ eyebrow, title, description, href, link = "Explore more" 
 export default function HomePage() {
   return <main id="main-content" className="reference-home">
     <section className="home-intro">
-      <Image className="home-hero-photo" src={labPhotos.microscopy.src} alt={labPhotos.microscopy.alt} fill priority sizes="100vw" />
+      <Image className="home-hero-photo" src={labPhotos.microscopy.src} alt="Students using microscopes and taking notes at a laboratory bench." fill priority sizes="100vw" />
       <div className="container home-intro-grid">
         <div className="home-intro-copy">
           <span className="home-admissions-pill"><span /> Admissions 2027-28</span>
@@ -83,14 +87,16 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="Explore the four current ITHS campuses. Each campus page gives its courses, address and hostel information." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
+    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
 
-    <section className="home-section"><div className="container"><SectionHead eyebrow="Leadership" title="People who lead ITHS" href="/about/leadership/" link="Meet our leadership" /><div className="home-leadership-grid">{leadership.map(person => <article className="home-leader" key={person.href}><div className="home-leader-photo"><Image src={person.title === "Founder" ? "/home/founder.png" : "/home/director.webp"} alt={person.name} fill sizes="(max-width: 760px) 35vw, 180px" /></div><div><h3>{person.name}</h3><span>{person.badge}</span><p>{person.description}</p><Link className="text-link" href={person.href}>Read {person.title === "Founder" ? "her" : "his"} message <span aria-hidden="true">→</span></Link></div></article>)}</div></div></section>
+    <HomeCoursesSection />
+
+    <section className="home-section"><div className="container"><SectionHead eyebrow="Leadership" title="People who lead ITHS" href="/about/leadership/" link="Meet our leadership" /><div className="home-leadership-grid">{leadership.map(person => <article className="home-leader" key={person.href}><div className="home-leader-photo"><Image src={person.title === "Founder" ? "/home/founder.png" : "/home/director.webp"} alt={person.name} fill sizes="(max-width: 760px) 35vw, 180px" /></div><div><h3>{person.name}</h3><span>{person.badge}</span></div></article>)}</div></div></section>
     <section className="home-section home-research" id="research" aria-labelledby="home-research-title">
       <div className="container home-research-wrap">
         <div className="home-research-content">
-          <div className="home-research-header"><p className="eyebrow">Discover and learn</p><h2 id="home-research-title">Research at <span>ITHS</span></h2><p>Explore the work and publications that contribute to health science knowledge.</p></div>
-          <Link className="home-research-cta" href="/research/">Explore all research <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+          <div className="home-research-header"><p className="eyebrow">Research</p><h2 id="home-research-title">Research at <span>ITHS</span></h2><p>Explore research at ITHS: research and development, and publications.</p></div>
+          <Link className="home-research-cta" href="/research/">Explore research <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
         </div>
         <div className="home-research-chips">{[
           { icon: <><path d="m9 3 5 3-4 7-5-3 4-7Z" /><path d="m8 2 7 4M5 10l-1 2 3 2 1-2M14 9a6 6 0 0 1-1 12H4m4-5H3m6 0v5" /></>, title: "Research and development", href: "/research/research-and-development/", desc: "Explore research and development at ITHS.", label: "Research focus" },
@@ -127,7 +133,7 @@ export default function HomePage() {
           </Link>
           <Link href="/academics/clinical-embryology-art/" className="home-guide-card home-guide-compact">
             <div className="home-guide-visual"><Image unoptimized className="home-guide-photo home-guide-embryology" src={guideEmbryologyImage} alt="Faculty demonstrating ART and clinical embryology laboratory equipment to ITHS students" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" style={{ objectPosition: "46% 36%" }} /></div>
-            <div className="home-guide-copy"><p className="eyebrow">Your study pathway</p><h3>Curious about clinical embryology &amp; ART?</h3><p className="home-guide-description">Get to know the subject, study options and laboratory learning.</p><span className="home-guide-action">About clinical embryology <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div>
+            <div className="home-guide-copy"><p className="eyebrow">Your study pathway</p><h3>Curious about clinical embryology &amp; ART?</h3><p className="home-guide-description">What the subject is, the levels, and the route to laboratory work.</p><span className="home-guide-action">About clinical embryology <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></span></div>
           </Link>
           <Link href="/partnerships/university-partners/" className="home-guide-card home-guide-compact">
             <div className="home-guide-visual"><Image unoptimized className="home-guide-photo" src={guideDegreeImage} alt="ITHS faculty and students outside the Institute of Translational Health Science at Rayat Bahra University" fill sizes="(max-width: 480px) 40vw, (max-width: 900px) 35vw, 22vw" style={{ objectPosition: "22% 42%" }} /></div>
@@ -136,6 +142,8 @@ export default function HomePage() {
         </div>
       </div>
     </section>
+
+    <HomeWhySection />
 
     <section className="home-section home-faq" id="faqs" aria-labelledby="home-faq-title">
       <div className="container">

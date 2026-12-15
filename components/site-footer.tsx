@@ -1,8 +1,10 @@
+"use client";
+
 import { SiteIcon } from "@/components/site-icon";
-import { admissionsGmailHref } from "@/lib/site-config";
+import { admissionsGmailHref, getActiveHelpline, siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import Image from "next/image";
-import { siteConfig } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
 
 const programmeLinks = [
   { title: "Undergraduate", href: "/programmes/undergraduate/" },
@@ -21,6 +23,11 @@ const quickLinks = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const helpline = getActiveHelpline(pathname);
+  const telPhone = helpline.phone.replaceAll(" ", "");
+  const waPhone = helpline.phone.replace(/\D/g, "");
+
   return <footer className="site-footer">
     <div className="container footer-main">
       <div className="footer-intro">
@@ -54,10 +61,10 @@ export function SiteFooter() {
         <div className="footer-contact-item">
           <span aria-hidden="true"><SiteIcon name="phone" /></span>
           <span className="footer-contact-copy">
-            <span>Admission helpline (call and WhatsApp)</span>
+            <span>{helpline.footerLabel}</span>
             <span className="footer-contact-actions">
-              <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a>
-              <a href={`https://wa.me/${siteConfig.admissionsPhone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href={`tel:${telPhone}`}>{helpline.phone}</a>
+              <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </span>
           </span>
         </div>

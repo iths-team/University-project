@@ -9,6 +9,8 @@ const partners: { name: string; location: string; href: string; image?: string; 
   { name: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/home/partner-rbpu.png", campusImage: "/images/campuses/hoshiarpur.jpg", href: "/campuses/hoshiarpur/" },
   { name: "Bahra University", location: "Waknaghat, Solan district, Himachal Pradesh", image: "/home/partner-bahra.png", campusImage: "/images/campuses/shimla-hills.jpg", href: "/campuses/shimla-hills/" },
   { name: "Scope Global Skills University", location: "Bhopal, Madhya Pradesh", image: "/home/partner-scope-clean.png", campusImage: "/images/campuses/bhopal.jpg", href: "/campuses/bhopal/" },
+  { name: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/partner-cvru.jpg", href: "/partnerships/university-partners/" },
+  { name: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/partner-aisect.jpg", href: "/partnerships/university-partners/" },
 ];
 
 export function PartnerUniversitiesSection() {
@@ -44,7 +46,7 @@ export function PartnerUniversitiesSection() {
             <p className={styles.eyebrow}>How degrees are awarded</p>
             <h2 id="partner-universities-title">Our partner universities</h2>
             <p className={styles.description}>
-              See which university works with each current ITHS campus and awards the degree or diploma.
+              ITHS works with six universities. The university linked to your course and campus awards your degree or diploma, under its own rules.
             </p>
           </header>
 

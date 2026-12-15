@@ -50,6 +50,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please enter a valid name and mobile number, and check your email address." }, { status: 400 });
   }
   const age = Number(body.age);
+  const guardianRelationship = cleanText(body.guardianRelationship, 30);
+  const dob = cleanText(body.dob, 20);
   if (formType === "admissions" && ["homepage-enquiry", "department-callback", "enquire-page"].includes(cleanText(body.topic, 80))) {
     if (!Number.isInteger(age) || age < 1 || age > 100) return NextResponse.json({ error: "Please enter a valid age." }, { status: 400 });
     if (body.topic !== "enquire-page" && body.consent !== "on" && body.consent !== true) return NextResponse.json({ error: "Please agree that ITHS may call you about this enquiry." }, { status: 400 });
@@ -63,8 +65,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "For a student under 18, please enter a parent or guardian's details and agreement." }, { status: 400 });
     }
   }
-  if (formType === "iths_set" && body.consent !== "on" && body.consent !== true) {
-    return NextResponse.json({ error: "Please accept the contact consent to register." }, { status: 400 });
+  if (formType === "iths_set") {
+    if (!["Student", "Parent or guardian"].includes(enquiry.role)) {
+      return NextResponse.json({ error: "Please select who is filling in the form." }, { status: 400 });
+    }
+    if (!Number.isInteger(age) || age < 10 || age > 100) {
+      return NextResponse.json({ error: "Please enter the student's date of birth." }, { status: 400 });
+    }
+    if (age < 18 && enquiry.role === "Student") {
+      if (!enquiry.guardianName || !/^[6-9][0-9]{9}$/.test(enquiry.guardianPhone) || enquiry.guardianPhone === enquiry.phone || (body.guardianConsent !== "on" && body.guardianConsent !== true)) {
+        return NextResponse.json({ error: "For a student under 18, please enter a parent or guardian's details (using a different mobile number) and agreement." }, { status: 400 });
+      }
+    }
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -103,19 +115,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "We could not save your enquiry. Please try again." }, { status: 500 });
   }
 
-  const displayType = formType === "iths_set" ? "ITHS-SET registration" : `${formType} enquiry`;
+  const displayType = formType === "iths_set" ? "ITHS-SET enquiry" : `${formType} enquiry`;
   await sendAdmissionsNotification({
     subject: `New ${displayType}: ${enquiry.name}`,
     text: [
       `A new ${displayType} was submitted on the ITHS website.`,
       "",
+      ...(enquiry.role ? [`Submitted by: ${enquiry.role}`] : []),
       `Name: ${enquiry.name}`,
+      ...(dob ? [`Date of birth: ${dob}`] : []),
       `Email: ${enquiry.email || "Not provided"}`,
       `Phone: ${enquiry.phone}`,
       ...(Number.isInteger(age) ? [`Age: ${age}`] : []),
-      ...(enquiry.guardianName ? [`Parent or guardian: ${enquiry.guardianName}`, `Parent or guardian phone: ${enquiry.guardianPhone}`] : []),
+      ...(enquiry.guardianName ? [`Parent or guardian: ${enquiry.guardianName}`, ...(guardianRelationship ? [`Relationship: ${guardianRelationship}`] : []), `Parent or guardian phone: ${enquiry.guardianPhone}`] : []),
       `Call consent: ${body.consent === "on" || body.consent === true ? "Yes" : "No"}`,
       `WhatsApp consent: ${body.whatsappConsent === "on" || body.whatsappConsent === true ? "Yes" : "No"}`,
+      ...(body.childConsent === "on" || body.childConsent === true ? ["Direct child contact consent: Yes"] : []),
       `Programme: ${enquiry.programme || "—"}`,
       `Campus: ${enquiry.campus || "—"}`,
       `City: ${enquiry.city || "—"}`,

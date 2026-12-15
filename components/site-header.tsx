@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getVisibleNavigation, headerUtilityLinks, pageDescriptions, quickLinks, type NavigationGroup } from "@/lib/site-map";
-import { siteConfig } from "@/lib/site-config";
+import { getActiveHelpline, siteConfig } from "@/lib/site-config";
 
 const navigation = getVisibleNavigation();
 
@@ -319,6 +319,8 @@ export function SiteHeader() {
   const menuInteraction = useRef<"hover" | "click">("hover");
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const activeHelpline = getActiveHelpline(pathname);
 
   function cancelMenuClose() {
     if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current);
@@ -358,6 +360,12 @@ export function SiteHeader() {
       window.removeEventListener("scroll", closeOnPageScroll);
     };
   }, [openMenu, mobileOpen]);
+  useEffect(() => {
+    const syncScrolledState = () => setIsScrolled(window.scrollY > 8);
+    syncScrolledState();
+    window.addEventListener("scroll", syncScrolledState, { passive: true });
+    return () => window.removeEventListener("scroll", syncScrolledState);
+  }, []);
   useEffect(() => () => { if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current); }, []);
   useEffect(() => {
     if (previousPathname.current === pathname) return;
@@ -418,12 +426,12 @@ export function SiteHeader() {
 
   return (
     <>
-      <header ref={headerRef} className={`site-header${openMenu ? " has-open-menu" : ""}`} onKeyDown={event => { if (event.key === "Escape") { setOpenMenu(null); setMobileOpen(false); } }}>
+      <header ref={headerRef} className={`site-header${openMenu ? " has-open-menu" : ""}${isScrolled ? " is-scrolled" : ""}`} onKeyDown={event => { if (event.key === "Escape") { setOpenMenu(null); setMobileOpen(false); } }}>
         {openMenu && !mobileOpen && <div className="header-menu-backdrop" aria-hidden="true" onPointerDown={() => setOpenMenu(null)} />}
         <div className="header-shell">
           <div className="utility-bar">
             <div className="container utility-inner">
-              <a className="header-admission-block" href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}><span className="header-admission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 3 3 5-3 2a15 15 0 0 0 6 6l2-3 5 3-1 4c-9 1-17-7-17-16l5-1Z" /></svg></span><span className="header-admission-copy"><span>Admission Helpline</span><strong>{siteConfig.admissionsPhone}</strong></span></a>
+              <a className="header-admission-block" href={`tel:${activeHelpline.phone.replaceAll(" ", "")}`}><span className="header-admission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 3 3 5-3 2a15 15 0 0 0 6 6l2-3 5 3-1 4c-9 1-17-7-17-16l5-1Z" /></svg></span><span className="header-admission-copy"><span>{activeHelpline.label}</span><strong>{activeHelpline.phone}</strong></span></a>
               <div className="utility-links">
                 {headerUtilityLinks.map(link => {
                   const active = isPathActive(pathname, link.href);

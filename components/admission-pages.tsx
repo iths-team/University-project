@@ -2,145 +2,1047 @@ import { SiteIcon, type SiteIconName } from "@/components/site-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
-import { HomeEnquiryForm } from "@/components/home-enquiry-form";
+import { AdmissionsFaqAccordion } from "@/components/admissions-faq-accordion";
 import { ApplyLandingPage } from "@/components/apply-landing-page";
+import { HomeEnquiryForm } from "@/components/home-enquiry-form";
 import { IthsSetLandingPage } from "@/components/iths-set-page";
-import { courseCatalogue } from "@/lib/course-catalogue";
 import { campusDetails } from "@/lib/campus-details";
-import { campuses } from "@/lib/site-content";
+import { courseCatalogue } from "@/lib/course-catalogue";
 import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
 import styles from "./admission-pages.module.css";
 
-const admissionPages: Record<string, { title: string; eyebrow: string; intro: string; points: string[] }> = {
-  "/admissions/courses-after-10th/": { title: "Plan your route after Class 10", eyebrow: "Course guidance", intro: "ITHS does not currently publish a direct-entry programme list for students after Class 10. Most listed undergraduate pathways begin after Class 12. Ask admissions about the right next step for your subjects and goals.", points: ["Complete Class 12 and check the subject requirements for your chosen course", "Ask admissions which subjects to choose for health science or engineering pathways", "Confirm current requirements before applying"] },
-  "/admissions/courses-after-12th/": { title: "Explore courses after Class 12", eyebrow: "Undergraduate pathways", intro: "ITHS lists undergraduate routes in specialist health science and tissue engineering. Subject requirements differ: most B.Sc. pathways list PCB, while B.Tech Stem Cell & Tissue Engineering lists PCM.", points: ["Review the course and subject requirements", "Compare programme focus and campus availability", "Confirm current eligibility and marks criteria with admissions"] },
-  "/admissions/courses-after-graduation/": { title: "Continue your studies after graduation", eyebrow: "Postgraduate pathways", intro: "Graduates can explore selected M.Sc. and postgraduate diploma routes. Accepted undergraduate subjects and minimum marks vary by programme, so ask admissions to check your specific qualification.", points: ["Share your degree title, subjects and marks", "Ask which M.Sc. or PG Diploma routes accept your qualification", "Confirm duration, campus and current admission requirements"] },
-  "/admissions/courses-after-post-graduation/": { title: "Explore doctoral study options", eyebrow: "After a master’s degree", intro: "Applicants with a relevant master’s qualification can ask about doctoral pathways, research areas and supervision availability. Entry criteria and current openings should be confirmed with ITHS.", points: ["Prepare your master’s degree details and research interests", "Ask about current research areas and supervisor availability", "Confirm the admission process and accepted qualifications"] },
-  "/admissions/industry-embedded-courses/": { title: "Ask about industry-linked learning", eyebrow: "Practical experience", intro: "ITHS describes laboratory and clinical exposure as part of its applied learning approach. A current, separate list of industry-embedded courses is not published here; contact admissions to ask what practical opportunities apply to your programme and campus.", points: ["Ask which practical experiences are part of your course", "Confirm the partner site, supervision and duration", "Check whether opportunities differ by campus or intake"] },
-  "/admissions/lateral-entry-programmes/": { title: "Check whether lateral entry is available", eyebrow: "Prior study & credit review", intro: "Lateral-entry availability and credit transfer depend on the programme and your previous study. ITHS does not publish a confirmed list of lateral-entry options here, so request an individual eligibility review before applying.", points: ["Share transcripts and course descriptions for completed study", "Ask whether credits can be considered for your selected programme", "Get written confirmation of entry year, eligibility and duration"] },
-  "/admissions/specialised-courses/": { title: "Explore specialist health science courses", eyebrow: "Find your subject", intro: "Browse ITHS study areas across reproductive science, cancer biology, nutrition, regenerative medicine and related fields. Study levels and campus options differ by course.", points: ["Compare subjects and programme levels", "Review course-specific eligibility", "Confirm campus availability, fees and awarding university"] },
-  "/admissions/eligibility/": { title: "Check your eligibility", eyebrow: "Entry requirements", intro: "Published entry guidance varies by programme and level. Use these general requirements as a starting point, then confirm your exact qualification, subjects, marks and campus with admissions.", points: ["B.Sc. (Hons./Research): Class 12 with relevant science subjects; many listed pathways require PCB", "B.Tech Stem Cell & Tissue Engineering: Class 12 PCM is listed", "M.Sc. and PG Diploma: a relevant bachelor’s degree in Life Sciences or Allied Health Sciences is listed", "Ph.D.: a relevant master’s degree is listed; confirm the current marks criteria and research availability"] },
-  "/admissions/important-dates/": { title: "Get the current admission dates", eyebrow: "2027-28 admissions", intro: "Application deadlines, counselling dates and course start dates can differ by programme and campus. Contact the admissions team for the latest confirmed schedule before making plans.", points: ["Ask for the application deadline for your programme", "Confirm counselling and document-submission dates", "Check the expected start date and any campus-specific schedule"] },
-  "/admissions/how-to-apply/": { title: "Your application, step by step", eyebrow: "Admissions process", intro: "Use this overview to prepare for an application. Admissions can confirm the current form, document list, payment instructions and next steps for your selected programme.", points: [] },
-  "/admissions/scholarships-iths-set/": { title: "Scholarships through ITHS-SET", eyebrow: "Scholarship information", intro: "ITHS-SET is an optional scholarship test, not an entrance test. Anyone can take it. Scholarships go up to \u20B91 Lakh, with the amount based on the test score. Admission does not depend on ITHS-SET.", points: ["Free registration", "Online test with 50 questions in 30 minutes", "Last date to apply: May 2027"] },
-  "/admissions/national-scholarship-portal/": { title: "Explore government scholarship information", eyebrow: "National Scholarship Portal", intro: "Scholarship schemes, eligibility and application windows are set by the relevant government departments. Check current details on the official National Scholarship Portal and ask your university partner about its documentation process.", points: ["Review the official scheme criteria and application window", "Check which documents are required for the scheme you choose", "Keep copies of submitted forms and acknowledgement details"] },
-  "/admissions/for-parents/": { title: "A guide for parents and families", eyebrow: "Planning together", intro: "Admissions can help families compare programmes, entry requirements and campus options. Confirm current tuition, accommodation and other charges directly with the relevant university before making a decision.", points: ["Ask which university awards the qualification", "Request the current fee structure and payment schedule", "Confirm hostel availability, facilities and charges for the selected campus", "Discuss student support and the academic calendar"] },
-};
+function admissionsStructuredData(href: string, name: string, description: string, breadcrumbName?: string) {
+  const isOverview = href === "/admissions/";
+  const items = [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://ithsedu.in/" },
+    { "@type": "ListItem", position: 2, name: isOverview ? name : "Admissions", item: "https://ithsedu.in/admissions/" },
+    ...(isOverview ? [] : [{ "@type": "ListItem", position: 3, name: breadcrumbName ?? name, item: `https://ithsedu.in${href}` }]),
+  ];
 
-const campusImages: Record<string, string> = {
-  "/campuses/bhopal/": campusDetails.bhopal.image,
-  "/campuses/shimla-hills/": campusDetails.shimla.image,
-  "/campuses/hoshiarpur/": campusDetails.hoshiarpur.image,
-  "/campuses/mohali/": campusDetails.mohali.image,
-  "/campuses/vaishali/": campusDetails.cvru.image,
-  "/campuses/hazaribagh/": campusDetails.aisect.image,
-};
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `https://ithsedu.in${href}#webpage`,
+        url: `https://ithsedu.in${href}`,
+        name,
+        description,
+        isPartOf: { "@id": "https://ithsedu.in/#website" },
+        about: { "@id": "https://ithsedu.in/#organization" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: items,
+      },
+    ],
+  };
+}
 
-const admissionCardIcons: Record<string, SiteIconName> = {
-  "/admissions/courses-after-10th/": "book",
-  "/admissions/courses-after-12th/": "graduation",
-  "/admissions/courses-after-graduation/": "certificate",
-  "/admissions/courses-after-post-graduation/": "university",
-  "/admissions/specialised-courses/": "microscope",
-  "/admissions/industry-embedded-courses/": "briefcase",
-  "/admissions/lateral-entry-programmes/": "certificate",
-  "/admissions/eligibility/": "shield",
-  "/admissions/how-to-apply/": "arrowRight",
-  "/admissions/important-dates/": "clock",
-  "/admissions/scholarships-iths-set/": "award",
-  "/admissions/national-scholarship-portal/": "globe",
-  "/admissions/for-parents/": "users",
-  "/apply/": "university",
-  "/iths-set/": "award",
-};
+function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
 
-function Hero({ title, eyebrow, intro, image = "/admissions/admissions-hero.png", imagePosition }: { title: string; eyebrow: string; intro: string; image?: string; imagePosition?: string }) {
-  return <section className={styles.hero}><Image className={styles.heroImage} src={image} alt="" fill priority quality={100} sizes="100vw" style={imagePosition ? { objectPosition: imagePosition } : undefined} /><div className={styles.heroShade} /><div className={styles.container}><p className={styles.eyebrow}>{eyebrow}</p><h1>{title}</h1><p>{intro}</p><div className={styles.heroActions}><Link href="/apply/">Apply online <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link href="/contact/">Contact admissions</Link></div></div></section>;
+function Hero({
+  title,
+  eyebrow,
+  intro,
+  image = "/admissions/admissions-hero.png",
+  imagePosition,
+}: {
+  title: string;
+  eyebrow: string;
+  intro: string;
+  image?: string;
+  imagePosition?: string;
+}) {
+  return (
+    <section className={styles.hero}>
+      <Image
+        className={styles.heroImage}
+        src={image}
+        alt=""
+        fill
+        priority
+        quality={100}
+        sizes="100vw"
+        style={imagePosition ? { objectPosition: imagePosition } : undefined}
+      />
+      <div className={styles.heroShade} />
+      <div className={styles.container}>
+        <p className={styles.eyebrow}>{eyebrow}</p>
+        <h1>{title}</h1>
+        <p>{intro}</p>
+        <div className={styles.heroActions}>
+          <Link href="/apply/">
+            Apply online <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+          </Link>
+          <Link href="/contact/">Contact admissions</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SharedClosingBand() {
+  return (
+    <section className={styles.closingSection} aria-labelledby="admissions-closing-title">
+      <div className={styles.container}>
+        <div className={styles.contactBanner}>
+          <div className={styles.contactCopy}>
+            <p className={styles.eyebrow}>Course guidance</p>
+            <h2 id="admissions-closing-title">Need help choosing your next step?</h2>
+            <p>Tell an admissions counsellor about your studies, the subject you like and the campus you prefer.</p>
+          </div>
+          <Link className={styles.primaryButton} href="/enquire/">
+            Start an enquiry <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const overviewRoutes: { title: string; href: string; text: string; icon: SiteIconName }[] = [
+  { title: "Courses after Class 12", href: "/admissions/courses-after-12th/", text: "B.Sc courses in five departments.", icon: "graduation" },
+  { title: "Courses after graduation", href: "/admissions/courses-after-graduation/", text: "M.Sc and PG Diploma courses.", icon: "certificate" },
+  { title: "Courses after post-graduation", href: "/admissions/courses-after-post-graduation/", text: "PhD in six departments.", icon: "university" },
+  { title: "Eligibility", href: "/admissions/eligibility/", text: "Who can apply, level by level.", icon: "shield" },
+  { title: "How to apply", href: "/admissions/how-to-apply/", text: "The five steps and the documents.", icon: "arrowRight" },
+  { title: "Important dates", href: "/admissions/important-dates/", text: "What is announced so far.", icon: "clock" },
+  { title: "ITHS-SET scholarship", href: "/iths-set/", text: "A free, optional scholarship test.", icon: "award" },
+  { title: "For parents", href: "/admissions/for-parents/", text: "Questions families ask.", icon: "users" },
+  { title: "Apply online", href: "/apply/", text: "Choose a campus and send your details.", icon: "clipboardCheck" },
+];
+
+const overviewFacts: readonly [string, string][] = [
+  ["Session", "2027-28"],
+  ["Levels", "B.Sc, M.Sc, PG Diploma and PhD"],
+  ["Entrance test", "None for the B.Sc, M.Sc and PG Diploma. PhD admission includes an entrance test and an interview"],
+  ["Scholarship", "ITHS-SET, a free and optional test, with scholarships up to ₹1 Lakh"],
+  ["Degree or diploma", "Awarded by the partner university at your campus"],
+  ["Help", "Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm"],
+];
+
+const overviewCampuses = [
+  { title: "Mohali", partner: campusDetails.mohali.partner, href: "/campuses/mohali/", image: campusDetails.mohali.image },
+  { title: "Hoshiarpur", partner: campusDetails.hoshiarpur.partner, href: "/campuses/hoshiarpur/", image: campusDetails.hoshiarpur.image },
+  { title: "Shimla Hills (Waknaghat)", partner: campusDetails.shimla.partner, href: "/campuses/shimla-hills/", image: campusDetails.shimla.image },
+  { title: "Bhopal", partner: campusDetails.bhopal.partner, href: "/campuses/bhopal/", image: campusDetails.bhopal.image },
+];
+
+const overviewQuestions: readonly (readonly [string, string])[] = [
+  [
+    "How do I apply to ITHS?",
+    "Applying takes five steps: send an enquiry, apply online, talk to an admissions counsellor, get your documents verified, and confirm your seat. There is no entrance test for the B.Sc, M.Sc and PG Diploma. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm, if you need help at any step.",
+  ],
+  [
+    "Is there an entrance test for admission?",
+    "No. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma. The only test is ITHS-SET, which is for scholarships, and admission does not depend on it. PhD admission is different: it includes an entrance test and an interview.",
+  ],
+  [
+    "Who awards the degree?",
+    "ITHS is an institute. The partner university at your campus awards your degree or diploma: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills and Scope Global Skills University at Bhopal.",
+  ],
+  [
+    "What are the fees?",
+    "Fee details come from an admissions counsellor, for your course and campus. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm. You can also take ITHS-SET, a free scholarship test, for a scholarship of up to ₹1 Lakh.",
+  ],
+];
+
+export function AdmissionsOverviewPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/",
+          "Admissions 2027-28: How to Apply to ITHS",
+          "Admissions 2027-28 at ITHS: who can apply, five steps, documents and ITHS-SET scholarships up to ₹1 Lakh. No entrance test for B.Sc, M.Sc or PG Diploma.",
+        )}
+      />
+      <Hero
+        eyebrow="Admissions · 2027-28"
+        title="Admissions 2027-28"
+        intro="ITHS teaches courses from B.Sc to PhD in six departments, at four campuses. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma. An admissions counsellor helps you with courses, eligibility and campus choice."
+        image="/admissions/admissions-overview-hero.png"
+        imagePosition="center 58%"
+      />
+
+      <section className={styles.section} aria-labelledby="admissions-route-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Find your route</p>
+            <h2 id="admissions-route-title">Start with where you are now</h2>
+            <p>Choose the page that fits your studies so far, or your question.</p>
+          </header>
+          <div className={styles.linkGrid}>
+            {overviewRoutes.map((item, index) => (
+              <Link href={item.href} key={item.href}>
+                <span className={styles.cardTop}>
+                  <span className={styles.cardNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.linkVisual}>
+                    <SiteIcon name={item.icon} />
+                  </span>
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <b>
+                  Read more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+                </b>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt} aria-labelledby="admissions-glance-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Key facts</p>
+            <h2 id="admissions-glance-title">Admissions at a glance</h2>
+          </header>
+          <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Admissions at a glance">
+            <table>
+              <tbody>
+                {overviewFacts.map(([label, value]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="admissions-campuses-title">
+        <div className={styles.container}>
+          <div className={styles.campusStrip}>
+            <div className={styles.campusIntro}>
+              <p className={styles.eyebrow}>Study locations</p>
+              <h2 id="admissions-campuses-title">Find your campus</h2>
+              <p>ITHS teaches at four campuses. Not every course runs at every campus.</p>
+              <span className={styles.campusCount}>
+                <SiteIcon name="university" />4 campuses
+              </span>
+            </div>
+            <div className={styles.campusGrid}>
+              {overviewCampuses.map(campus => (
+                <Link className={styles.campusCard} href={campus.href} key={campus.href}>
+                  <span className={styles.campusPhoto}>
+                    <Image src={campus.image} alt="" fill sizes="56px" />
+                  </span>
+                  <span className={styles.campusText}>
+                    <strong>{campus.title}</strong>
+                    <small>{campus.partner}</small>
+                  </span>
+                  <span className={styles.campusArrow} aria-hidden="true">
+                    <SiteIcon name="arrowUpRight" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt} aria-labelledby="admissions-questions-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Questions</p>
+            <h2 id="admissions-questions-title">Admissions questions</h2>
+          </header>
+          <AdmissionsFaqAccordion questions={overviewQuestions} label="Admissions questions" />
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
+}
+
+const bscCourses = [
+  {
+    title: "Clinical Embryology & ART",
+    href: "/departments/clinical-embryology/",
+    image: courseCatalogue[0].image,
+    text: "The laboratory side of fertility treatment. B.Sc at Mohali, Hoshiarpur, Shimla Hills and Bhopal.",
+  },
+  {
+    title: "Stem Cell & Regenerative Medicine",
+    href: "/departments/stem-cell-regenerative-medicine/",
+    image: courseCatalogue[1].image,
+    text: "Stem cell biology studied as a research science. B.Sc at Mohali and Shimla Hills.",
+  },
+  {
+    title: "Nutrigenetics & Personalized Nutrition",
+    href: "/departments/nutrigenetics/",
+    image: courseCatalogue[2].image,
+    text: "How differences in our genes can affect the way our bodies use food. In association with INNR. B.Sc at Mohali and Shimla Hills.",
+  },
+  {
+    title: "Molecular Medicine",
+    href: "/departments/molecular-medicine/",
+    image: courseCatalogue[3].image,
+    text: "Disease at the level of genes, proteins and cells. B.Sc at Mohali.",
+  },
+  {
+    title: "Cancer Biology",
+    href: "/departments/cancer-biology/",
+    image: courseCatalogue[4].image,
+    text: "How cancer starts, grows and spreads, studied in the laboratory. B.Sc at Mohali.",
+  },
+];
+
+const bscQuestions: readonly (readonly [string, string])[] = [
+  [
+    "Who can apply for a B.Sc at ITHS?",
+    "Students who have passed Class 12 with Physics, Chemistry and Biology (PCB). At Mohali, the B.Sc in Clinical Embryology & ART, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition and Cancer Biology asks for 50% marks. For Molecular Medicine, minimum marks follow the university's rules. For other campuses, an admissions counsellor confirms the marks.",
+  ],
+  [
+    "Is there an entrance test for the B.Sc?",
+    "No. There is no entrance test for admission to the B.Sc. ITHS-SET is an optional, free scholarship test for scholarships of up to ₹1 Lakh, and admission does not depend on it.",
+  ],
+];
+
+function CoursesAfter12thPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/courses-after-12th/",
+          "Courses after Class 12 (PCB): B.Sc at ITHS",
+          "B.Sc courses after Class 12 with PCB at ITHS: clinical embryology, cancer biology, stem cell, nutrigenetics and molecular medicine. No entrance test.",
+          "Courses after Class 12",
+        )}
+      />
+      <Hero
+        eyebrow="Undergraduate courses"
+        title="Courses after Class 12"
+        intro="After Class 12 with Physics, Chemistry and Biology (PCB), you can study a B.Sc in five ITHS departments. The B.Sc takes 3 years, or 4 years for B.Sc (Hons with Research). There is no entrance test for admission."
+        image="/admissions/after-class-12-hero.png"
+        imagePosition="center 64%"
+      />
+
+      <section className={styles.section} aria-labelledby="bsc-courses-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>B.Sc courses</p>
+            <h2 id="bsc-courses-title">Choose a B.Sc</h2>
+            <p>Each department page gives the campuses, eligibility and the university that awards the degree.</p>
+          </header>
+          <div className={styles.courseGrid}>
+            {bscCourses.map(course => (
+              <article className={styles.courseCard} key={course.href}>
+                <Link href={course.href} className={styles.courseImage}>
+                  <Image src={course.image} alt="" fill quality={100} sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,33vw" />
+                </Link>
+                <div>
+                  <span>B.Sc · 3 or 4 years</span>
+                  <h3><Link href={course.href}>{course.title}</Link></h3>
+                  <p>{course.text}</p>
+                  <Link className={styles.inlineLink} href={course.href}>
+                    Explore department <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className={styles.sectionNote}>Neuroscience has no B.Sc for 2027-28. It starts at M.Sc level.</p>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt} aria-labelledby="bsc-questions-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Questions</p>
+            <h2 id="bsc-questions-title">Questions about B.Sc admission</h2>
+          </header>
+          <AdmissionsFaqAccordion questions={bscQuestions} label="B.Sc questions" />
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
+}
+
+const graduationCourses = [
+  {
+    levels: "M.Sc · PG Diploma",
+    title: "Clinical Embryology & ART",
+    href: "/departments/clinical-embryology/",
+    image: courseCatalogue[0].image,
+    text: "M.Sc at Mohali, Hoshiarpur, Shimla Hills and Bhopal; PG Diploma at Mohali and Bhopal.",
+  },
+  {
+    levels: "M.Sc",
+    title: "Stem Cell & Regenerative Medicine",
+    href: "/departments/stem-cell-regenerative-medicine/",
+    image: courseCatalogue[1].image,
+    text: "M.Sc at Mohali.",
+  },
+  {
+    levels: "M.Sc · PG Diploma",
+    title: "Nutrigenetics & Personalized Nutrition",
+    href: "/departments/nutrigenetics/",
+    image: courseCatalogue[2].image,
+    text: "M.Sc and the PG Diploma in Nutrigenetics & Dietetics, at Mohali.",
+  },
+  {
+    levels: "M.Sc",
+    title: "Molecular Medicine",
+    href: "/departments/molecular-medicine/",
+    image: courseCatalogue[3].image,
+    text: "M.Sc at Mohali, 2 years with a project.",
+  },
+  {
+    levels: "M.Sc",
+    title: "Cancer Biology",
+    href: "/departments/cancer-biology/",
+    image: courseCatalogue[4].image,
+    text: "M.Sc at Mohali.",
+  },
+  {
+    levels: "M.Sc",
+    title: "Neuroscience",
+    href: "/departments/neuroscience/",
+    image: courseCatalogue[5].image,
+    text: "M.Sc at Mohali, 2 years with a project. Final-year B.Sc students can apply.",
+  },
+];
+
+const graduationEligibilityRows: readonly [string, string][] = [
+  ["Clinical Embryology & ART", "B.Sc in Life Sciences with 50% marks. MBBS, BDS and BAMS graduates can also apply"],
+  ["Stem Cell & Regenerative Medicine", "B.Sc in Life Sciences with 50% marks"],
+  ["Nutrigenetics & Personalized Nutrition", "B.Sc in Life Sciences, Nutrition, Biotechnology, Biochemistry or Microbiology with 50% marks. MBBS, BDS and BAMS graduates can also apply"],
+  ["Molecular Medicine", "B.Sc in Life Sciences, Biomedical Sciences, Biotechnology, Microbiology, Zoology, Botany, Biochemistry or a related subject"],
+  ["Cancer Biology", "B.Sc in Life Sciences with 50% marks. MBBS and BDS graduates can also apply"],
+  ["Neuroscience", "B.Sc in Life Sciences, Biomedical Sciences, Psychology, Biotechnology, Zoology, Microbiology or a related subject. Final-year students can apply"],
+  ["PG Diploma in Clinical Embryology & ART", "B.Sc, MBBS, BDS, BAMS or BHMS, with 50% marks"],
+  ["PG Diploma in Nutrigenetics & Dietetics", "A bachelor's degree in Nutrition & Dietetics, Food Science, Home Science, Biotechnology, Biochemistry, Microbiology, Genetics, Life Sciences, Biomedical Sciences, Nursing or an allied health science"],
+];
+
+function CoursesAfterGraduationPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/courses-after-graduation/",
+          "M.Sc and PG Diploma Courses after Graduation | ITHS",
+          "M.Sc courses in six departments and PG Diplomas in clinical embryology and nutrigenetics at ITHS. Who can apply, how long each takes, and where.",
+          "Courses after graduation",
+        )}
+      />
+      <Hero
+        eyebrow="Postgraduate courses"
+        title="Courses after graduation"
+        intro="After a bachelor's degree, you can study an M.Sc in any of the six ITHS departments, or a PG Diploma in Clinical Embryology & ART or in Nutrigenetics & Dietetics. The M.Sc takes 2 years. The PG Diploma in Clinical Embryology & ART takes 1 year, and the PG Diploma in Nutrigenetics & Dietetics 1 year. There is no entrance test for admission."
+        image="/admissions/after-graduation-hero.png"
+        imagePosition="center 86%"
+      />
+
+      <section className={styles.section} aria-labelledby="pg-courses-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Postgraduate options</p>
+            <h2 id="pg-courses-title">Choose an M.Sc or PG Diploma</h2>
+          </header>
+          <div className={styles.courseGrid}>
+            {graduationCourses.map(course => (
+              <article className={styles.courseCard} key={course.href}>
+                <Link href={course.href} className={styles.courseImage}>
+                  <Image src={course.image} alt="" fill quality={100} sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,33vw" />
+                </Link>
+                <div>
+                  <span>{course.levels}</span>
+                  <h3><Link href={course.href}>{course.title}</Link></h3>
+                  <p>{course.text}</p>
+                  <Link className={styles.inlineLink} href={course.href}>
+                    Explore department <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt} aria-labelledby="pg-eligibility-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Eligibility</p>
+            <h2 id="pg-eligibility-title">Who can apply for the M.Sc and PG Diploma</h2>
+          </header>
+          <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Eligibility for M.Sc and PG Diploma courses">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Course</th>
+                  <th scope="col">Who can apply (Mohali)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {graduationEligibilityRows.map(([course, who]) => (
+                  <tr key={course}>
+                    <th scope="row">{course}</th>
+                    <td>{who}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={styles.sectionNote}>
+            The table shows the Mohali rules. For the Clinical Embryology &amp; ART M.Sc, BHMS graduates can also apply at Hoshiarpur, and Shimla Hills asks for a B.Sc in Life Sciences with 50% marks. For other campuses, ask an admissions counsellor. Duration of the PG Diploma in Nutrigenetics &amp; Dietetics: 1 year, to be confirmed by ITHS.
+          </p>
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
+}
+
+const phdRows: readonly [string, string, string][] = [
+  ["Clinical Embryology & ART", "/departments/clinical-embryology/", "M.Sc, MD or MS with 55% marks. Admission is through an entrance test, an interview and a research proposal"],
+  ["Stem Cell & Regenerative Medicine", "/departments/stem-cell-regenerative-medicine/", "A master's degree in Biotechnology, Biochemistry, Microbiology, Zoology, Botany, Biomedical Sciences, Life Sciences or a related biological science"],
+  ["Nutrigenetics & Personalized Nutrition", "/departments/nutrigenetics/", "A master's degree in Nutrition & Dietetics, Food Science, Biochemistry, Biotechnology, Microbiology, Life Sciences or a related biological science"],
+  ["Molecular Medicine", "/departments/molecular-medicine/", "A master's degree in Biotechnology, Biochemistry, Microbiology, Biomedical Sciences, Zoology, Life Sciences or a related biological science"],
+  ["Cancer Biology", "/departments/cancer-biology/", "A master's degree in Life Sciences, Biotechnology, Biochemistry, Microbiology, Zoology, Botany, Biomedical Sciences or a related biological science"],
+  ["Neuroscience", "/departments/neuroscience/", "A master's degree in Neuroscience, Psychology, Zoology, Biotechnology, Biochemistry, Biomedical Sciences, Life Sciences or a related biological science"],
+];
+
+function CoursesAfterPostGraduationPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/courses-after-post-graduation/",
+          "PhD Courses at ITHS: Six Departments",
+          "PhD at ITHS in six departments, at Mohali with Rayat Bahra University. Who can apply, and how admission works: an entrance test and an interview.",
+          "Courses after post-graduation",
+        )}
+      />
+      <Hero
+        eyebrow="After a master's degree"
+        title="PhD courses at ITHS"
+        intro="After a master's degree, you can apply for a PhD in any of the six ITHS departments at Mohali, where Rayat Bahra University awards the degree. PhD admission includes an entrance test and an interview."
+        image="/admissions/after-post-graduation-hero.png"
+        imagePosition="center 76%"
+      />
+
+      <section className={styles.section} aria-labelledby="phd-courses-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Doctoral courses</p>
+            <h2 id="phd-courses-title">Choose a PhD</h2>
+          </header>
+          <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="PhD courses and who can apply">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">PhD</th>
+                  <th scope="col">Who can apply</th>
+                </tr>
+              </thead>
+              <tbody>
+                {phdRows.map(([name, href, who]) => (
+                  <tr key={name}>
+                    <th scope="row">
+                      <Link className={styles.tableLink} href={href}>{name}</Link>
+                    </th>
+                    <td>{who}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={styles.sectionNote}>
+            The PhD in Clinical Embryology &amp; ART also runs at Bhopal. For the length of a PhD, ask an admissions counsellor.
+          </p>
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
+}
+
+const eligibilityLevels = [
+  {
+    level: "Undergraduate",
+    title: "B.Sc",
+    icon: "microscope" as SiteIconName,
+    text: "Class 12 with Physics, Chemistry and Biology (PCB). At Mohali, Clinical Embryology & ART, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition and Cancer Biology ask for 50% marks; for Molecular Medicine, minimum marks follow the university's rules. For other campuses, an admissions counsellor confirms the marks. No entrance test.",
+  },
+  {
+    level: "Postgraduate",
+    title: "M.Sc",
+    icon: "certificate" as SiteIconName,
+    text: "A bachelor's degree in a related science. Clinical Embryology & ART, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition and Cancer Biology ask for 50% marks; for Molecular Medicine and Neuroscience, ask an admissions counsellor. Some M.Sc courses also accept MBBS, BDS or BAMS graduates. No entrance test.",
+  },
+  {
+    level: "Diploma",
+    title: "PG Diploma",
+    icon: "graduation" as SiteIconName,
+    text: "A bachelor's degree in a related subject. Clinical Embryology & ART accepts B.Sc, MBBS, BDS, BAMS or BHMS with 50% marks. Nutrigenetics & Dietetics accepts a bachelor's degree in Nutrition & Dietetics, Food Science, Home Science, Biotechnology, Biochemistry, Microbiology, Genetics, Life Sciences, Biomedical Sciences, Nursing or an allied health science. No entrance test.",
+  },
+  {
+    level: "Doctoral",
+    title: "PhD",
+    icon: "university" as SiteIconName,
+    text: "A master's degree in a related subject. Admission includes an entrance test and an interview.",
+  },
+];
+
+const eligibilityQuestions: readonly (readonly [string, string])[] = [
+  [
+    "Is there a relaxation in marks for reserved categories?",
+    "ITHS has not announced this yet. Ask an admissions counsellor on +91 76966 14978.",
+  ],
+  [
+    "Can final-year students apply?",
+    "For the M.Sc in Neuroscience, yes: final-year B.Sc students can apply. For other courses, ask an admissions counsellor.",
+  ],
+];
+
+function EligibilityPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/eligibility/",
+          "Eligibility for B.Sc, M.Sc, PG Diploma and PhD | ITHS",
+          "Who can apply to ITHS: Class 12 with PCB for the B.Sc, a bachelor's degree for the M.Sc and PG Diploma, and a master's degree for the PhD.",
+          "Eligibility",
+        )}
+      />
+      <Hero
+        eyebrow="Entry requirements"
+        title="Who can apply"
+        intro="Eligibility depends on the level and the course. This page gives the general rule for each level. Each department page gives the exact subjects and marks."
+        image="/admissions/specialised-courses-hero.png"
+        imagePosition="center 48%"
+      />
+
+      <section className={styles.section} aria-labelledby="eligibility-levels-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Entry requirements</p>
+            <h2 id="eligibility-levels-title">Requirements by level</h2>
+          </header>
+          <div className={styles.eligibilityGrid}>
+            {eligibilityLevels.map((item, index) => (
+              <article className={styles.eligibilityCard} key={item.title}>
+                <div className={styles.eligibilityCardTop}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <i><SiteIcon name={item.icon} /></i>
+                </div>
+                <small>{item.level}</small>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <aside className={styles.eligibilityNote}>
+            <span className={styles.eligibilityNoteIcon}><SiteIcon name="clipboardCheck" /></span>
+            <div>
+              <strong>Keep your mark sheets ready</strong>
+              <p>An admissions counsellor checks your subjects and marks for your course and campus.</p>
+            </div>
+            <Link href="/enquire/">
+              Ask an admissions counsellor <SiteIcon name="arrowRight" />
+            </Link>
+          </aside>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt} aria-labelledby="eligibility-questions-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Questions</p>
+            <h2 id="eligibility-questions-title">Eligibility questions</h2>
+          </header>
+          <AdmissionsFaqAccordion questions={eligibilityQuestions} label="Eligibility questions" />
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
 }
 
 const applicationProcessSteps: { title: string; icon: SiteIconName }[] = [
+  { title: "Enquiry", icon: "phone" },
   { title: "Apply online", icon: "arrowUpRight" },
-  { title: "Submit documents", icon: "document" },
-  { title: "Make payment", icon: "creditCard" },
-  { title: "Track your application", icon: "clipboardCheck" },
+  { title: "Counselling", icon: "users" },
+  { title: "Documents", icon: "document" },
+  { title: "Confirm your seat", icon: "clipboardCheck" },
 ];
 
-const applicationProcessDetails: { title: string; description: string; icon: SiteIconName; notes: string[] }[] = [
-  { title: "Apply online", icon: "arrowUpRight", description: "Choose the programme and campus you are interested in, then start an application enquiry.", notes: ["Check the programme and study level", "Select your preferred partner campus", "Keep your contact details current"] },
-  { title: "Submit documents", icon: "document", description: "Ask admissions for the current checklist and the correct way to send your records.", notes: ["Keep academic marksheets and certificates ready", "Prepare identity details if requested", "Send clear, complete copies"] },
-  { title: "Make payment", icon: "creditCard", description: "Confirm the applicable fees, due dates and payment instructions with the relevant university.", notes: ["Request the current fee structure", "Use only the official payment instructions", "Save the receipt or payment reference"] },
-  { title: "Track your application", icon: "clipboardCheck", description: "Keep your application reference and follow up with admissions if you need an update.", notes: ["Save acknowledgement messages", "Check your email and phone regularly", "Contact admissions about the next step"] },
+const applicationProcessDetails: { title: string; description: string; icon: SiteIconName }[] = [
+  {
+    title: "Send an enquiry",
+    icon: "phone",
+    description: "Tell us the course and campus you are thinking about. Call or WhatsApp +91 76966 14978, or use the enquiry form.",
+  },
+  {
+    title: "Apply online",
+    icon: "arrowUpRight",
+    description: "Fill in the application form on the Apply online page.",
+  },
+  {
+    title: "Talk to an admissions counsellor",
+    icon: "users",
+    description: "Ask about the course, eligibility, campus, fees and hostel.",
+  },
+  {
+    title: "Get your documents verified",
+    icon: "document",
+    description: "Share your mark sheets, ID proof and a photograph. The counsellor gives you the full list for your course.",
+  },
+  {
+    title: "Confirm your seat",
+    icon: "clipboardCheck",
+    description: "Ask your admissions counsellor how to confirm your seat at your campus.",
+  },
+];
+
+const howToApplyQuestions: readonly (readonly [string, string])[] = [
+  [
+    "What documents do I need to apply?",
+    "Keep your mark sheets, ID proof and a photograph ready. Your admissions counsellor shares the full list of documents for your course and campus.",
+  ],
+  [
+    "Do I have to take ITHS-SET to apply?",
+    "No. ITHS-SET is an optional scholarship test, and admission does not depend on it. Take it only if you want to try for a scholarship of up to ₹1 Lakh.",
+  ],
 ];
 
 function ApplicationProcessPage() {
-  return <main id="main-content" className={styles.processPage}><section className={styles.processHero} aria-labelledby="application-process-title">
-    <Image className={styles.processImage} src="/admissions/admissions-hero.png" alt="" fill priority quality={100} sizes="100vw" />
-    <div className={styles.processPhotoShade} />
-    <div className={styles.processContent}>
-      <p className={styles.processLabel}>Admissions process</p>
-      <h1 id="application-process-title">Your application,<br /><span>step by step</span></h1>
-      <p className={styles.processIntro}>Choose your programme, prepare the required documents, and follow each step with guidance from admissions.</p>
-      <div className={styles.processSteps} aria-label="Application steps">
-        {applicationProcessSteps.map((step, index) => <Fragment key={step.title}>
-          <div className={styles.processStep}><span className={styles.processIcon}><SiteIcon name={step.icon} /></span><span className={styles.processStepTitle}>{step.title}</span></div>
-          {index < applicationProcessSteps.length - 1 && <span className={styles.processArrow} aria-hidden="true"><SiteIcon name="arrowRight" /></span>}
-        </Fragment>)}
-      </div>
-      <div className={styles.processActions}><Link className={styles.processApply} href="/apply/">Apply online <SiteIcon name="arrowRight" /></Link><Link className={styles.processContact} href="/enquire/">Contact admissions</Link></div>
-    </div>
-  </section><section className={styles.processDetails} aria-labelledby="process-details-title"><div className={styles.processDetailsContainer}>
-    <header className={styles.processDetailsHead}><p className={styles.processDetailsLabel}>Your next steps</p><h2 id="process-details-title">A clear process from application to enrolment</h2><p>Use these steps to prepare. Admissions can confirm the latest requirements, documents and timelines for your programme and campus.</p></header>
-    <div className={styles.processDetailGrid}>{applicationProcessDetails.map((step,index)=><article className={styles.processDetailCard} key={step.title}><div className={styles.processDetailTop}><span>{String(index + 1).padStart(2,"0")}</span><i><SiteIcon name={step.icon} /></i></div><h3>{step.title}</h3><p>{step.description}</p><ul>{step.notes.map(note=><li key={note}>{note}</li>)}</ul></article>)}</div>
-    <div className={styles.processChecklist}><div><p className={styles.processDetailsLabel}>Get ready</p><h3>Keep these details handy</h3></div><ul><li>Your latest qualification and marks</li><li>Programme and campus preference</li><li>A working phone number and email address</li><li>Copies of records requested by admissions</li></ul></div>
-    <div className={styles.processHelp}><div><h3>Need help with a step?</h3><p>Admissions can guide you on eligibility, documents, fees and the next action for your application.</p></div><Link className={styles.processApply} href="/enquire/">Contact admissions <SiteIcon name="arrowRight" /></Link></div>
-  </div></section></main>;
+  return (
+    <main id="main-content" className={styles.processPage}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/how-to-apply/",
+          "How to Apply to ITHS: Five Steps",
+          "How to apply to ITHS for 2027-28 in five steps: enquiry, online application, counselling, document verification and seat confirmation. Documents you need.",
+          "How to apply",
+        )}
+      />
+      <section className={styles.processHero} aria-labelledby="application-process-title">
+        <Image className={styles.processImage} src="/admissions/admissions-hero.png" alt="" fill priority quality={100} sizes="100vw" />
+        <div className={styles.processPhotoShade} />
+        <div className={styles.processContent}>
+          <p className={styles.processLabel}>Admissions process</p>
+          <h1 id="application-process-title">How to apply, step by step</h1>
+          <p className={styles.processIntro}>
+            Applying to ITHS takes five steps, with an admissions counsellor to guide you. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma.
+          </p>
+          <div className={styles.processSteps} aria-label="Application steps">
+            {applicationProcessSteps.map((step, index) => (
+              <Fragment key={step.title}>
+                <div className={styles.processStep}>
+                  <span className={styles.processIcon}><SiteIcon name={step.icon} /></span>
+                  <span className={styles.processStepTitle}>{step.title}</span>
+                </div>
+                {index < applicationProcessSteps.length - 1 && (
+                  <span className={styles.processArrow} aria-hidden="true">
+                    <SiteIcon name="arrowRight" />
+                  </span>
+                )}
+              </Fragment>
+            ))}
+          </div>
+          <div className={styles.processActions}>
+            <Link className={styles.processApply} href="/apply/">
+              Apply online <SiteIcon name="arrowRight" />
+            </Link>
+            <Link className={styles.processContact} href="/contact/">
+              Contact admissions
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.processDetails} aria-labelledby="process-details-title">
+        <div className={styles.processDetailsContainer}>
+          <header className={styles.processDetailsHead}>
+            <p className={styles.processDetailsLabel}>The five steps</p>
+            <h2 id="process-details-title">From enquiry to your seat</h2>
+          </header>
+          <div className={styles.processDetailGrid}>
+            {applicationProcessDetails.map((step, index) => (
+              <article className={styles.processDetailCard} key={step.title}>
+                <div className={styles.processDetailTop}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <i><SiteIcon name={step.icon} /></i>
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className={styles.processChecklist}>
+            <div>
+              <p className={styles.processDetailsLabel}>Documents &amp; details</p>
+              <h3>Keep these ready</h3>
+            </div>
+            <ul>
+              <li>Mark sheets of your latest qualification</li>
+              <li>ID proof</li>
+              <li>A photograph</li>
+              <li>The course and campus you prefer</li>
+              <li>A mobile number and email address you use</li>
+            </ul>
+          </div>
+
+          <div className={styles.processHelp}>
+            <div>
+              <h3>Need help with a step?</h3>
+              <p>Call or WhatsApp +91 76966 14978. Calls are answered Monday to Saturday, 9 am to 6 pm.</p>
+            </div>
+            <Link className={styles.processApply} href="/contact/">
+              Contact admissions <SiteIcon name="arrowRight" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt} aria-labelledby="how-to-apply-questions-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Questions</p>
+            <h2 id="how-to-apply-questions-title">Questions about applying</h2>
+          </header>
+          <AdmissionsFaqAccordion questions={howToApplyQuestions} label="Questions about applying" />
+        </div>
+      </section>
+    </main>
+  );
 }
 
-function CourseCards({ filter }: { filter: "undergraduate" | "graduate" | "doctoral" | "all" }) {
-  const courses = courseCatalogue.filter(course => filter === "all" || filter === "undergraduate" && /B\.Sc|B\.Tech/.test(course.levels) || filter === "graduate" && /M\.Sc|PG Diploma/.test(course.levels) || filter === "doctoral" && /Ph\.D/.test(course.levels));
-  return <div className={styles.courseGrid}>{courses.map(course => <article className={styles.courseCard} key={course.href}><Link href={course.href} className={styles.courseImage}><Image src={course.image} alt="" fill quality={100} sizes="(max-width:700px) 100vw,(max-width:1000px) 50vw,33vw" /></Link><div><span>{course.levels}</span><h3><Link href={course.href}>{course.title}</Link></h3><p>{course.description}</p><Link className={styles.inlineLink} href={course.href}>Explore course <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div>;
+const importantDateRows: readonly [string, string][] = [
+  ["Last date to apply for ITHS-SET", "May 2027"],
+  ["Applications open", "Not announced yet"],
+  ["Last date to apply", "Not announced yet"],
+  ["Classes start", "Not announced yet"],
+];
+
+function ImportantDatesPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/important-dates/",
+          "Admissions 2027-28: Important Dates | ITHS",
+          "Important dates for ITHS admissions 2027-28. The last date to apply for ITHS-SET is May 2027. Other dates are listed here once ITHS announces them.",
+          "Important dates",
+        )}
+      />
+      <Hero
+        eyebrow="Admissions · 2027-28"
+        title="Important dates for 2027-28"
+        intro="The last date to apply for ITHS-SET, the scholarship test, is May 2027. The dates for applications, counselling and the start of classes are not announced yet. This page will list them once ITHS confirms them."
+        image="/admissions/admissions-overview-hero.png"
+        imagePosition="center 58%"
+      />
+
+      <section className={styles.section} aria-labelledby="dates-so-far-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Dates</p>
+            <h2 id="dates-so-far-title">Dates so far</h2>
+          </header>
+          <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Admissions 2027-28 dates so far">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">What</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {importantDateRows.map(([item, dateValue]) => (
+                  <tr key={item}>
+                    <th scope="row">{item}</th>
+                    <td>{dateValue}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <aside className={styles.eligibilityNote}>
+            <span className={styles.eligibilityNoteIcon}><SiteIcon name="clock" /></span>
+            <div>
+              <strong>For the latest dates</strong>
+              <p>Call or WhatsApp +91 76966 14978.</p>
+            </div>
+            <Link href="/enquire/">
+              Ask for dates <SiteIcon name="arrowRight" />
+            </Link>
+          </aside>
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
 }
 
-export function AdmissionsOverviewPage() {
-  const links = [["Courses after Class 10", "/admissions/courses-after-10th/", "Plan your next study step"], ["Courses after Class 12", "/admissions/courses-after-12th/", "Explore undergraduate routes"], ["After graduation", "/admissions/courses-after-graduation/", "Compare postgraduate study"], ["After post-graduation", "/admissions/courses-after-post-graduation/", "Explore doctoral pathways"], ["Specialised courses", "/admissions/specialised-courses/", "Browse specialist subjects"], ["Industry-embedded courses", "/admissions/industry-embedded-courses/", "Ask about practical learning"], ["Lateral entry", "/admissions/lateral-entry-programmes/", "Request a prior-study review"], ["Eligibility", "/admissions/eligibility/", "Check entry requirements"], ["How to apply", "/admissions/how-to-apply/", "Follow the application steps"], ["Important dates", "/admissions/important-dates/", "Get the current schedule"], ["Scholarships & ITHS-SET", "/admissions/scholarships-iths-set/", "Ask about current terms"], ["National Scholarship Portal", "/admissions/national-scholarship-portal/", "Check government schemes"], ["For parents", "/admissions/for-parents/", "Plan with your family"], ["Apply online", "/apply/", "Choose a campus and prepare an enquiry"], ["ITHS-SET", "/iths-set/", "Explore the scholarship test and registration"]];
-  return <main id="main-content" className={styles.page}><Hero eyebrow="Admissions · 2027-28" title="Plan your next step at ITHS" intro="Explore health science study pathways, check entry requirements and get guidance from the admissions team." image="/admissions/admissions-overview-hero.png" imagePosition="center 58%" /><section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Find your route</p><h2>Admissions guidance, in one place</h2><p>Choose the page that fits your qualification or question. Programme availability and requirements vary by course and campus.</p></header><div className={styles.linkGrid}>{links.map(([title,href,text],index)=><Link href={href} key={href}><span className={styles.cardTop}><span className={styles.cardNumber}>{String(index + 1).padStart(2, "0")}</span><span className={styles.linkVisual}><SiteIcon name={admissionCardIcons[href]} /></span></span><h3>{title}</h3><p>{text}</p><b>View guidance <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></b></Link>)}</div><div className={styles.campusStrip}><div className={styles.campusIntro}><p className={styles.eyebrow}>Study locations</p><h2>Find your campus</h2><p>Explore six university partners. Programme availability varies by campus.</p><span className={styles.campusCount}><SiteIcon name="university" />6 partner campuses</span></div><div className={styles.campusGrid}>{campuses.map(campus=><Link className={styles.campusCard} href={campus.href} key={campus.href}><span className={styles.campusPhoto}><Image src={campusImages[campus.href]} alt="" fill sizes="56px" /></span><span className={styles.campusText}><strong>{campus.title}</strong><small>Explore campus</small></span><span className={styles.campusArrow} aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></Link>)}</div></div><div className={styles.contactBanner}><div className={styles.contactCopy}><p className={styles.eyebrow}>Personalised course guidance</p><h2>Need help choosing your next step?</h2><p>Share your qualification, subject interests and preferred campus with admissions.</p></div><Link className={styles.primaryButton} href="/enquire/">Start an enquiry <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section></main>;
+const parentQuestions: readonly (readonly [string, string])[] = [
+  [
+    "Who awards the degree?",
+    "ITHS is an institute. The partner university at your child's campus awards the degree or diploma: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills and Scope Global Skills University at Bhopal.",
+  ],
+  [
+    "Is there a hostel, and is it safe?",
+    "Mohali, Hoshiarpur and Shimla Hills have separate hostels for boys and girls, with mess, security and Wi-Fi. At Shimla Hills students can also come as day scholars. Bhopal has a partner hostel outside the campus, with security and Wi-Fi, and students travel to the university.",
+  ],
+  [
+    "What are the fees, and is there a scholarship?",
+    "Fee details come from an admissions counsellor, for the course and campus. ITHS-SET is a free, optional scholarship test with scholarships up to ₹1 Lakh; the amount depends on the score. Admission does not depend on ITHS-SET.",
+  ],
+  [
+    "My child is under 18. Can they enquire?",
+    "Yes. A student under 18 can fill in the form with a parent or guardian's name and mobile number. ITHS calls or messages only after the parent or guardian contacts admissions on +91 76966 14978 and gives consent. Parents can also fill in the form themselves.",
+  ],
+  [
+    "How do we talk to someone?",
+    "Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm. Each campus page also gives that campus's phone number.",
+  ],
+];
+
+function ForParentsPage() {
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={admissionsStructuredData(
+          "/admissions/for-parents/",
+          "For Parents: Admissions Guide | ITHS",
+          "A guide for parents: who awards the degree or diploma, hostels and security, fees and scholarships, and how to reach an ITHS admissions counsellor.",
+          "For parents",
+        )}
+      />
+      <Hero
+        eyebrow="Planning together"
+        title="A guide for parents and families"
+        intro="Choosing a course is a family decision. This page answers the questions parents ask most, and an admissions counsellor can answer the rest."
+      />
+
+      <section className={styles.section} aria-labelledby="parents-questions-title">
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>For families</p>
+            <h2 id="parents-questions-title">Questions parents ask</h2>
+          </header>
+          <AdmissionsFaqAccordion questions={parentQuestions} label="Questions parents ask" />
+        </div>
+      </section>
+
+      <SharedClosingBand />
+    </main>
+  );
 }
 
 export function AdmissionGuidePage({ href }: { href: string }) {
+  if (href === "/admissions/courses-after-12th/") return <CoursesAfter12thPage />;
+  if (href === "/admissions/courses-after-graduation/") return <CoursesAfterGraduationPage />;
+  if (href === "/admissions/courses-after-post-graduation/") return <CoursesAfterPostGraduationPage />;
+  if (href === "/admissions/eligibility/") return <EligibilityPage />;
   if (href === "/admissions/how-to-apply/") return <ApplicationProcessPage />;
   if (href === "/admissions/important-dates/") return <ImportantDatesPage />;
-  const page = admissionPages[href] ?? admissionPages["/admissions/eligibility/"];
-  const courseFilter = href === "/admissions/courses-after-12th/" ? "undergraduate" : href === "/admissions/courses-after-graduation/" ? "graduate" : href === "/admissions/courses-after-post-graduation/" ? "doctoral" : href === "/admissions/specialised-courses/" ? "all" : null;
-  return <main id="main-content" className={styles.page}><Hero {...page} image={href === "/admissions/courses-after-10th/" ? "/admissions/after-class-12-hero.png" : href === "/admissions/courses-after-graduation/" ? "/admissions/after-graduation-hero.png" : href === "/admissions/courses-after-post-graduation/" ? "/admissions/after-post-graduation-hero.png" : href === "/admissions/industry-embedded-courses/" ? "/admissions/industry-embedded-hero.png" : href === "/admissions/lateral-entry-programmes/" ? "/admissions/lateral-entry-hero.png" : href === "/admissions/specialised-courses/" || href === "/admissions/eligibility/" ? "/admissions/specialised-courses-hero.png" : href === "/admissions/important-dates/" ? "/admissions/admissions-overview-hero.png" : undefined} imagePosition={href === "/admissions/courses-after-10th/" ? "center 64%" : href === "/admissions/courses-after-graduation/" ? "center 86%" : href === "/admissions/courses-after-post-graduation/" ? "center 76%" : href === "/admissions/industry-embedded-courses/" ? "center 72%" : href === "/admissions/lateral-entry-programmes/" ? "center 60%" : href === "/admissions/specialised-courses/" ? "center 58%" : href === "/admissions/eligibility/" ? "center 48%" : href === "/admissions/important-dates/" ? "center 58%" : undefined} /><section className={styles.section}><div className={styles.container}>
-    {href === "/admissions/how-to-apply/" ? <><header className={styles.sectionHead}><p className={styles.eyebrow}>Application journey</p><h2>Five clear steps to get started</h2><p>Use this guide to prepare, then follow the instructions confirmed by admissions for your course and campus.</p></header><ol className={styles.stepGrid}>{[["01","Choose a programme","Compare subject, study level and campus options."],["02","Check eligibility","Review general criteria and ask admissions to confirm your qualification."],["03","Prepare your documents","Ask admissions which records they need and how to submit them."],["04","Discuss next steps","Confirm the course, campus and application steps with admissions."],["05","Confirm enrolment details","Follow the university’s written instructions for fees and enrolment."]].map(([number,title,text])=><li key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></li>)}</ol><div className={styles.resourceCard}><div><h3>Ready to get started?</h3><p>Prepare an application enquiry with your programme and campus choices.</p></div><Link href="/apply/">Go to application page <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></> : href === "/admissions/eligibility/" ? <><header className={styles.sectionHead}><p className={styles.eyebrow}>Entry guidance</p><h2>Requirements by study level</h2><p>Start with the qualification route that fits you. Final subject and marks criteria can vary by programme and campus.</p></header><div className={styles.eligibilityGrid}>{[
-      {level:"Undergraduate",title:"B.Sc. programmes",icon:"microscope" as SiteIconName,text:"Class 12 with relevant science subjects. Many listed B.Sc. pathways require Physics, Chemistry and Biology (PCB)."},
-      {level:"Undergraduate",title:"B.Tech pathway",icon:"graduation" as SiteIconName,text:"Class 12 with Physics, Chemistry and Mathematics (PCM) is listed for Stem Cell & Tissue Engineering."},
-      {level:"Postgraduate",title:"M.Sc. & PG Diploma",icon:"certificate" as SiteIconName,text:"A relevant bachelor’s degree in Life Sciences or Allied Health Sciences is listed for these routes."},
-      {level:"Doctoral",title:"Ph.D. programmes",icon:"university" as SiteIconName,text:"A relevant master’s degree is listed. Confirm current marks criteria and research availability with admissions."},
-    ].map((item,index)=><article className={styles.eligibilityCard} key={item.title}><div className={styles.eligibilityCardTop}><span>{String(index+1).padStart(2,"0")}</span><i><SiteIcon name={item.icon} /></i></div><small>{item.level}</small><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><aside className={styles.eligibilityNote}><span className={styles.eligibilityNoteIcon}><SiteIcon name="clipboardCheck" /></span><div><strong>Before you apply</strong><p>Keep your qualification, subject combination and marks details ready. Admissions can check the current criteria for your chosen course and campus.</p></div><Link href="/enquire/">Ask admissions <SiteIcon name="arrowRight" /></Link></aside></> : href === "/admissions/important-dates/" ? <><header className={styles.sectionHead}><p className={styles.eyebrow}>Dates to confirm</p><h2>Get the dates for your programme</h2><p>A single confirmed calendar is not published here. Ask admissions to verify each date for your selected campus.</p></header><div className={styles.requirementGrid}>{[["Application window","Opening and closing dates"],["Counselling","Available sessions and booking details"],["Course start","Orientation and first day of classes"]].map(([title,text],index)=><article key={title}><span>0{index+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></> : href === "/admissions/national-scholarship-portal/" ? <><header className={styles.sectionHead}><p className={styles.eyebrow}>Official resource</p><h2>Check current government scheme details</h2><p>Use the government portal for live scheme information, application windows and instructions.</p></header><div className={styles.resourceCard}><div><h3>National Scholarship Portal</h3><p>Review scheme eligibility and application details directly with the Government of India portal.</p></div><a href="https://scholarships.gov.in/" target="_blank" rel="noreferrer">Visit the official portal <span aria-hidden="true"><SiteIcon name="arrowUpRight" /></span></a></div></> : <><header className={styles.sectionHead}><p className={styles.eyebrow}>{courseFilter ? "Browse course options" : "Helpful next steps"}</p><h2>{courseFilter ? "Explore relevant programmes" : "Prepare your questions for admissions"}</h2><p>{courseFilter ? "Course levels and availability vary. Open a programme page, then confirm current details with admissions." : "A short conversation can help you confirm the right route before applying."}</p></header>{courseFilter ? <CourseCards filter={courseFilter} /> : <div className={styles.requirementGrid}>{page.points.map((point,index)=><article key={point}><span>0{index+1}</span><p>{point}</p></article>)}</div>}</>}
-    <div className={styles.contactBanner}><div><h2>Get a course-specific answer.</h2><p>Admissions can confirm current eligibility, fees, campus, dates and documents.</p></div><Link className={styles.primaryButton} href="/enquire/">Contact admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
-  </div></section></main>;
+  if (href === "/admissions/for-parents/") return <ForParentsPage />;
+  return <AdmissionsOverviewPage />;
 }
 
-function ImportantDatesPage() {
-  const milestones = [
-    { title: "Application window", icon: "clock" as SiteIconName, description: "Ask when applications open and the final date to submit your form." },
-    { title: "Counselling & documents", icon: "clipboardCheck" as SiteIconName, description: "Confirm counselling availability and when supporting documents are due." },
-    { title: "Course commencement", icon: "clock" as SiteIconName, description: "Check your orientation schedule and expected first day of classes." },
-  ];
-  return <main id="main-content" className={styles.page}><Hero eyebrow="Admissions · 2027-28" title="Plan your application timeline" intro="Important dates can vary by programme and campus. Contact admissions for the latest confirmed schedule before you plan your next step." /><section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Plan ahead</p><h2>Milestones to confirm for your course</h2><p>Get the schedule for your programme and preferred campus directly from admissions.</p></header><div className={styles.dateGrid}>{milestones.map((item,index)=><article className={styles.dateCard} key={item.title}><div className={styles.dateCardTop}><span>{String(index+1).padStart(2,"0")}</span><i><SiteIcon name={item.icon} /></i></div><small>Confirm with admissions</small><h3>{item.title}</h3><p>{item.description}</p></article>)}</div><aside className={styles.eligibilityNote}><span className={styles.eligibilityNoteIcon}><SiteIcon name="clock" /></span><div><strong>Need the current 2027-28 schedule?</strong><p>Share your programme and preferred campus so admissions can confirm the right dates.</p></div><Link href="/enquire/">Ask for dates <SiteIcon name="arrowRight" /></Link></aside><div className={styles.contactBanner}><div><h2>Ready to start your application?</h2><p>Check your eligibility, choose your campus and get the confirmed timeline.</p></div><Link className={styles.primaryButton} href="/apply/">Apply online <SiteIcon name="arrowRight" /></Link></div></div></section></main>;
+function rootStructuredData(href: string, name: string, description: string, breadcrumbName: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `https://ithsedu.in${href}#webpage`,
+        url: `https://ithsedu.in${href}`,
+        name,
+        description,
+        isPartOf: { "@id": "https://ithsedu.in/#website" },
+        about: { "@id": "https://ithsedu.in/#organization" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://ithsedu.in/" },
+          { "@type": "ListItem", position: 2, name: breadcrumbName, item: `https://ithsedu.in${href}` },
+        ],
+      },
+    ],
+  };
 }
 
 export function ApplicationPage() {
-  return <ApplyLandingPage />;
+  return (
+    <>
+      <JsonLd
+        data={rootStructuredData(
+          "/apply/",
+          "Apply Online for 2027-28 | ITHS",
+          "Apply online to ITHS for 2027-28. Choose your campus and course, send your details, and an admissions counsellor will contact you about the next steps.",
+          "Apply online",
+        )}
+      />
+      <ApplyLandingPage />
+    </>
+  );
 }
 
 export function AdmissionEnquiryPage() {
-  return <main id="main-content" className={styles.page}>
-    <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Admissions help</p><h1>Send an enquiry</h1><p>Ask about courses, eligibility, fees, ITHS-SET scholarships or campuses. Tell us what you would like to study and where, and an admissions counsellor will call you back.</p><div className={styles.enquireActions}><Link href="/apply/">Apply online <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link><Link href="/contact/">Contact admissions</Link></div></header></div></section>
-    <section className={styles.formSection}><div className={styles.container}><HomeEnquiryForm variant="enquire" /></div></section>
-  </main>;
+  return (
+    <main id="main-content" className={styles.page}>
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <header className={styles.sectionHead}>
+            <p className={styles.eyebrow}>Admissions help</p>
+            <h1>Send an enquiry</h1>
+            <p>
+              Ask about courses, eligibility, fees, ITHS-SET scholarships or campuses. Tell us what you would like to study and where, and an admissions counsellor will call you back.
+            </p>
+            <div className={styles.enquireActions}>
+              <Link href="/apply/">
+                Apply online <span aria-hidden="true"><SiteIcon name="arrowRight" /></span>
+              </Link>
+              <Link href="/contact/">Contact admissions</Link>
+            </div>
+            <p className={styles.sectionNote}>
+              Helpline: <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a> ·{" "}
+              <a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer">{siteConfig.admissionsEmail}</a>
+            </p>
+          </header>
+        </div>
+      </section>
+      <section className={styles.formSection}>
+        <div className={styles.container}>
+          <HomeEnquiryForm variant="enquire" />
+        </div>
+      </section>
+    </main>
+  );
 }
+
 export function IthsSetPage() {
-  return <IthsSetLandingPage />;
+  return (
+    <>
+      <JsonLd
+        data={rootStructuredData(
+          "/iths-set/",
+          "ITHS-SET: Free Scholarship Test | ITHS",
+          "ITHS-SET is a free, optional online scholarship test: 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it. Apply by May 2027.",
+          "ITHS-SET",
+        )}
+      />
+      <IthsSetLandingPage />
+    </>
+  );
 }

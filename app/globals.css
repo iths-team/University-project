@@ -2168,9 +2168,10 @@ h2 em {
   display: none;
 }
 
-.page-body-campus {
-  background: #f6f7fb;
-  padding-block: 54px 80px;
+.page-body-campus,
+.content-page-campus .page-body-campus.section-pad {
+  background: #ffffff;
+  padding-block: 0;
 }
 
 .content-page-campus {
@@ -2188,6 +2189,7 @@ h2 em {
   width: min(1440px, calc(100% - var(--page-gutter) * 2));
 }
 
+.content-page-campus .page-content-layout.page-content-campus,
 .content-page-cancer-biology .page-content-layout.page-content-cancer-biology {
   width: 100%;
   max-width: none;
@@ -2195,8 +2197,12 @@ h2 em {
   padding: 0;
 }
 
+.content-page-campus .page-article,
 .page-content-campus .page-article {
+  width: 100%;
   max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 .page-content-campus .page-sidebar {

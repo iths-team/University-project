@@ -77,7 +77,7 @@ export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | 
         <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">Leadership</span>
       </nav>
       <h1>Leadership</h1>
-      <p>ITHS is led by its Founder & Director, Ms. Jyoti Garhewal, and its Co-Founder & Director, Prof. Pulakes Purkait.</p>
+      <p>ITHS is led by its Founder &amp; Director, Ms. Jyoti Garhewal, and its Co-Founder &amp; Director, Prof. Pulakes Purkait.</p>
     </header>}
     {leadership.map((person, index) => <LeadershipCard key={person.name} person={person} index={index} showcase={showcase} />)}
   </div>;
@@ -86,8 +86,8 @@ export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | 
 function LeadershipCard({ person, index, showcase }: { person: (typeof leadership)[number]; index: number; showcase: boolean }) {
   if (!showcase) {
     return <article className="leadership-profile">
-      <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={person.image} alt={person.name} /><span className="leadership-badge">{person.badge}</span></div>
-      <div className="leadership-profile-content"><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>{person.description && <p>{person.description}</p>}</div>
+      <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={person.image} alt={`${person.name}, ${person.badge}`} /><span className="leadership-badge">{person.badge}</span></div>
+      <div className="leadership-profile-content"><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>{person.description && <p>{person.description}</p>}<Link className="text-link" href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
     </article>;
   }
 
@@ -99,8 +99,8 @@ function LeadershipCard({ person, index, showcase }: { person: (typeof leadershi
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2.2A5.8 5.8 0 0 1 11.3 13h1.4a5.8 5.8 0 0 1 5.8 5.8V21" /></svg>
         <span>{person.badge}</span>
       </span>
-      <p className="leadership-card-summary">{person.description}</p>
-      <Link className="leadership-card-message-link" href={person.href}>Read {person.title === "Founder" ? "her" : "his"} message <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+      {person.description && <p className="leadership-card-summary">{person.description}</p>}
+      <Link className="button button-primary leadership-card-message-btn" href={person.href} style={{ marginTop: "16px", alignSelf: "flex-start" }}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
     </div>
     <div className="leadership-photo-wrap">
       <img className="leadership-profile-photo" src={person.image} alt={person.name} />
