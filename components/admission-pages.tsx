@@ -1001,9 +1001,9 @@ export function ApplicationPage() {
 export function AdmissionEnquiryPage() {
   return (
     <main id="main-content" className={styles.page}>
-      <section className={styles.section}>
+      <section className={styles.formSection}>
         <div className={styles.container}>
-          <header className={styles.sectionHead}>
+          <header className={`${styles.sectionHead} ${styles.enquireHead}`}>
             <p className={styles.eyebrow}>Admissions help</p>
             <h1>Send an enquiry</h1>
             <p>
@@ -1020,10 +1020,6 @@ export function AdmissionEnquiryPage() {
               <a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer">{siteConfig.admissionsEmail}</a>
             </p>
           </header>
-        </div>
-      </section>
-      <section className={styles.formSection}>
-        <div className={styles.container}>
           <HomeEnquiryForm variant="enquire" />
         </div>
       </section>
