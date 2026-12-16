@@ -77,7 +77,7 @@ export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | 
         <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">Leadership</span>
       </nav>
       <h1>Leadership</h1>
-      <p>ITHS is led by its Founder &amp; Director, Ms. Jyoti Garhewal, and its Co-Founder &amp; Director, Prof. Pulakes Purkait.</p>
+      <p>ITHS is led by its Founder &amp; Director, Ms. Jyoti Garhewal, and its Co-Founder &amp; Director, Prof. (Dr.) Pulakes Purkait.</p>
     </header>}
     {leadership.map((person, index) => <LeadershipCard key={person.name} person={person} index={index} showcase={showcase} />)}
   </div>;
@@ -99,8 +99,12 @@ function LeadershipCard({ person, index, showcase }: { person: (typeof leadershi
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2.2A5.8 5.8 0 0 1 11.3 13h1.4a5.8 5.8 0 0 1 5.8 5.8V21" /></svg>
         <span>{person.badge}</span>
       </span>
+      <p className="leadership-card-qualification">{person.qualification}</p>
       {person.description && <p className="leadership-card-summary">{person.description}</p>}
-      <Link className="button button-primary leadership-card-message-btn" href={person.href} style={{ marginTop: "16px", alignSelf: "flex-start" }}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+      <div className="leadership-card-actions">
+        <Link className="button button-primary leadership-card-message-btn" href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+        <Link className="leadership-card-profile-link" href={person.profileHref}>Read more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+      </div>
     </div>
     <div className="leadership-photo-wrap">
       <img className="leadership-profile-photo" src={person.image} alt={person.name} />

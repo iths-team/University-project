@@ -2192,6 +2192,63 @@ body:has([data-notice-dock]) {
   box-shadow: 0 22px 46px #1a1a4124;
 }
 
+.home-leader-qualification {
+  margin: 10px 0 0 !important;
+  color: #b9cbdd !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+
+.home-leader-stats {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+
+.home-leader-stats div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 11px;
+  border: 1px solid #ffffff1f;
+  border-radius: 8px;
+  background: #ffffff0f;
+}
+
+.home-leader-stats dt {
+  color: #cbd9e7;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.home-leader-stats dd {
+  margin: 0;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.home-leader-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-leader-profile-link span {
+  color: #f05b5d;
+  transition: transform .2s ease;
+}
+
+.home-leader-profile-link:hover span {
+  transform: translateX(3px);
+}
+
 .home-research {
   padding-block: clamp(36px, 4vw, 56px);
   background: #f7f8fa;

@@ -1,5 +1,6 @@
 import { courseCatalogue } from "@/lib/course-catalogue";
 import { departments } from "@/lib/department-data";
+import { teamRoutePages } from "@/lib/team-data";
 
 export type SitePage = { title: string; href: string; description?: string; status?: string };
 export type NavigationGroup = { label: string; href: string; columns?: { title: string; items: SitePage[] }[]; items?: SitePage[]; direct?: boolean };
@@ -9,7 +10,7 @@ const pages = (items: [string, string, string?][]): SitePage[] => items.map(([ti
 export const navigation: NavigationGroup[] = [
   {
     label: "About", href: "/about/", columns: [
-      { title: "About ITHS", items: pages([["About ITHS", "/about/"], ["Founder’s Message", "/about/founder-message/"], ["Co-Founder’s Message", "/about/director-message/"], ["Awards and Recognitions", "/about/awards-and-recognitions/"], ["Leadership", "/about/leadership/"], ["Faculty", "/about/faculty/"], ["Labs", "/about/labs/"], ["Approvals and Recognition", "/about/approvals-and-recognition/"]]) },
+      { title: "About ITHS", items: pages([["About ITHS", "/about/"], ["Founder’s Message", "/about/founder-message/"], ["Co-Founder’s Message", "/about/director-message/"], ["Awards and Recognitions", "/about/awards-and-recognitions/"], ["Leadership", "/about/leadership/"], ["ITHS Team", "/about/iths-team/"], ["Faculty", "/about/faculty/"], ["Labs", "/about/labs/"], ["Approvals and Recognition", "/about/approvals-and-recognition/"]]) },
       { title: "Governance", items: pages([["Governance", "/governance/"], ["Board of Governance", "/governance/board-of-governance/"], ["Board of Management", "/governance/board-of-management/"], ["IQAC", "/governance/iqac/", "Shown when constituted by ITHS"]]) },
       { title: "Partnerships", items: pages([["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
     ]
@@ -83,6 +84,7 @@ export const routePages: SitePage[] = [
   ...courseCatalogue.map(course => ({ title: course.title, href: course.href })),
   ...courseCatalogue.map(course => ({ title: course.title, href: course.departmentHref })),
   ...departments.map(department => ({ title: department.name, href: department.href })),
+  ...teamRoutePages.map(page => ({ title: page.title, href: page.href })),
   { title: "Departments and courses at ITHS", href: "/departments/" },
   { title: "Health Science Courses", href: "/academics/" },
   { title: "Enquire", href: "/enquire/" },
@@ -97,6 +99,7 @@ const uniquePages = [...new Map(routePages.map(page => {
 export const allRoutePages = uniquePages;
 
 export const pageDescriptions: Record<string, string> = {
+  ...Object.fromEntries(teamRoutePages.map(page => [page.href, page.description])),
   "/departments/": "Six departments at ITHS, from clinical embryology to neuroscience: the levels each one teaches, the campuses and the university that awards the degree.",
   "/departments/clinical-embryology/": "Clinical embryology and ART courses from B.Sc to PhD with ITHS. Levels at each campus, who can apply, duration and the university that awards each degree.",
   "/departments/stem-cell-regenerative-medicine/": "Stem cell and regenerative medicine courses at Mohali and Shimla Hills: B.Sc, M.Sc and PhD. Who can apply, duration and who awards the degree.",
@@ -105,9 +108,9 @@ export const pageDescriptions: Record<string, string> = {
   "/departments/molecular-medicine/": "Molecular medicine courses at Mohali with Rayat Bahra University: B.Sc, M.Sc and PhD. What the subject is, who can apply and how long each course takes.",
   "/departments/neuroscience/": "M.Sc and PhD in Neuroscience at Mohali with Rayat Bahra University. Who can apply, how long the M.Sc takes, and how PhD admission works.",
   "/about/": "ITHS is an institute that has taught courses from B.Sc to PhD since 2023, with partner universities that award the degree. Departments, campuses, leaders.",
-  "/about/leadership/": "Who leads the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
-  "/about/founder-message/": "A message from Ms. Jyoti Garhewal, Founder & Director of the Institute of Translational Health Science (ITHS), to students and their families.",
-  "/about/director-message/": "A message from Prof. Pulakes Purkait, Co-Founder & Director of the Institute of Translational Health Science (ITHS), to students joining ITHS.",
+  "/about/leadership/": "Who leads the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, Prof. (Dr.) Pulakes Purkait, Co-Founder & Director, and the ITHS mentors.",
+  "/about/founder-message/": "A message from Ms. Jyoti Garhewal, Founder & Director of the Institute of Translational Health Science (ITHS), to students joining ITHS.",
+  "/about/director-message/": "A message from Prof. (Dr.) Pulakes Purkait, Co-Founder & Director of the Institute of Translational Health Science (ITHS), to students and their families.",
   "/about/labs/": "Laboratory learning at ITHS: photos of the teaching labs, microscopes and bench work. Facilities differ by campus; ask the campus about your course.",
   "/partnerships/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
   "/partnerships/university-partners/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",

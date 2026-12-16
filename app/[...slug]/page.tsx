@@ -34,6 +34,8 @@ import { ContactPage } from "@/components/contact-page";
 import { CampusesFinalPage } from "@/components/campuses-final-page";
 import { BlogPage, CampusLifePage, FaqPage, WellnessStudioPage, WorkAtIthsPage } from "@/components/utility-pages";
 import { btechCourseHref, getCourseDestination } from "@/lib/course-catalogue";
+import { IthsTeamPage, MentorsSection, PersonProfilePage } from "@/components/team-pages";
+import { personByHref } from "@/lib/team-data";
 import { ResearchOverview, ResearchRecordPage } from "@/components/research-page";
 import { isResearchPageAvailable } from "@/lib/research";
 import { navigationPublication } from "@/lib/site-map";
@@ -133,9 +135,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/campus-life/": "Student life at ITHS: laboratory learning, hostels, libraries and sports. Facilities differ by campus; each campus page lists what its campus offers.",
     "/work-at-iths/": "Work at the Institute of Translational Health Science (ITHS): teaching, laboratory and student support roles. Send your details to the ITHS careers team.",
     "/research/": "Research at ITHS: PhD study in six departments at Mohali, with Rayat Bahra University, and in Clinical Embryology & ART at Bhopal. How admission works.",
-    "/about/leadership/": "Who leads the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director.",
-    "/about/founder-message/": "A message from Ms. Jyoti Garhewal, Founder & Director of the Institute of Translational Health Science (ITHS), to students and their families.",
-    "/about/director-message/": "A message from Prof. Pulakes Purkait, Co-Founder & Director of the Institute of Translational Health Science (ITHS), to students joining ITHS.",
+    "/about/leadership/": "Who leads the Institute of Translational Health Science (ITHS): Ms. Jyoti Garhewal, Founder & Director, Prof. (Dr.) Pulakes Purkait, Co-Founder & Director, and the ITHS mentors.",
+    "/about/founder-message/": "A message from Ms. Jyoti Garhewal, Founder & Director of the Institute of Translational Health Science (ITHS), to students joining ITHS.",
+    "/about/director-message/": "A message from Prof. (Dr.) Pulakes Purkait, Co-Founder & Director of the Institute of Translational Health Science (ITHS), to students and their families.",
     "/about/labs/": "Laboratory learning at ITHS: photos of the teaching labs, microscopes and bench work. Facilities differ by campus; ask the campus about your course.",
     "/partnerships/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
     "/partnerships/university-partners/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
@@ -214,6 +216,9 @@ export default async function ContentPage({ params }: Props) {
   const { slug } = await params;
   const href = getCourseDestination(normalizedPath(slug));
   if (href === "/campuses/vaishali/" || href === "/campuses/hazaribagh/") permanentRedirect("/partnerships/university-partners/");
+  if (href === "/about/iths-team/") return <IthsTeamPage />;
+  const person = personByHref[href];
+  if (person) return <PersonProfilePage person={person} />;
   if (href === "/departments/") return <DepartmentDirectoryPage />;
   if (departmentByPath[href]) return <DepartmentPage department={departmentByPath[href]} />;
   const page = lookup(href);
@@ -298,7 +303,7 @@ export default async function ContentPage({ params }: Props) {
       {href.startsWith("/programmes/") ? <><p className="eyebrow">Study pathways</p><h2>{href === "/programmes/" ? "Find a programme pathway." : page.title}</h2><p>Explore the programme levels listed for ITHS departments. Detailed curricula, eligibility, duration, fees, and campus availability will be published when confirmed for the 2027-28 admission cycle.</p><ProgrammeDirectory href={href} /></> : null}
       {isCampusPage && campus ? <CampusDetailFinalPage campusKey={href === "/campuses/mohali/" ? "mohali" : href === "/campuses/hoshiarpur/" ? "hoshiarpur" : href === "/campuses/shimla-hills/" ? "shimla-hills" : "bhopal"} /> : null}
       {isCancerBiologyPage ? <CancerBiologyPage /> : null}{isMolecularMedicinePage ? <MolecularMedicinePage /> : null}{isClinicalEmbryologyPage ? <ClinicalEmbryologyPage /> : null}{isNutrigeneticsPage ? <NutrigeneticsPage /> : null}{isStemCellPage ? <StemCellPage /> : null}{isNeurosciencePage ? <NeurosciencePage /> : null}{isBtechPage ? <BtechTissueEngineeringPage /> : null}
-      {href === "/about/leadership/" ? <LeadershipProfiles variant="showcase" /> : null}
+      {href === "/about/leadership/" ? <><LeadershipProfiles variant="showcase" /><MentorsSection /></> : null}
       {href === "/partnerships/" || href === "/partnerships/university-partners/" ? <UniversityPartnersSection /> : null}
       {leader ? <>
         <div className="leader-profile-heading">
@@ -317,6 +322,8 @@ export default async function ContentPage({ params }: Props) {
               ? "We want every student who dreams of a career in healthcare to have the chance to grow in it. Fields like cancer biology, embryology and stem cell science are shaping the future of medicine, and India needs well-trained young scientists to lead them. That is why we offer scholarships of up to ₹1 Lakh through ITHS-SET: so that talent, and not financial limits, decides who gets to learn."
               : "Our aim is to help students move from classroom learning to real laboratory practice. We hope you will work hard, stay curious and use this opportunity to build a meaningful career. We are proud to support deserving students with scholarships of up to ₹1 Lakh through ITHS-SET, and our team will stand by you at every step of your journey with ITHS."}</p>
             <p><strong>Signed:</strong> {leader.name}, {leader.badge}, ITHS</p>
+            {leader.stats && <dl className="leader-message-stats">{leader.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+            <Link className="leader-message-profile-link" href={leader.profileHref}>Read the full profile <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
           </div>
         </div>
         <p>Related pages: <Link href="/about/">About ITHS</Link> · <Link href="/about/leadership/">Leadership</Link> · <Link href="/about/labs/">Labs</Link> · <Link href="/partnerships/university-partners/">Partner universities</Link></p>

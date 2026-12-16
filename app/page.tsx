@@ -91,7 +91,7 @@ export default function HomePage() {
 
     <HomeCoursesSection />
 
-    <section className="home-section"><div className="container"><SectionHead eyebrow="Leadership" title="People who lead ITHS" href="/about/leadership/" link="Meet our leadership" /><div className="home-leadership-grid">{leadership.map(person => <article className="home-leader" key={person.href}><div className="home-leader-photo"><Image src={person.image} alt={person.name} fill quality={100} sizes="(max-width: 760px) 100vw, 340px" /></div><div><h3>{person.name}</h3><span>{person.badge}</span></div></article>)}</div></div></section>
+    <section className="home-section"><div className="container"><SectionHead eyebrow="Leadership" title="People who lead ITHS" href="/about/leadership/" link="Meet our leadership" /><div className="home-leadership-grid">{leadership.map(person => <article className="home-leader" key={person.href}><div className="home-leader-photo"><Image src={person.image} alt={person.name} fill quality={100} sizes="(max-width: 760px) 100vw, 340px" /></div><div><h3>{person.name}</h3><span>{person.badge}</span><p className="home-leader-qualification">{person.qualification}</p><dl className="home-leader-stats">{person.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl><Link className="home-leader-profile-link" href={person.profileHref}>Read more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></article>)}</div></div></section>
     <section className="home-section home-research" id="research" aria-labelledby="home-research-title">
       <div className="container home-research-wrap">
         <div className="home-research-content">

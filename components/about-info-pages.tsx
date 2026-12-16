@@ -41,7 +41,7 @@ export function AboutAwardsPage() {
 }
 
 export function AboutApprovalsPage() {
-  return <main id="main-content" className={`${styles.page} ${styles.whiteSectionPage}`}>
+  return <main id="main-content" className={`${styles.page} ${styles.whiteSectionPage} ${styles.approvalsPage}`}>
     <DetailHero className={`${styles.consistentHero} ${styles.approvalsHero}`} eyebrow="University collaborations" title="Approvals & recognition" text="ITHS programmes are delivered in association with university partners. Check the awarding university and current approval details for your specific course and campus before applying." image="/images/campuses/approvals-hero-az.png" alt="University campus with the Indian flag" />
     <section className={styles.section}><div className={styles.container}><header className={styles.sectionHead}><p className={styles.eyebrow}>Partner universities</p><h2>Confirm the right campus and awarding body</h2><p>ITHS lists the following university partners across its campus network. Programme availability differs by location.</p></header><div className={styles.partnerGrid}>{universityPartners.map(partner=><article key={partner.name}><div>{partner.logo && <Image src={partner.logo} alt={`${partner.name} logo`} width={240} height={90} />}</div><h3>{partner.name}</h3><p>{partner.city}</p></article>)}</div><div className={styles.disclosurePanel}><strong>Before you apply</strong><p>Ask admissions to confirm the awarding university, current programme approval, campus availability and the relevant official documentation for your chosen course.</p><Link className={styles.button} href="/contact/">Contact admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></div></section>
   </main>;

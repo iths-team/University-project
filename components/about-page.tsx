@@ -57,7 +57,7 @@ const aboutQuestions = [
   {
     question: "Who leads ITHS?",
     answer:
-      "ITHS is led by Ms. Jyoti Garhewal, Founder & Director, and Prof. Pulakes Purkait, Co-Founder & Director. Ms. Garhewal brings a focus on genetics, nutrition and personalized health; Prof. Purkait connects specialist health science education with practical laboratory learning.",
+      "ITHS is led by Ms. Jyoti Garhewal, Founder & Director, and Prof. (Dr.) Pulakes Purkait, Co-Founder & Director. Ms. Garhewal brings a focus on genetics, nutrition and personalized health; Prof. Purkait connects specialist health science education with practical laboratory learning.",
   },
 ];
 

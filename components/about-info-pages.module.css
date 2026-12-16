@@ -151,14 +151,14 @@
 .aboutShell:global(.content-page-leadership) :global(.leadership-breadcrumbs a:hover) { color: #d8202f; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-heading h1) { margin: 0; color: #082653; font-size: clamp(38px, 4vw, 54px); letter-spacing: -.045em; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-heading p) { max-width: 620px; margin: 14px auto 0; color: #64748b; font-size: 16px; line-height: 1.7; }
-.aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card) { position: relative; display: block; width: 440px; height: 580px; min-height: 580px; overflow: hidden; border: 1px solid #ffffff38; border-radius: 24px; background: #061d42; box-shadow: 0 22px 54px #08265324, inset 0 0 0 1px #ffffff10; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card) { position: relative; display: flex; width: 440px; height: auto; min-height: 580px; flex-direction: column; overflow: hidden; border: 1px solid #ffffff38; border-radius: 24px; background: #061d42; box-shadow: 0 22px 54px #08265324, inset 0 0 0 1px #ffffff10; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card::before) { position: absolute; z-index: 1; inset: 0; background: radial-gradient(ellipse 430px 290px at 120% 54%, transparent 55%, #2d71994a 56%, #2d71992a 57%, transparent 58%), radial-gradient(ellipse 460px 310px at -30% 77%, transparent 54%, #2d719933 55%, transparent 56%); content: ""; pointer-events: none; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card:hover) { transform: translateY(-7px); border-color: #ffffff66; box-shadow: 0 30px 68px #08265338, inset 0 0 0 1px #ffffff16; }
-.aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap) { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; width: 100%; height: 454px; min-height: 454px; overflow: visible; background: #061d42; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap) { position: relative; z-index: 1; top: auto; right: auto; bottom: auto; left: auto; width: 100%; height: 350px; min-height: 350px; margin-top: auto; overflow: hidden; background: #061d42; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap::after) { display: none !important; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-profile-photo) { position: relative; z-index: 2; width: 100%; height: 100%; padding: 0; object-fit: contain; object-position: center bottom; transition: transform .42s cubic-bezier(.2,.8,.2,1); }
 .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card:hover .leadership-profile-photo) { transform: none; }
-.aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { position: absolute; z-index: 5; top: 24px; right: 28px; left: 28px; min-height: 0; padding: 0; pointer-events: none; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { position: relative; z-index: 2; top: auto; right: auto; left: auto; min-height: 0; padding: 26px 28px 0; pointer-events: auto; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-summary) { max-width: 365px; margin: 13px 0 0; color: #e1ebf7; font-size: 13px; line-height: 1.45; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-message-link) { display: inline-flex; align-items: center; gap: 8px; margin-top: 9px; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; pointer-events: auto; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-message-link span) { color: #ff5268; }
@@ -167,6 +167,10 @@
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-divider) { display: block; width: 76px; height: 3px; margin-top: 13px; border-radius: 999px; background: #9fc8e4; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-badge) { display: inline-flex; min-height: 42px; align-items: center; gap: 12px; margin-top: 22px; padding: 7px 18px 7px 10px; border: 1px solid #ffffffc9; border-radius: 999px; background: #061d4240; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .01em; backdrop-filter: blur(5px); }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-badge svg) { width: 28px; height: 28px; flex: 0 0 28px; padding: 5px; border-right: 1px solid #ffffff80; fill: currentColor; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-card-qualification) { max-width: 365px; margin: 14px 0 0; color: #cfdff0; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-card-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-card-profile-link) { display: inline-flex; align-items: center; gap: 8px; margin-top: 0; color: #fff; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; pointer-events: auto; }
+.aboutShell:global(.content-page-leadership) :global(.leadership-card-profile-link span) { color: #ff5268; text-decoration: none; }
 .aboutShell:global(.content-page-leadership) :global(.leadership-card-wave) { display: none; }
 
 .aboutShell :global(.page-related) { margin-top: 42px; padding-top: 28px; border-top: 1px solid #e5eaf0; }
@@ -200,10 +204,11 @@
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-heading) { margin-bottom: 12px; }
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-heading h1) { font-size: clamp(34px, 10vw, 46px); }
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-heading p) { font-size: 15px; }
-  .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card) { width: 100%; max-width: 440px; height: 580px; min-height: 580px; justify-self: center; }
-  .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap) { height: 454px; min-height: 454px; }
+  .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card) { width: 100%; max-width: 440px; height: auto; min-height: 0; justify-self: center; }
+  .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-photo-wrap) { height: 300px; min-height: 300px; }
   .aboutShell:global(.content-page-leadership) :global(.leadership-showcase-card .leadership-profile-photo) { padding: 0; }
-  .aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { top: 24px; right: 22px; left: 22px; }
+  .aboutShell:global(.content-page-leadership) :global(.leadership-card-copy) { top: auto; right: auto; left: auto; padding: 22px 22px 0; }
+  .aboutShell:global(.content-page-leadership) :global(.leadership-card-actions) { margin-top: 16px; flex-direction: column; align-items: flex-start; gap: 8px; }
   .aboutShell :global(.page-banner-inner) { width: calc(100% - 40px); }
   .aboutShell :global(.page-banner-copy) { padding: 48px 0 76px; }
   .aboutShell :global(.page-banner)::before { height: 46px; }
@@ -254,9 +259,17 @@
 .founderMessagePage :global(.leader-message .eyebrow)::before { width: 7px; height: 7px; border-radius: 50%; background: #d8202f; content: ""; }
 .founderMessagePage :global(.leader-message h2) { margin: 0 0 16px; color: #102748; font-size: clamp(30px, 3.2vw, 42px); letter-spacing: -.045em; line-height: 1.12; }
 .founderMessagePage :global(.leader-message > div > p:not(.eyebrow)) { margin: 0; color: #58697f; font-size: 16px; line-height: 1.8; }
+.founderMessagePage :global(.leader-message > div > p > strong) { display: block; margin-top: 16px; color: #102748; }
 .founderMessagePage :global(.profile-credentials) { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0; padding: 0; list-style: none; }
 .founderMessagePage :global(.profile-credentials li) { position: static; padding: 8px 12px; border: 1px solid #dce6f2; border-radius: 999px; background: #f4f7fb; color: #334964; font-size: 12px; line-height: 1.45; }
 .founderMessagePage :global(.profile-credentials li::before) { display: none; }
+.founderMessagePage :global(.leader-message-stats) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 0; }
+.founderMessagePage :global(.leader-message-stats > div) { display: block; padding: 12px 15px; border: 1px solid #e3e9f0; border-radius: 12px; background: #f8fafc; }
+.founderMessagePage :global(.leader-message-stats dt) { margin: 0; color: #64748b; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.founderMessagePage :global(.leader-message-stats dd) { margin: 4px 0 0; color: #102748; font-size: 16px; font-weight: 800; }
+.founderMessagePage :global(.leader-message-profile-link) { display: inline-flex; min-height: 46px; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 18px; border: 1px solid #d6e0ec; border-radius: 999px; background: #fff; color: #102748; font-size: 13px; font-weight: 700; text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.founderMessagePage :global(.leader-message-profile-link span) { color: #d8202f; }
+.founderMessagePage :global(.leader-message-profile-link:hover) { transform: translateY(-2px); border-color: #d8202f; box-shadow: 0 8px 20px #10274812; }
 .founderMessagePage :global(.leader-message blockquote) { margin: 0; padding: 17px 19px; border: 0; border-left: 3px solid #d8202f; border-radius: 0 13px 13px 0; background: #f1f5fb; color: #243b5a; font-size: 15px; font-weight: 700; line-height: 1.7; }
 .founderMessagePage :global(.page-article > p:not(.eyebrow)) { margin: 30px 0 10px; color: #5c6b7f; font-size: 15px; }
 .founderMessagePage :global(.page-article > .text-link) { display: inline-flex; min-height: 58px; align-items: center; justify-content: center; gap: 18px; margin-top: 4px; padding: 12px 20px; border: 1px solid #d6e0ec; border-radius: 999px; background: #fff; color: #102748; font-size: 17px; font-weight: 700; line-height: 1.2; text-decoration: none; transition: border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease; }
@@ -458,4 +471,23 @@
   .hero.consistentHero .heroCopy h1 { font-size: clamp(36px, 9vw, 50px); }
   .whiteSectionPage .noteSection > div { padding: 26px 22px; border-radius: 15px; }
   .hero.consistentHero.approvalsHero .heroImage::after { background: linear-gradient(90deg, #10063fa8 0%, #10063f66 48%, #10063f18 100%); }
+}
+
+@media (max-width: 560px) {
+  .founderMessagePage :global(.leader-message-stats) { grid-template-columns: minmax(0, 1fr); }
+  .founderMessagePage :global(.leader-message-profile-link) { width: 100%; justify-content: space-between; }
+}
+
+/* Approvals page: grey section with white partner cards, 3 per row */
+.approvalsPage .section { background: #f2f5f9; }
+.approvalsPage .partnerGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.approvalsPage .partnerGrid article { background: #fff; }
+.approvalsPage .disclosurePanel { background: #fff; }
+
+@media (max-width: 900px) {
+  .approvalsPage .partnerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .approvalsPage .partnerGrid { grid-template-columns: minmax(0, 1fr); }
 }
