@@ -10,9 +10,9 @@ import neuroscienceImage from "@/public/images/departments/neuroscience-students
 import styles from "./home-courses-section.module.css";
 
 const courses = [
+  { title: "Nutrigenetics & Personalized Nutrition", description: "How genetic differences affect the way the body uses food.", href: "/academics/nutrigenetics-personalised-nutrition/", image: nutrigeneticsImage, position: "50% 20%" },
   { title: "Clinical Embryology & ART", description: "Reproductive biology, embryology and the laboratory methods of assisted reproduction.", href: "/academics/clinical-embryology-art/", image: clinicalEmbryologyImage, position: "42% 35%" },
   { title: "Stem Cell & Regenerative Medicine", description: "Stem cell biology, cell culture and the science of tissue repair, taught as research.", href: "/academics/stem-cell-regenerative-medicine/", image: stemCellImage, position: "45% 25%" },
-  { title: "Nutrigenetics & Personalized Nutrition", description: "How genetic differences affect the way the body uses food.", href: "/academics/nutrigenetics-personalised-nutrition/", image: nutrigeneticsImage, position: "50% 20%" },
   { title: "Molecular Medicine", description: "Genes, proteins and cells, and how laboratories study disease.", href: "/academics/molecular-medicine/", image: molecularMedicineImage, position: "50% 35%" },
   { title: "Cancer Biology", description: "How cancer cells grow and spread, studied in the laboratory.", href: "/academics/cancer-biology/", image: cancerBiologyImage, position: "50% 20%" },
   { title: "Neuroscience", description: "The nervous system, memory and behaviour, at M.Sc and PhD level.", href: "/academics/neuroscience/", image: neuroscienceImage, position: "50% 54%" },

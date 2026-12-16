@@ -20,7 +20,7 @@ export const campusDetails: Record<CampusKey, {
     campusName: "Bhopal",
     partner: "Scope Global Skills University",
     introduction: "ITHS teaches Clinical Embryology & ART from B.Sc to PhD at Bhopal, in collaboration with Scope Global Skills University.",
-    benefits: ["Clinical Embryology & ART, from B.Sc to PhD", "Campus phone and WhatsApp: +91 98156 92195", "Partner hostel outside the campus"],
+    benefits: ["Clinical Embryology & ART, from B.Sc to PhD", "Campus phone and WhatsApp: +91 76966 14978", "Partner hostel outside the campus"],
     image: "/images/campuses/bhopal.jpg",
     imageAlt: "Scope Global Skills University campus in Bhopal.",
     programmeHeading: "Clinical Embryology & ART courses at Bhopal",

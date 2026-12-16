@@ -25,10 +25,12 @@ export const navigation: NavigationGroup[] = [
     href: "/campuses/",
     items: [
       { title: "Scope Global Skills University", href: "/campuses/bhopal/", description: "Bhopal, Madhya Pradesh" },
+      { title: "Dr. C.V. Raman University", href: "/campuses/vaishali/", description: "Vaishali, Bihar" },
+      { title: "AISECT University", href: "/campuses/hazaribagh/", description: "Hazaribagh, Jharkhand" },
       { title: "Bahra University", href: "/campuses/shimla-hills/", description: "Shimla Hills (Waknaghat)" },
       { title: "Rayat Bahra Professional University", href: "/campuses/hoshiarpur/", description: "Hoshiarpur, Punjab" },
       { title: "Rayat Bahra University", href: "/campuses/mohali/", description: "Mohali, Punjab" },
-      { title: "All Campuses Overview", href: "/campuses/", description: "Explore the four current campuses" },
+      { title: "All Campuses Overview", href: "/campuses/", description: "Explore all current campuses" },
     ],
   },
   {

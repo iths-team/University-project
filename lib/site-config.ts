@@ -16,21 +16,21 @@ export function getActiveHelpline(pathname?: string | null) {
     return {
       label: "Hoshiarpur Helpline",
       footerLabel: "Hoshiarpur campus helpline",
-      phone: "+91 76966 08683",
+      phone: "+91 76966 14978",
     };
   }
   if (path.startsWith("/campuses/shimla-hills")) {
     return {
       label: "Shimla Hills Helpline",
       footerLabel: "Shimla Hills campus helpline",
-      phone: "+91 84277 76481",
+      phone: "+91 76966 14978",
     };
   }
   if (path.startsWith("/campuses/bhopal")) {
     return {
       label: "Bhopal Helpline",
       footerLabel: "Bhopal campus helpline (call & WhatsApp)",
-      phone: "+91 98156 92195",
+      phone: "+91 76966 14978",
     };
   }
   return {

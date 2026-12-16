@@ -6,10 +6,10 @@ import { siteConfig } from "@/lib/site-config";
 import styles from "./iths-set-page.module.css";
 
 const courses = [
+  "Nutrigenetics & Personalized Nutrition",
   "Clinical Embryology & ART",
   "Cancer Biology",
   "Stem Cell & Regenerative Medicine",
-  "Nutrigenetics & Personalized Nutrition",
   "Molecular Medicine",
   "Neuroscience",
 ];

@@ -16,7 +16,7 @@ const pathwayContent: Record<string, { title: string; meta: string; intro: strin
   "/programmes/undergraduate/": {
     title: "B.Sc courses (undergraduate)", meta: "B.Sc Courses at ITHS: Five Departments",
     intro: "After Class 12 with Physics, Chemistry and Biology (PCB), you can study a B.Sc in five ITHS departments. The B.Sc takes 3 years, or 4 years for B.Sc (Hons with Research). There is no entrance test for admission.",
-    departments: ["Clinical Embryology & ART", "Cancer Biology", "Stem Cell & Regenerative Medicine", "Nutrigenetics & Personalized Nutrition", "Molecular Medicine"],
+    departments: ["Nutrigenetics & Personalized Nutrition", "Clinical Embryology & ART", "Cancer Biology", "Stem Cell & Regenerative Medicine", "Molecular Medicine"],
   },
   "/programmes/postgraduate/": {
     title: "M.Sc courses (postgraduate)", meta: "M.Sc Courses at ITHS: Six Departments",

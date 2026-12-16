@@ -5,10 +5,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site-config";
 
 const courses = [
+  "Nutrigenetics & Personalized Nutrition",
   "Clinical Embryology & ART",
   "Cancer Biology",
   "Stem Cell & Regenerative Medicine",
-  "Nutrigenetics & Personalized Nutrition",
   "Molecular Medicine",
   "Neuroscience",
   "Not sure yet",
