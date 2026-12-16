@@ -10,7 +10,7 @@
 .tag { display: inline-flex; padding: 6px 10px; border-radius: 999px; background: #ffffff12; color: #d6e0ed; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .card h3 { margin: 18px 0 0; color: #fff; font-size: 21px; letter-spacing: -.025em; }
 .card p { margin: 10px 0 0; color: #b8c6d8; font-size: 14px; line-height: 1.7; }
-.action { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 12px; margin: 34px auto 0; padding: 12px 20px 12px 24px; border: 1px solid #ffffff42; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; }
+.action { display: flex; width: fit-content; min-height: 48px; align-items: center; justify-content: center; gap: 12px; margin: 34px auto 0; padding: 12px 20px 12px 24px; border: 1px solid #ffffff42; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; }
 .action span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #d8202f; }
 .action:hover { background: #fff; color: #101d34; }
 .action:hover span { background: #101d34; color: #fff; }

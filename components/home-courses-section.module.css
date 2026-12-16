@@ -8,8 +8,8 @@
 .heading > a:hover { color: #c81020; }
 .heading > a span { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #d8e0ea; border-radius: 50%; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.card { display: grid; min-width: 0; grid-template-columns: 108px minmax(0, 1fr); overflow: hidden; border: 1px solid #dde5ef; border-radius: 18px; background: #fff; box-shadow: 0 10px 28px #10274809; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.visual { position: relative; min-height: 190px; overflow: hidden; background: #dbe4ee; }
+.card { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid #dde5ef; border-radius: 18px; background: #fff; box-shadow: 0 10px 28px #10274809; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.visual { position: relative; aspect-ratio: 16 / 10; min-height: 0; overflow: hidden; background: #dbe4ee; }
 .visual img { object-fit: cover; transition: transform .35s ease; }
 .copy { display: flex; min-width: 0; flex-direction: column; padding: 22px; }
 .copy h3 { margin: 0; color: #142746; font-size: 18px; line-height: 1.25; letter-spacing: -.025em; }
@@ -20,6 +20,6 @@
 .card:hover .visual img { transform: scale(1.04); }
 .card:hover .copy a span { transform: translateX(3px); background: #c81020; color: #fff; }
 @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .heading { align-items: flex-start; flex-direction: column; margin-bottom: 28px; } .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .card { grid-template-columns: 112px minmax(0, 1fr); } }
-@media (max-width: 480px) { .section { padding-block: 48px; } .heading h2 { font-size: 34px; } .card { grid-template-columns: minmax(0, 1fr); } .visual { min-height: 210px; } .copy { padding: 20px; } }
+@media (max-width: 760px) { .heading { align-items: flex-start; flex-direction: column; margin-bottom: 28px; } .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+@media (max-width: 480px) { .section { padding-block: 48px; } .heading h2 { font-size: 34px; } .visual { aspect-ratio: 16 / 11; } .copy { padding: 20px; } }
 @media (prefers-reduced-motion: reduce) { .card, .visual img, .copy a span { transition: none; } .card:hover, .card:hover .visual img, .card:hover .copy a span { transform: none; } }

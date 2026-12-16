@@ -4166,7 +4166,7 @@ body:has([data-notice-dock]) {
   color: #c5c9df;
 }
 
-.site-footer:has([data-notice-dock]) {
+body:has([data-notice-dock]) .site-footer {
   padding-bottom: var(--notice-dock-height, 56px);
 }
 

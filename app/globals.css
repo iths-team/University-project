@@ -8153,7 +8153,7 @@ h2 em {
     height: 100vh;
     height: 100dvh;
     margin: 0;
-    padding: 0;
+    padding: 0 0 var(--notice-dock-height, 0px);
     grid-column: auto;
     grid-row: auto;
     flex-direction: column;
