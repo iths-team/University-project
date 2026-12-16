@@ -13,41 +13,46 @@ import nutrigeneticsImg from "@/public/images/departments/nutrigenetics-lab.jpg"
 import molecularMedicineImg from "@/public/images/departments/molecular-microscope.jpg";
 import neuroscienceImg from "@/public/images/departments/neuroscience-students-lab.jpg";
 
+// These lists follow the department order in lib/site-content.ts:
+// Nutrigenetics, Clinical Embryology, Stem Cell, Cancer Biology, Molecular Medicine, Neuroscience.
 export const departmentImages = [
+  nutrigeneticsImg,
   clinicalEmbryologyImg,
   cancerBiologyImg,
   stemCellImg,
-  nutrigeneticsImg,
   molecularMedicineImg,
   neuroscienceImg,
 ];
 
 const departmentImagePositions = [
+  "50% 20%",
   "42% 35%",
   "50% 20%",
   "45% 25%",
-  "50% 20%",
   "50% 35%",
   "50% 54%",
 ];
 
 const descriptions = [
+  "How small differences in our genes change the way our bodies use food. In association with INNR (Institute of Nutrigenetics & Nutrigenomics Research). Levels at Mohali: B.Sc, M.Sc, PG Diploma and PhD.",
   "The laboratory side of fertility treatment: the work an IVF lab does with eggs, sperm and embryos, from culture to freezing. Levels at Mohali: B.Sc, M.Sc, PG Diploma and PhD.",
   "How cancer starts, grows and spreads, studied in cells and genes at the laboratory bench. Cancer biology is a laboratory science; treating patients is the separate medical field of oncology. Levels at Mohali: B.Sc, M.Sc and PhD.",
   "The cells the body uses to build and repair itself, taught as a research science. Stem cell research is separate from approved stem cell treatments. Levels at Mohali: B.Sc, M.Sc and PhD.",
-  "How small differences in our genes change the way our bodies use food. In association with INNR (Institute of Nutrigenetics & Nutrigenomics Research). Levels at Mohali: B.Sc, M.Sc, PG Diploma and PhD.",
   "Disease at the level of genes, proteins and cells, and how laboratories study it. Levels at Mohali: B.Sc, M.Sc and PhD.",
   "The brain and nerves, from single nerve cells to memory and behaviour. Levels at Mohali: M.Sc and PhD.",
 ];
 
 const departmentFocus = [
+  ["Genetics", "Nutrition", "Personalized nutrition"],
   ["Reproductive science", "Embryology", "Fertility care"],
   ["Cell biology", "Genetics", "Cancer research"],
   ["Stem cell biology", "Cell culture", "Tissue repair"],
-  ["Genetics", "Nutrition", "Personalized nutrition"],
   ["Genes and proteins", "Disease research", "Laboratory methods"],
   ["Nerve cells", "Memory", "Behaviour"],
 ];
+
+// Icon drawing for each department, in the same order. -1 draws the leaf.
+const departmentIcons = [-1, 0, 1, 2, 4, 5];
 
 function programmeLevel(programme: string) {
   if (programme.startsWith("B.")) return "Undergraduate";
@@ -57,7 +62,8 @@ function programmeLevel(programme: string) {
 }
 
 function DepartmentMark({ index }: { index: number }) {
-  if (index === 3) return <SiteIcon name="leaf" />;
+  const drawing = departmentIcons[index];
+  if (drawing === -1) return <SiteIcon name="leaf" />;
 
   const drawings = [
     <><path d="m12 3 5 4-4 5-5-4 4-5ZM7 10l-2 3 3 3 3-3M16 11a5 5 0 0 1-2 9H4M10 17v3M3 22h16" /></>,
@@ -67,7 +73,7 @@ function DepartmentMark({ index }: { index: number }) {
     <><circle cx="12" cy="12" r="3" /><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><path d="m7 7 3 3m4 0 3-3M7 17l3-3m4 0 3 3" /></>,
     <><path d="M12 5C7 1 4 5 5 8c-5 2-3 8 0 8-2 4 3 7 7 4V5Zm0 0c5-4 8 0 7 3 5 2 3 8 0 8 2 4-3 7-7 4M8 8l4 3m0 4-5 2m9-9-4 3m0 4 5 2" /></>,
   ];
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{drawings[index]}</svg>;
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{drawings[drawing ?? 0]}</svg>;
 }
 
 export function HomeProgrammes() {
