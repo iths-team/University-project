@@ -31,7 +31,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const isAdminRoute = pathname.startsWith("/admin");
   return (
     <html lang="en">
-      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "EducationalOrganization", "@id": "https://ithsedu.in/#organization", name: siteConfig.name, alternateName: "ITHS", url: "https://ithsedu.in/", logo: "https://ithsedu.in/iths-logo.webp", foundingDate: "2023", telephone: "+91-7696614978" }, { "@type": "WebSite", "@id": "https://ithsedu.in/#website", url: "https://ithsedu.in/", name: siteConfig.name, publisher: { "@id": "https://ithsedu.in/#organization" } }] }).replace(/</g, "\\u003c") }} /></head>
+      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "EducationalOrganization", "@id": "https://ithsedu.in/#organization", name: siteConfig.name, alternateName: "ITHS", url: "https://ithsedu.in/", logo: "https://ithsedu.in/iths-logo.webp", foundingDate: "2023", telephone: "+91-7696614978" }, { "@type": "WebSite", "@id": "https://ithsedu.in/#website", url: "https://ithsedu.in/", name: siteConfig.name, publisher: { "@id": "https://ithsedu.in/#organization" } }] }).replace(/</g, "\\u003c") }} /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P6W786QQ" /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());` }} /></head>
       <body className={isAdminRoute ? `admin-shell${pathname === "/admin/login" ? " admin-login-shell" : ""}` : undefined}>
         {!isAdminRoute && <a className="skip-link" href="#main-content">Skip to content</a>}
         {!isAdminRoute && <SiteHeader />}
