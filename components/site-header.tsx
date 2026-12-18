@@ -153,17 +153,8 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
   const columns = group.columns ?? [{ title: group.label, items: group.items ?? [] }];
   const items = columns.flatMap(column => column.items);
   // Reuse the published navigation and existing site copy for every panel.
-  const isCampuses = group.label === "Campuses";
   const isLife = group.label === "Life at ITHS";
-  const cards = (isLife ? items : items.filter(item => item.href !== group.href)).slice(0, isCampuses ? 4 : 3);
-  const campusCardImages: Record<string, string> = {
-    "/campuses/bhopal/": "/images/campuses/bhopal.jpg",
-    "/campuses/shimla-hills/": "/images/campuses/shimla-hills.jpg",
-    "/campuses/hoshiarpur/": "/images/campuses/hoshiarpur.jpg",
-    "/campuses/mohali/": "/images/campuses/chandigarh-mohali.jpg",
-    "/campuses/vaishali/": "/home/campus-cvru.jpg",
-    "/campuses/hazaribagh/": "/home/campus-aisect.webp",
-  };
+  const cards = (isLife ? items : items.filter(item => item.href !== group.href)).slice(0, 3);
   const menuImages: Record<string, string> = {
     About: "/images/about-iths-dna-research.webp",
     Courses: "/clinical-embryology.webp",
@@ -182,6 +173,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
       const canScrollUp = el.scrollTop > 4;
       setScrollState(prev => (prev.canScrollDown === canScrollDown && prev.canScrollUp === canScrollUp) ? prev : { canScrollDown, canScrollUp });
     };
+    syncScrollState();
     const frameId = window.requestAnimationFrame(syncScrollState);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncScrollState) : null;
     observer?.observe(el);
@@ -242,37 +234,11 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
         )}
       </div>
     </div>
-    {!!cards.length && (isCampuses ? <>
-      <div className="header-mega-cards header-mega-cards-bottom">{cards.slice(0, 2).map(item => (
-        <Link className="header-mega-card" href={item.href} key={item.href} onClick={close}>
-          <div className="header-mega-card-top">
-            <span>{group.label}</span>
-            <span className="header-mega-card-arrow" aria-hidden="true"><SiteIcon name="arrowRight" /></span>
-          </div>
-          <div className="header-mega-card-body">
-            <h3>{item.title}</h3>
-            {item.description && <p>{item.description}</p>}
-          </div>
-          {campusCardImages[item.href] && <Image src={campusCardImages[item.href]} alt="" fill sizes="350px" />}
-        </Link>
-      ))}</div>
-      <div className="header-mega-cards header-mega-cards-side">{cards.slice(2, 4).map(item => (
-        <Link className="header-mega-card" href={item.href} key={item.href} onClick={close}>
-          <div className="header-mega-card-top">
-            <span>{group.label}</span>
-            <span className="header-mega-card-arrow" aria-hidden="true"><SiteIcon name="arrowRight" /></span>
-          </div>
-          <div className="header-mega-card-body">
-            <h3>{item.title}</h3>
-            {item.description && <p>{item.description}</p>}
-          </div>
-          {campusCardImages[item.href] && <Image src={campusCardImages[item.href]} alt="" fill sizes="350px" />}
-        </Link>
-      ))}</div>
-    </> : <div className={`header-mega-cards${cards.length === 4 ? " header-mega-cards-4" : ""}`}>{cards.map((item, index) => {
+    {!!cards.length && <div className="header-mega-cards">{cards.map((item, index) => {
       const megaCardImagesByMenu: Record<string, string[]> = {
         About: ["/home/founder.png", "/home/director.webp", "/images/about-iths-biomedical.webp"],
         Courses: ["/iths-learning-01.webp", "/clinical-embryology.webp", "/stem-cell.webp"],
+        Campuses: ["/images/campuses/bhopal.jpg", "/home/campus-cvru.jpg", "/home/campus-aisect.webp"],
         Admission: ["/admissions/visuals/after-class-10.svg", "/admissions/visuals/after-class-12.svg", "/admissions/visuals/eligibility.svg"],
         "Life at ITHS": ["/home/nutrition-event.webp", "/home/campus-life-picked/Clinical-Embryology-Certification-Course-Students-Chandigarh.webp", "/iths-learning-02.webp"],
         Research: ["/images/about-iths-dna-research.webp", "/iths-learning-01.webp", "/images/about-iths-biomedical.webp"],
@@ -296,7 +262,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
           <Image src={cardImage} alt="" fill sizes="350px" />
         ))}
       </Link>;
-    })}</div>)}
+    })}</div>}
   </>;
 }
 
@@ -473,12 +439,11 @@ export function SiteHeader() {
                     ? (group.items?.length ?? 0)
                     : (group.columns ? group.columns.flatMap(column => column.items) : (group.items ?? [])).filter(item => item.href !== group.href).length;
                   const isCompactSplit = !group.columns && cardCount > 0 && cardCount <= 2;
-                  const isCampusesSplit = group.label === "Campuses";
                   const directRouteActive = navigation.some(item => item.direct && isPathActive(pathname, item.href));
                   const isGroupActive = isPathActive(pathname, group.href) || (!directRouteActive && (group.items?.some(item => isPathActive(pathname, item.href)) || group.columns?.some(column => column.items.some(item => isPathActive(pathname, item.href)))));
                   return group.direct ? <Link className={`direct-nav-link${isPathActive(pathname, group.href) ? " is-active" : ""}`} href={group.href} key={group.label} aria-current={isPathActive(pathname, group.href) ? "page" : undefined} onClick={() => setMobileOpen(false)}>{group.label}</Link> : <div className={`nav-dropdown${openMenu === group.label ? " menu-open" : ""}${group.label === "News" ? " nav-dropdown-align-right" : ""}`} key={group.label} onMouseEnter={() => hoverMenu(group.label)} onMouseLeave={() => leaveMenu(group.label)} onBlur={event => { if (!mobileOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMenu(current => current === group.label ? null : current); }}>
                     <button type="button" className={`nav-trigger${isGroupActive ? " is-active" : ""}`} aria-expanded={openMenu === group.label} aria-controls={`nav-menu-${group.label.toLowerCase().replaceAll(" ", "-").replaceAll("@", "at")}`} onClick={() => toggleMenu(group.label)}>{group.label}<span className="nav-chevron" aria-hidden="true" /></button>
-                    {openMenu === group.label && <><span className={`nav-menu-bridge${group.label === "News" ? " nav-menu-bridge-right" : ""}`} aria-hidden="true" /><div id={`nav-menu-${group.label.toLowerCase().replaceAll(" ", "-").replaceAll("@", "at")}`} className={`mega-menu ${group.columns ? "mega-menu-columns" : ""}${group.columns?.length === 1 ? " mega-menu-single-column" : ""}${isCompactSplit ? " mega-menu-split" : ""}${isCampusesSplit ? " mega-menu-campuses" : ""}${group.label === "News" ? " mega-menu-align-right" : ""}`}>
+                    {openMenu === group.label && <><span className={`nav-menu-bridge${group.label === "News" ? " nav-menu-bridge-right" : ""}`} aria-hidden="true" /><div id={`nav-menu-${group.label.toLowerCase().replaceAll(" ", "-").replaceAll("@", "at")}`} className={`mega-menu ${group.columns ? "mega-menu-columns" : ""}${group.columns?.length === 1 ? " mega-menu-single-column" : ""}${isCompactSplit ? " mega-menu-split" : ""}${group.label === "News" ? " mega-menu-align-right" : ""}`}>
                       <MegaMenuContent group={group} close={() => { setMobileOpen(false); setOpenMenu(null); }} />
                     </div></>}
                   </div>;

@@ -208,7 +208,7 @@
 }
 
 .memberRole {
-  margin: 6px 0 14px;
+  margin: 6px 0 0;
   color: #a4721c;
   font-size: 12.5px;
   font-weight: 700;
@@ -283,8 +283,17 @@
   line-height: 1.3;
 }
 
+.mentorCopy h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mentorCopy h3 a:hover {
+  color: var(--red);
+}
+
 .mentorCopy ul {
-  margin: 7px 0 10px;
+  margin: 7px 0 0;
   padding: 0;
   list-style: none;
   color: #64748b;

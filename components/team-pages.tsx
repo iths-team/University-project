@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteIcon } from "@/components/site-icon";
-import { mentors, teamGroups, type Person } from "@/lib/team-data";
+import { mentors, scientificTeam, type Person } from "@/lib/team-data";
 import styles from "./team-pages.module.css";
 
 function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
@@ -26,9 +26,8 @@ export function MentorsSection() {
         {mentors.map(mentor => <article className={styles.mentorCard} key={mentor.href}>
           <div className={styles.mentorPhoto}>{mentor.image && <Image src={mentor.image} alt={mentor.name} fill sizes="(max-width: 760px) 40vw, 150px" />}</div>
           <div className={styles.mentorCopy}>
-            <h3>{mentor.name}</h3>
+            <h3><Link href={mentor.href}>{mentor.name}</Link></h3>
             <ul>{mentor.qualification.map(line => <li key={line}>{line}</li>)}</ul>
-            <Link className={styles.textLink} href={mentor.href}>Read more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
           </div>
         </article>)}
       </div>
@@ -43,7 +42,7 @@ export function IthsTeamPage() {
         <Breadcrumbs items={[{ label: "About ITHS", href: "/about/" }, { label: "ITHS Team" }]} />
         <p className={styles.heroEyebrow}>Our people</p>
         <h1>ITHS Team</h1>
-        <p className={styles.heroText}>The scientific team at ITHS works across research and innovation, diagnostics and operation, reproductive oncology and regenerative medicine, and reproductive science and clinical embryology.</p>
+        <p className={styles.heroText}>The scientific team at ITHS has 12 scientists and specialists. They teach, run laboratories and guide research across the health sciences.</p>
         <div className={styles.heroLinks}>
           <Link className={styles.heroLink} href="/about/leadership/">Leadership and mentors <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
           <Link className={styles.heroLink} href="#scientific-team">Scientific team <span aria-hidden="true"><SiteIcon name="arrowDown" /></span></Link>
@@ -56,23 +55,19 @@ export function IthsTeamPage() {
         <header className={styles.sectionHead}>
           <p className={styles.eyebrow}>Scientific Team</p>
           <h2>People in the laboratory and the classroom</h2>
-          <p>Each person leads one area of scientific work at ITHS. Open a profile to read the qualifications and the work of that person.</p>
+          <p>12 scientists and specialists work across teaching, laboratories and research at ITHS. Open a profile to read the qualifications and the work of that person.</p>
         </header>
 
-        {teamGroups.map(group => <div className={styles.group} id={group.href.split("#")[1]} key={group.title}>
-          <h3 className={styles.groupTitle}>{group.title}</h3>
-          <div className={styles.memberGrid}>
-            {group.members.map(member => <article className={styles.memberCard} key={member.href}>
-              <div className={styles.memberPhoto}>{member.image && <Image src={member.image} alt={member.name} fill sizes="(max-width: 760px) 45vw, 300px" />}</div>
-              <div className={styles.memberCopy}>
-                <h4><Link href={member.href}>{member.name}</Link></h4>
-                <p className={styles.memberQualification}>{member.qualification.join(", ")}</p>
-                <p className={styles.memberRole}>{member.role}</p>
-                <Link className={styles.textLink} href={member.href}>Read more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
-              </div>
-            </article>)}
-          </div>
-        </div>)}
+        <div className={styles.memberGrid}>
+          {scientificTeam.map(member => <article className={styles.memberCard} key={member.href}>
+            <div className={styles.memberPhoto}>{member.image && <Image src={member.image} alt={member.name} fill sizes="(max-width: 760px) 45vw, 300px" />}</div>
+            <div className={styles.memberCopy}>
+              <h4><Link href={member.href}>{member.name}</Link></h4>
+              <p className={styles.memberQualification}>{member.qualification.join(", ")}</p>
+              <p className={styles.memberRole}>{member.role}</p>
+            </div>
+          </article>)}
+        </div>
       </div>
     </section>
 

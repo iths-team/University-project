@@ -240,7 +240,8 @@
   .site-header .main-nav, .site-header .nav-dropdown { position: static; }
   .site-header .mega-menu {
     top: calc(100% + 18px); right: auto; left: 50%;
-    display: grid; grid-template-rows: minmax(0, 1fr) clamp(130px, 9.635vw, 185px);
+    --mega-card-row: clamp(120px, min(9.635vw, 19dvh), 185px);
+    display: grid; grid-template-rows: minmax(0, 1fr) var(--mega-card-row);
     row-gap: clamp(20px, 1.563vw, 30px);
     width: min(1500px, 78.125vw); min-width: 0;
     height: min(clamp(470px, 30.729vw, 590px), calc(100dvh - var(--header-bottom, 177px) - 36px));
@@ -332,37 +333,19 @@
   .site-header .mega-menu.mega-menu-split .header-mega-card-body { padding-block: 4px 0; }
   .site-header .mega-menu.mega-menu-split .header-mega-card h3 { font-size: clamp(16px, 1.2vw, 20px); }
   .site-header .mega-menu.mega-menu-split .header-mega-card p { margin-top: 4px; font-size: 12px; line-height: 1.4; }
-  .site-header .mega-menu.mega-menu-campuses { --campus-card-h: clamp(134px, 9.5vw, 156px); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) var(--campus-card-h); gap: clamp(14px, 1.15vw, 20px); align-items: stretch; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-top { display: contents; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-feature { grid-column: 1; grid-row: 1; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-links-wrap { grid-column: 2; grid-row: 1; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-links { padding-bottom: 0; overflow-x: hidden; overflow-y: auto; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column { gap: 3px; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column > p { margin: 0 0 4px 10px; padding-bottom: 3px; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column > a { padding: 3.5px 10px; font-size: clamp(13px, .78vw, 14.5px); line-height: 1.24; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column > a small { margin-top: 1px; font-size: 11px; line-height: 1.18; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-cards-bottom { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.15vw, 20px); height: var(--campus-card-h); }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-cards-side { grid-column: 3; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(14px, 1.15vw, 20px); height: 100%; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-card { width: 100%; height: var(--campus-card-h); flex: 0 0 var(--campus-card-h); padding: 13px 16px; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-card h3 { font-size: clamp(15px, 1.1vw, 18.5px); line-height: 1.22; }
-  .site-header .mega-menu.mega-menu-campuses .header-mega-card p { margin-top: 3px; font-size: 11.5px; line-height: 1.32; }
   @keyframes header-overlay-in { from { opacity: 0; } to { opacity: 1; } }
 }
 @media (min-width: 1081px) and (max-width: 1399px) {
   .site-header .mega-menu, .site-header .nav-menu-bridge { width: min(1100px, calc(100vw - 64px)); }
-  .site-header .mega-menu { padding: 26px; grid-template-rows: minmax(0, 1fr) 155px; }
+  .site-header .mega-menu { --mega-card-row: clamp(120px, min(9.635vw, 19dvh), 185px); padding: 26px; grid-template-rows: minmax(0, 1fr) var(--mega-card-row); }
   .site-header .mega-menu.mega-menu-split { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(220px, 1fr) minmax(215px, .92fr) minmax(240px, 1.05fr); }
-  .site-header .mega-menu.mega-menu-campuses { --campus-card-h: 136px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 136px; gap: 14px; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column { gap: 3px; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column > p { margin: 0 0 4px 10px; padding-bottom: 3px; }
-  .site-header .mega-menu.mega-menu-campuses .mega-column > a { padding: 3px 10px; font-size: 13px; line-height: 1.22; }
   .site-header .mega-menu.mega-menu-split .header-mega-feature { height: auto; min-height: 239px; }
-  .header-mega-top { grid-template-columns: minmax(250px, .9fr) minmax(0, 2fr); gap: 26px; }
+  .header-mega-top { grid-template-columns: minmax(210px, .8fr) minmax(0, 2.2fr); gap: 24px; }
   .header-mega-feature { padding: 23px; }
   .header-mega-feature p { font-size: 14px; }
   .site-header .mega-column > a { padding: 5px 10px; font-size: 14px; line-height: 1.38; }
-  .header-mega-links:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .header-mega-card { padding: 22px; }
+  .header-mega-links:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .header-mega-card { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header *, .site-header *::before, .site-header *::after { animation: none !important; transition: none !important; }
@@ -542,3 +525,12 @@
 .site-header .mega-menu .mega-link-label { display:inline-block; width:fit-content; max-width:100%; padding:3px 8px; margin:-3px -8px; border-radius:7px; vertical-align:top; transition:background-color .16s ease; }
 .site-header .mega-menu .mega-column > a:hover .mega-link-label,
 .site-header .mega-menu .mega-column > a:focus-visible .mega-link-label { background:#fff1f2; }
+
+/* Short desktop viewports: keep the whole menu (links + cards) inside the window. */
+@media (min-width: 1081px) and (max-height: 760px) {
+  .site-header .mega-menu.mega-menu-split { height: auto; }
+  .site-header .header-mega-feature { padding: 10px 20px; }
+  .site-header .header-mega-feature h2 { margin: 4px 0 6px; font-size: 22px; }
+  .site-header .header-mega-feature p { margin-bottom: 8px; font-size: 12px; line-height: 1.38; }
+  .site-header .header-mega-feature strong { min-height: 32px; padding: 5px 18px; font-size: 13px; }
+}
