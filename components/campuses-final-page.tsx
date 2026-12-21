@@ -5,7 +5,23 @@ import { CampusFaqAccordion } from "@/components/campus-faq-accordion";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./campuses-final-page.module.css";
 
-const campuses = [
+type CampusEntry = {
+  key: string;
+  shortLabel: string;
+  name: string;
+  state: string;
+  partner: string;
+  line: string;
+  courses: string[];
+  highlights: string[];
+  address: string;
+  phone: string;
+  image: string;
+  map?: string;
+  pending?: boolean;
+};
+
+const campuses: CampusEntry[] = [
   {
     key: "bhopal",
     shortLabel: "Bhopal",
@@ -58,7 +74,37 @@ const campuses = [
     phone: "+91 76966 14978",
     image: "/images/campuses/rayat-bahra-mohali-hero.png",
   },
-] as const;
+  {
+    key: "vaishali",
+    shortLabel: "Vaishali",
+    name: "Vaishali (Bihar)",
+    state: "Bihar",
+    partner: "Dr. C.V. Raman University",
+    line: "MoU signed on 2 December 2026 for Clinical Embryology. Levels, session and place of study are not announced yet.",
+    courses: [],
+    highlights: [],
+    address: "Vaishali, Bihar",
+    phone: "",
+    image: "/home/campus-cvru.jpg",
+    map: "https://maps.app.goo.gl/jTQjrJw6LFN1HKvr9",
+    pending: true,
+  },
+  {
+    key: "hazaribagh",
+    shortLabel: "Hazaribagh",
+    name: "Hazaribagh (Jharkhand)",
+    state: "Jharkhand",
+    partner: "AISECT University",
+    line: "MoU signed on 3 December 2026 for Clinical Embryology. Levels, session and place of study are not announced yet.",
+    courses: [],
+    highlights: [],
+    address: "Hazaribagh, Jharkhand",
+    phone: "",
+    image: "/home/campus-aisect.webp",
+    map: "https://maps.app.goo.gl/5tksxhGXdpZKhhTf8",
+    pending: true,
+  },
+];
 
 const comparison = [
   ["Bhopal", "Scope Global Skills University", "Madhya Pradesh", "Clinical Embryology & ART"],
@@ -84,7 +130,7 @@ const collectionData = {
   isPartOf: { "@id": "https://ithsedu.in/#website" },
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: campuses.map((campus, index) => ({
+    itemListElement: campuses.filter(campus => !campus.pending).map((campus, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
@@ -101,16 +147,19 @@ export function CampusesFinalPage() {
   return <main id="main-content" className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionData).replace(/</g, "\\u003c") }} />
     <section className={styles.hero}>
-      <div className={`container ${styles.heroGrid}`}>
+      <div className={`container ${styles.heroShell}`}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Our campuses</p>
           <h1>Four campuses, each with a partner university</h1>
-          <p>ITHS teaches at Mohali, Hoshiarpur, Shimla Hills (Waknaghat) and Bhopal, each in collaboration with a partner university. The university at your campus awards your degree or diploma.</p>
+          <p>ITHS teaches at Mohali, Hoshiarpur, Shimla Hills (Waknaghat) and Bhopal, each in collaboration with a partner university. The university at your campus awards your degree or diploma. ITHS also signed MoUs with Dr. C.V. Raman University, Vaishali, Bihar, and AISECT University, Hazaribagh, Jharkhand, for Clinical Embryology.</p>
           <div className={styles.heroActions}><a href="#explore-campuses">Explore our campuses <SiteIcon name="arrowDown" /></a><Link href="/enquire/">Talk to admissions <SiteIcon name="arrowRight" /></Link></div>
-          <div className={styles.heroFacts}><span><strong>4 campuses</strong></span><span><strong>6 departments</strong></span><span><strong>B.Sc to PhD</strong></span></div>
+          <div className={styles.heroFacts}><span><strong>4 campuses</strong></span><span><strong>2 new university partners</strong></span><span><strong>6 departments</strong></span><span><strong>B.Sc to PhD</strong></span></div>
         </div>
-        <div className={styles.photoGrid}>
-          {campuses.map(campus => <Link href={`/campuses/${campus.key}/`} key={campus.key}><Image unoptimized src={campus.image} alt={`${campus.shortLabel} campus`} fill sizes="(max-width: 760px) 50vw, 25vw" /><span>{campus.shortLabel}</span></Link>)}
+        <div className={styles.photoWall}>
+          {campuses.map(campus => <Link href={campus.pending ? `#campus-${campus.key}` : `/campuses/${campus.key}/`} key={campus.key}>
+            <Image unoptimized src={campus.image} alt={`${campus.shortLabel} campus`} fill sizes="(max-width: 760px) 30vw, 16vw" />
+            <span>{campus.shortLabel}</span>
+          </Link>)}
         </div>
       </div>
     </section>
@@ -126,13 +175,13 @@ export function CampusesFinalPage() {
               <p className={styles.partner}>{campus.partner}</p>
               <h3>{campus.name}, {campus.state}</h3>
               <p className={styles.line}>{campus.line}</p>
-              <h4>Courses</h4>
-              <ul className={styles.courseList}>{campus.courses.map(course => <li key={course}>{course}</li>)}</ul>
-              <h4>Highlights</h4>
-              <ul className={styles.highlightList}>{campus.highlights.map(item => <li key={item}><SiteIcon name="check" />{item}</li>)}</ul>
+              {campus.courses.length > 0 && <><h4>Courses</h4>
+              <ul className={styles.courseList}>{campus.courses.map(course => <li key={course}>{course}</li>)}</ul></>}
+              {campus.highlights.length > 0 && <><h4>Highlights</h4>
+              <ul className={styles.highlightList}>{campus.highlights.map(item => <li key={item}><SiteIcon name="check" />{item}</li>)}</ul></>}
               <address>{campus.address}</address>
-              <a className={styles.phone} href={`tel:${campus.phone.replaceAll(" ", "")}`}>Phone: {campus.phone}</a>
-              <div className={styles.cardActions}><Link href={`/campuses/${campus.key}/`}>Explore campus <SiteIcon name="arrowRight" /></Link><Link href={`/enquire/?campus=${encodeURIComponent(campus.name)}`}>Enquire</Link></div>
+              {campus.phone && <a className={styles.phone} href={`tel:${campus.phone.replaceAll(" ", "")}`}>Phone: {campus.phone}</a>}
+              <div className={styles.cardActions}>{campus.pending ? <a href={campus.map} target="_blank" rel="noopener noreferrer">View map <SiteIcon name="arrowRight" /></a> : <Link href={`/campuses/${campus.key}/`}>Explore campus <SiteIcon name="arrowRight" /></Link>}<Link href={`/enquire/?campus=${encodeURIComponent(campus.name)}`}>Enquire</Link></div>
             </div>
           </article>)}
         </div>

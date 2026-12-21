@@ -116,7 +116,8 @@
 .site-header .brand-row { width: calc(100% - 40px); max-width: none; min-height: 98px; grid-template-columns: 275px minmax(0, 1fr) auto; gap: 30px; background: transparent; }
 .site-header .brand-inner > .brand { transform-origin: left center; transition: transform .25s ease; }
 .site-header .brand-inner > .brand:hover { opacity: 1; }
-.site-header.is-scrolled .brand-inner > .brand { transform: scale(1.12); }
+/* Scroll zoom on the brand stays small so the logo and name stay inside the header row. */
+.site-header.is-scrolled .brand-inner > .brand { transform: scale(1.045); }
 .site-header .nav-inner { min-height: 98px; justify-content: center; gap: 16px; }
 .site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link, .site-header .home-link { min-height: 98px; gap: 7px; padding-inline: 8px; color: var(--header-muted); font-size: 16px; font-weight: 700; }
 .site-header .nav-trigger.is-active, .site-header .nav-trigger:hover, .site-header .menu-open > .nav-trigger { color: var(--header-navy); }

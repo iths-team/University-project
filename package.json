@@ -6,11 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "temporal:server": "node temporal/server.mjs",
+    "temporal:worker": "tsx temporal/worker.mjs",
+    "temporal:start": "tsx temporal/start.mjs",
+    "temporal:test": "node temporal/check.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.0",
+    "@temporalio/client": "1.26.0",
+    "@temporalio/envconfig": "1.26.0",
+    "@temporalio/worker": "1.26.0",
+    "@temporalio/workflow": "1.26.0",
     "cloudinary": "^2.11.0",
     "next": "^15.5.0",
     "nodemailer": "^10.1.1",
@@ -18,12 +26,14 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@temporalio/testing": "1.26.0",
     "@types/node": "^22.15.0",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.28.0",
     "eslint-config-next": "^15.5.0",
+    "tsx": "4.23.15",
     "typescript": "^5.8.3"
   }
 }

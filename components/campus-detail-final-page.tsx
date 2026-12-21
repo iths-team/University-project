@@ -135,9 +135,9 @@ const campusData: Record<CampusKey, {
     partnerText: "At Shimla Hills, ITHS courses are taught in collaboration with Bahra University, which awards the degree.",
     address: "ITHS, Bahra University, Waknaghat, District Solan, Himachal Pradesh 173234",
     streetAddress: "Bahra University",
-    phone: ["+91 76966 14978", "+91 76966 14978"],
+    phone: ["+91 76966 14978"],
     questions: [
-      ["Where is the Shimla Hills campus?", "The Shimla Hills campus is at ITHS, Bahra University, Waknaghat, District Solan, Himachal Pradesh 173234. Call +91 76966 14978 or +91 76966 14978 before you visit and ask for directions from where you live."],
+      ["Where is the Shimla Hills campus?", "The Shimla Hills campus is at ITHS, Bahra University, Waknaghat, District Solan, Himachal Pradesh 173234. Call +91 76966 14978 before you visit and ask for directions from where you live."],
       ["Which courses run at Shimla Hills?", "For 2027-28: Clinical Embryology at B.Sc and M.Sc level, and Stem Cell & Regenerative Medicine and Nutrigenetics & Personalized Nutrition at B.Sc level. Bahra University awards the degree. There is no entrance test for admission."],
       ["Can I come as a day scholar?", "Yes. Students can stay in the separate hostels for boys and girls, which have mess, security and Wi-Fi, or come as day scholars. The campus has labs, a library with medical journals, a computer lab, a cafeteria and a bus facility."],
     ],
