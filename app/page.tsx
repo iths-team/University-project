@@ -1,7 +1,7 @@
 import { SiteIcon } from "@/components/site-icon";
 import Link from "next/link";
 import Image from "next/image";
-import { HomeEnquiryForm } from "@/components/home-enquiry-form";
+import { HomeHeroSlider } from "@/components/home-hero-slider";
 import { HomeProgrammes } from "@/components/home-programmes";
 import { leadership } from "@/lib/site-content";
 import { HomeCampuses } from "@/components/home-campuses";
@@ -10,11 +10,9 @@ import { HomeAdmissionsProcess } from "@/components/home-admissions-process";
 import { CampusLifeSlideshow, campusLifeSlideGroups } from "@/components/campus-life-slideshow";
 import { PartnerUniversitiesSection } from "@/components/partner-universities-section";
 import { HomeFaqAccordion } from "@/components/home-faq-accordion";
-import { labPhotos } from "@/lib/lab-photos";
 import { HomeAboutSection } from "@/components/home-about-section";
 import { HomeCoursesSection } from "@/components/home-courses-section";
 import { HomeWhySection } from "@/components/home-why-section";
-import { HomeNotices } from "@/components/home-notices";
 import guideCoursesImage from "@/public/images/guidance/courses-after-12th.jpg";
 import guideEmbryologyImage from "@/public/images/guidance/clinical-embryology-pathway.jpg";
 import guideDegreeImage from "@/public/images/guidance/partner-university-degree.jpg";
@@ -35,22 +33,7 @@ function SectionHead({ eyebrow, title, description, href, link = "Explore more" 
 
 export default function HomePage() {
   return <main id="main-content" className="reference-home">
-    <section className="home-intro">
-      <Image className="home-hero-photo" src={labPhotos.microscopy.src} alt="Students using microscopes and taking notes at a laboratory bench." fill priority sizes="100vw" />
-      <div className="container home-intro-grid">
-        <div className="home-intro-copy">
-          <span className="home-admissions-pill"><span /> Admissions 2027-28</span>
-          <h1>Institute of<br />Translational<br />Health Science</h1>
-          <p className="home-intro-lede">Laboratory science for a career in health, taught with partner universities.</p>
-          <p>Study clinical embryology, cancer biology, stem cell science, nutrigenetics, molecular medicine or neuroscience, from B.Sc to PhD. ITHS works with six partner universities, and the university at your campus awards your degree or diploma.</p>
-          <div className="home-button-row">
-            <Link className="button button-red" href="/apply/">Apply now <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
-            <Link className="button button-outline-light" href="/iths-set/">About ITHS-SET</Link>
-          </div>
-        </div>
-        <HomeEnquiryForm />
-      </div>
-    </section>
+    <HomeHeroSlider />
     <section className="home-facts" aria-label="Study at ITHS"><div className="container home-facts-inner"><h2>Courses from<br />B.Sc to PhD</h2><div><strong>6</strong><span>Departments</span></div><div><strong>4</strong><span>Study levels: B.Sc, M.Sc, PG Diploma, PhD</span></div><div><strong>6</strong><span>Partner universities</span></div><Link href="#home-enquiry">Request a call back <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section>
 
     <HomeAboutSection />
@@ -179,7 +162,6 @@ export default function HomePage() {
         </div>
       </div>
     </section>
-    <HomeNotices />
     <Link className="home-floating-enquire" href="#home-enquiry"><span>Enquire now</span></Link>
   </main>;
 }

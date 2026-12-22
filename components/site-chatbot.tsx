@@ -115,12 +115,29 @@ export function SiteChatbot() {
   const telPhone = helpline.phone.replaceAll(" ", "");
   const waPhone = helpline.phone.replace(/\D/g, "");
   const [isOpen, setIsOpen] = useState(false);
+  const [isHomeEnquiryVisible, setIsHomeEnquiryVisible] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setIsHomeEnquiryVisible(false);
+      return;
+    }
+
+    const enquiryCard = document.querySelector<HTMLElement>(".home-enquiry-card");
+    if (!enquiryCard) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsHomeEnquiryVisible(entry.isIntersecting);
+    }, { threshold: 0.05 });
+    observer.observe(enquiryCard);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -204,7 +221,7 @@ export function SiteChatbot() {
   return (
     <div className={styles.chatbotWrapper} ref={containerRef}>
       {/* Floating Trigger Button (Shown only when chat is closed) */}
-      {!isOpen && (
+      {!isOpen && !isHomeEnquiryVisible && (
         <button
           type="button"
           className={styles.triggerButton}

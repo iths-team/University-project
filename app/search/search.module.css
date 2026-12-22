@@ -1,0 +1,44 @@
+.page {
+  min-height: calc(100vh - 230px);
+  padding: clamp(36px, 6vw, 82px) 24px;
+  background: #f3f6fb;
+  color: #10213d;
+}
+
+.panel {
+  width: min(920px, 100%);
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #dce3ed;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 55px #12213d14;
+}
+
+.eyebrow { margin: 0 0 10px; color: #e31837; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.panel h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; }
+.form { display: flex; gap: 10px; margin-top: 24px; }
+.form input { min-width: 0; min-height: 48px; flex: 1; padding: 0 15px; border: 1px solid #cbd5e1; border-radius: 9px; color: #10213d; font: inherit; }
+.form input:focus-visible { outline: 2px solid #e31837; outline-offset: 2px; }
+.form button { min-width: 110px; padding: 0 20px; border: 0; border-radius: 9px; background: #e31837; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.form button:hover { background: #bd102b; }
+.summary { margin: 26px 0 10px; color: #63718a; font-size: 13px; }
+.results { margin: 0; padding: 0; list-style: none; }
+.results li { border-top: 1px solid #e5eaf1; }
+.results a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 4px; color: #10213d; text-decoration: none; }
+.results a:hover strong, .results a:focus-visible strong { color: #e31837; }
+.results a > span:first-child { display: grid; gap: 5px; }
+.results strong { font-size: 16px; transition: color .18s ease; }
+.results small { max-width: 760px; color: #63718a; font-size: 13px; line-height: 1.5; }
+.arrow { color: #e31837; font-size: 22px; }
+.empty { margin: 24px 0 0; padding: 18px; border-radius: 10px; background: #f4f6fa; color: #54647c; }
+.popular > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.popular a { padding: 10px 14px; border: 1px solid #dce3ed; border-radius: 999px; color: #10213d; text-decoration: none; }
+.popular a:hover { border-color: #e31837; color: #e31837; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 520px) {
+  .page { padding-inline: 16px; }
+  .form { gap: 7px; }
+  .form button { min-width: 82px; padding-inline: 12px; }
+}

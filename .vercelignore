@@ -1,2 +1,9 @@
-output/
-.next-dev/
+.next
+.next-dev
+node_modules
+.vercel
+.git
+output
+ITHSEdu-SEO-Audit-Report.pdf
+.tmp-*/
+debug.log

@@ -563,24 +563,29 @@
 /* Responsive adjustments */
 @media (max-width: 480px) {
   .chatbotWrapper {
-    bottom: calc(var(--notice-dock-height, 0px) + 40px);
-    right: 16px;
+    bottom: calc(var(--notice-dock-height, 0px) + 12px);
+    right: 12px;
   }
 
   .triggerButton {
-    width: 60px;
-    height: 60px;
+    width: 46px;
+    height: 46px;
     padding: 0;
   }
 
   .triggerLogoWrap {
-    width: 44px;
-    height: 44px;
+    width: 34px;
+    height: 34px;
   }
 
   .triggerLogoImg {
-    width: 32px;
-    height: 19px;
+    width: 27px;
+    height: 16px;
+  }
+
+  .onlinePulse {
+    width: 10px;
+    height: 10px;
   }
 
   .chatWindow {
@@ -591,5 +596,22 @@
     max-width: none;
     height: calc(100dvh - var(--notice-dock-height, 0px) - 32px);
     border-radius: 16px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 900px) {
+  .chatbotWrapper {
+    bottom: calc(var(--notice-dock-height, 0px) + 14px);
+    right: 14px;
+  }
+
+  .triggerButton {
+    width: 50px;
+    height: 50px;
+  }
+
+  .triggerLogoWrap {
+    width: 38px;
+    height: 38px;
   }
 }

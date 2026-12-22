@@ -56,7 +56,12 @@ export const navigation: NavigationGroup[] = [
       { title: "Research & partnerships", items: pages([["ITHS Research Club (UG and PG research teams)", "/research/research-club/"], ["CIPRI: Centre for Intellectual Property Rights & Innovation", "/research/cipri/"], ["Research Collaborators", "/research/collaborators/"], ["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
     ]
   },
-  { label: "Contact us", href: "/contact/", direct: true },
+  { label: "Resources", href: "/campuses/", items: [
+    { title: "Our Campus", href: "/campuses/" },
+    { title: "FAQ", href: "/faqs/" },
+    { title: "Blog", href: "/blog/" },
+    { title: "Work With Us", href: "/work-at-iths/" },
+  ] },
 ];
 
 export const quickLinks: SitePage[] = [
@@ -65,12 +70,7 @@ export const quickLinks: SitePage[] = [
   { title: "Apply Online", href: "/apply/" },
 ];
 
-export const headerUtilityLinks: SitePage[] = [
-  { title: "Our campuses", href: "/campuses/" },
-  { title: "FAQs", href: "/faqs/" },
-  { title: "Blog", href: "/blog/" },
-  { title: "Work at ITHS", href: "/work-at-iths/" },
-];
+export const headerUtilityLinks: SitePage[] = [];
 
 export const routePages: SitePage[] = [
   ...navigation.flatMap(group => [

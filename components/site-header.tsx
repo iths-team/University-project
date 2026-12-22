@@ -3,10 +3,11 @@
 import { SiteIcon } from "@/components/site-icon";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { getVisibleNavigation, headerUtilityLinks, pageDescriptions, quickLinks, type NavigationGroup } from "@/lib/site-map";
-import { getActiveHelpline, siteConfig } from "@/lib/site-config";
+import { allRoutePages, getVisibleNavigation, headerUtilityLinks, pageDescriptions, quickLinks, type NavigationGroup, type SitePage } from "@/lib/site-map";
+import { searchSitePages } from "@/lib/site-search";
+import { siteConfig } from "@/lib/site-config";
 
 const navigation = getVisibleNavigation();
 
@@ -21,29 +22,24 @@ function isPathActive(pathname: string, href: string) {
   if (target === "/") return current === "/";
   return current === target || current.startsWith(`${target}/`);
 }
-const searchablePages = [...new Map([
-  ...navigation.flatMap(group => [
-    { title: group.label, href: group.href },
-    ...(group.items ?? []),
-    ...(group.columns ?? []).flatMap(column => column.items),
-  ]),
+const searchablePages: SitePage[] = [...new Map([
+  ...allRoutePages,
   ...quickLinks,
   ...headerUtilityLinks,
   { title: "Enquire", href: "/enquire/" },
 ].map(page => [page.href, page])).values()];
 
-function HeaderSearch({ onOpen }: { onOpen: () => void }) {
-  const router = useRouter();
+export function HeaderSearch({ onOpen, className = "" }: { onOpen: () => void; className?: string }) {
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const results = terms.length ? searchablePages.filter(page => {
-    const text = `${page.title} ${pageDescriptions[page.href] ?? ""}`.toLowerCase();
-    return terms.every(term => text.includes(term));
-  }).slice(0, 6) : [];
+  const matchingPages = terms.length ? searchSitePages(query).slice(0, 6) : [];
+  const popularPages = ["/academics/", "/campuses/", "/admissions/", "/research/", "/faqs/"]
+    .map(href => searchablePages.find(page => page.href === href)).filter((page): page is SitePage => !!page);
+  const results = terms.length ? matchingPages : popularPages;
 
   useEffect(() => { setIsOpen(false); setQuery(""); }, [pathname]);
   useEffect(() => {
@@ -62,20 +58,9 @@ function HeaderSearch({ onOpen }: { onOpen: () => void }) {
     };
   }, [isOpen]);
 
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (results[0]) {
-      router.push(results[0].href);
-      setIsOpen(false);
-      setQuery("");
-    } else {
-      inputRef.current?.focus();
-    }
-  };
-
   return (
     <div
-      className="header-search-container"
+      className={`header-search-container ${className}`.trim()}
       ref={containerRef}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false);
@@ -85,7 +70,8 @@ function HeaderSearch({ onOpen }: { onOpen: () => void }) {
         role="search"
         aria-label="Search website"
         className="header-search-inline-form"
-        onSubmit={handleSubmit}
+        action="/search/"
+        method="get"
         onClick={event => {
           if (event.target === event.currentTarget) inputRef.current?.focus();
         }}
@@ -95,11 +81,14 @@ function HeaderSearch({ onOpen }: { onOpen: () => void }) {
           type="search"
           className="header-search-input"
           aria-label="Search pages and programmes"
+          aria-controls="header-search-panel"
+          aria-expanded={isOpen}
+          name="q"
           placeholder="Search..."
           value={query}
           onFocus={() => {
             onOpen();
-            if (query.trim()) setIsOpen(true);
+            setIsOpen(true);
           }}
           onChange={event => {
             setQuery(event.target.value);
@@ -119,10 +108,10 @@ function HeaderSearch({ onOpen }: { onOpen: () => void }) {
           </svg>
         </button>
       </form>
-      {isOpen && !!terms.length && (
+      {isOpen && (
         <div id="header-search-panel" className="header-search-panel">
           <div className="header-search-results">
-            <p role="status">{results.length ? `${results.length} matching pages` : "No pages found. Try another search."}</p>
+            <p role="status">{terms.length ? (results.length ? `${results.length} matching pages` : "No pages found. Try another search.") : "Popular pages"}</p>
             {!!results.length && (
               <ul aria-label="Search results">
                 {results.map(page => (
@@ -155,6 +144,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
   // Reuse the published navigation and existing site copy for every panel.
   const isLife = group.label === "Life at ITHS";
   const cards = (isLife ? items : items.filter(item => item.href !== group.href)).slice(0, 3);
+  const isResources = group.label === "Resources";
   const menuImages: Record<string, string> = {
     About: "/images/about-iths-dna-research.webp",
     Courses: "/clinical-embryology.webp",
@@ -164,6 +154,11 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
     "Life at ITHS": "/admissions/visuals/wellness-studio.svg",
   };
   const image = menuImages[group.label] ?? "/iths-learning-01.webp";
+  const featureHref = isResources ? "/contact/" : group.href;
+  const featureTitle = isResources ? "Contact ITHS" : group.label;
+  const featureDescription = isResources
+    ? "Contact our admissions team for course guidance, campus information and other enquiries."
+    : pageDescriptions[group.href];
 
   useEffect(() => {
     const el = linksRef.current;
@@ -197,9 +192,9 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
 
   return <>
     <div className="header-mega-top">
-      <Link className="header-mega-feature" href={group.href} onClick={close}>
+      <Link className={`header-mega-feature${isResources ? " header-mega-feature-contact" : ""}`} href={featureHref} onClick={close}>
         {group.label !== "Research" && <Image src={image} alt="" fill sizes="(min-width: 1081px) 500px, 1px" />}
-        <div><span>{siteConfig.shortName}</span><h2>{group.label}</h2>{pageDescriptions[group.href] && <p>{pageDescriptions[group.href]}</p>}<strong>{group.label} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></strong></div>
+        <div><span>{siteConfig.shortName}</span><h2>{featureTitle}</h2>{featureDescription && <p>{featureDescription}</p>}<strong>{isResources ? "Contact us" : group.label} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></strong></div>
       </Link>
       <div className="header-mega-links-wrap">
         <div
@@ -286,7 +281,6 @@ export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const activeHelpline = getActiveHelpline(pathname);
 
   function cancelMenuClose() {
     if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current);
@@ -295,7 +289,7 @@ export function SiteHeader() {
   function hoverMenu(label: string) {
     cancelMenuClose();
     if (!window.matchMedia("(min-width: 1081px) and (hover: hover) and (pointer: fine)").matches) return;
-    if (openMenu !== label) menuInteraction.current = "hover";
+    menuInteraction.current = "hover";
     setOpenMenu(label);
   }
   function leaveMenu(label: string) {
@@ -326,13 +320,13 @@ export function SiteHeader() {
       window.removeEventListener("scroll", closeOnPageScroll);
     };
   }, [openMenu, mobileOpen]);
+  useEffect(() => () => { if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current); }, []);
   useEffect(() => {
     const syncScrolledState = () => setIsScrolled(window.scrollY > 8);
     syncScrolledState();
     window.addEventListener("scroll", syncScrolledState, { passive: true });
     return () => window.removeEventListener("scroll", syncScrolledState);
   }, []);
-  useEffect(() => () => { if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current); }, []);
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
@@ -397,7 +391,6 @@ export function SiteHeader() {
         <div className="header-shell">
           <div className="utility-bar">
             <div className="container utility-inner">
-              <a className="header-admission-block" href={`tel:${activeHelpline.phone.replaceAll(" ", "")}`}><span className="header-admission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 3 3 5-3 2a15 15 0 0 0 6 6l2-3 5 3-1 4c-9 1-17-7-17-16l5-1Z" /></svg></span><span className="header-admission-copy"><span>{activeHelpline.label}</span><strong>{activeHelpline.phone}</strong></span></a>
               <div className="utility-links">
                 {headerUtilityLinks.map(link => {
                   const active = isPathActive(pathname, link.href);
@@ -413,9 +406,6 @@ export function SiteHeader() {
                   );
                 })}
               </div>
-              <div className="header-utility-actions">
-                <HeaderSearch onOpen={() => { setOpenMenu(null); setMobileOpen(false); }} />
-              </div>
             </div>
           </div>
           <div className="brand-row"><div className="container brand-inner"><Brand /><div className="header-actions"><Link className="header-enquire" href="/enquire/">Enquire now</Link><Link className="header-apply" href="/apply/">Apply</Link></div><button className="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={() => setMobileOpen(true)}><span /><span /><span /></button></div>
@@ -423,17 +413,6 @@ export function SiteHeader() {
             <nav ref={navRef} id="primary-navigation" className={`main-nav${mobileOpen ? " mobile-open" : ""}`} aria-label="Main navigation">
               <div className="mobile-drawer-top"><Brand compact /><button type="button" aria-label="Close navigation menu" onClick={() => { setMobileOpen(false); setOpenMenu(null); }}><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
               <div className="container nav-inner">
-                <div className="mobile-drawer-search">
-                  <HeaderSearch onOpen={() => setOpenMenu(null)} />
-                </div>
-                <Link
-                  className={`direct-nav-link${pathname === "/" ? " is-active" : ""}`}
-                  href="/"
-                  aria-current={pathname === "/" ? "page" : undefined}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Home
-                </Link>
                 {navigation.map(group => {
                   const cardCount = group.label === "Life at ITHS"
                     ? (group.items?.length ?? 0)

@@ -19,11 +19,13 @@
     "@temporalio/envconfig": "1.26.0",
     "@temporalio/worker": "1.26.0",
     "@temporalio/workflow": "1.26.0",
+    "@types/three": "^0.188.0",
     "cloudinary": "^2.11.0",
     "next": "^15.5.0",
     "nodemailer": "^10.1.1",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@temporalio/testing": "1.26.0",

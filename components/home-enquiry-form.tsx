@@ -14,13 +14,26 @@ const courses = [
   "Not sure yet",
 ];
 
+const callingCodes = [
+  ["IN", "🇮🇳", "+91"], ["US", "🇺🇸", "+1"], ["CA", "🇨🇦", "+1"], ["GB", "🇬🇧", "+44"], ["AU", "🇦🇺", "+61"], ["NZ", "🇳🇿", "+64"], ["AE", "🇦🇪", "+971"], ["SA", "🇸🇦", "+966"], ["PK", "🇵🇰", "+92"], ["BD", "🇧🇩", "+880"], ["NP", "🇳🇵", "+977"], ["LK", "🇱🇰", "+94"], ["CN", "🇨🇳", "+86"], ["JP", "🇯🇵", "+81"], ["KR", "🇰🇷", "+82"], ["SG", "🇸🇬", "+65"], ["MY", "🇲🇾", "+60"], ["ID", "🇮🇩", "+62"], ["TH", "🇹🇭", "+66"], ["PH", "🇵🇭", "+63"], ["VN", "🇻🇳", "+84"], ["DE", "🇩🇪", "+49"], ["FR", "🇫🇷", "+33"], ["IT", "🇮🇹", "+39"], ["ES", "🇪🇸", "+34"], ["NL", "🇳🇱", "+31"], ["CH", "🇨🇭", "+41"], ["SE", "🇸🇪", "+46"], ["NO", "🇳🇴", "+47"], ["DK", "🇩🇰", "+45"], ["IE", "🇮🇪", "+353"], ["BR", "🇧🇷", "+55"], ["MX", "🇲🇽", "+52"], ["ZA", "🇿🇦", "+27"], ["NG", "🇳🇬", "+234"], ["EG", "🇪🇬", "+20"], ["TR", "🇹🇷", "+90"], ["RU", "🇷🇺", "+7"], ["IL", "🇮🇱", "+972"], ["QA", "🇶🇦", "+974"], ["KW", "🇰🇼", "+965"], ["OM", "🇴🇲", "+968"], ["BH", "🇧🇭", "+973"], ["AF", "🇦🇫", "+93"], ["IR", "🇮🇷", "+98"], ["IQ", "🇮🇶", "+964"], ["KE", "🇰🇪", "+254"], ["GH", "🇬🇭", "+233"], ["ET", "🇪🇹", "+251"], ["AR", "🇦🇷", "+54"], ["CL", "🇨🇱", "+56"], ["CO", "🇨🇴", "+57"], ["PE", "🇵🇪", "+51"], ["UA", "🇺🇦", "+380"], ["PL", "🇵🇱", "+48"], ["PT", "🇵🇹", "+351"], ["BE", "🇧🇪", "+32"], ["AT", "🇦🇹", "+43"], ["GR", "🇬🇷", "+30"], ["FI", "🇫🇮", "+358"], ["CZ", "🇨🇿", "+420"], ["RO", "🇷🇴", "+40"], ["HU", "🇭🇺", "+36"], ["IS", "🇮🇸", "+354"], ["HK", "🇭🇰", "+852"], ["TW", "🇹🇼", "+886"], ["MM", "🇲🇲", "+95"], ["KH", "🇰🇭", "+855"], ["KZ", "🇰🇿", "+7"], ["UZ", "🇺🇿", "+998"], ["MA", "🇲🇦", "+212"], ["TN", "🇹🇳", "+216"], ["TZ", "🇹🇿", "+255"], ["UG", "🇺🇬", "+256"], ["ZW", "🇿🇼", "+263"], ["JM", "🇯🇲", "+1"], ["TT", "🇹🇹", "+1"], ["DO", "🇩🇴", "+1"], ["CR", "🇨🇷", "+506"], ["PA", "🇵🇦", "+507"], ["UY", "🇺🇾", "+598"], ["VE", "🇻🇪", "+58"], ["EC", "🇪🇨", "+593"], ["BO", "🇧🇴", "+591"], ["PY", "🇵🇾", "+595"], ["BY", "🇧🇾", "+375"], ["BG", "🇧🇬", "+359"], ["HR", "🇭🇷", "+385"], ["RS", "🇷🇸", "+381"], ["SK", "🇸🇰", "+421"], ["SI", "🇸🇮", "+386"], ["LT", "🇱🇹", "+370"], ["LV", "🇱🇻", "+371"], ["EE", "🇪🇪", "+372"], ["GE", "🇬🇪", "+995"], ["AM", "🇦🇲", "+374"], ["AZ", "🇦🇿", "+994"], ["JO", "🇯🇴", "+962"], ["LB", "🇱🇧", "+961"], ["YE", "🇾🇪", "+967"], ["SD", "🇸🇩", "+249"], ["SN", "🇸🇳", "+221"], ["CM", "🇨🇲", "+237"], ["CI", "🇨🇮", "+225"], ["MU", "🇲🇺", "+230"], ["FJ", "🇫🇯", "+679"], ["PG", "🇵🇬", "+675"], ["NP", "🇳🇵", "+977"],
+];
+const uniqueCallingCodes = [...new Map(callingCodes.map(country => [country[0], country] as const)).values()];
+
 export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enquire" }) {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [age, setAge] = useState("");
-  const [role, setRole] = useState("");
+  const [countryId, setCountryId] = useState("IN");
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countryNames, setCountryNames] = useState<Record<string, string>>({});
+  const selectedCountry = uniqueCallingCodes.find(([country]) => country === countryId) ?? uniqueCallingCodes[0];
+  const countryCode = selectedCountry[2];
+  const matchingCountries = uniqueCallingCodes.filter(([country, , code]) => {
+    const query = countrySearch.trim().toLowerCase();
+    return !query || `${countryNames[country] ?? country} ${country} ${code}`.toLowerCase().includes(query);
+  });
   const [studentPhone, setStudentPhone] = useState("");
   const [guardianPhone, setGuardianPhone] = useState("");
   const underEighteen = age !== "" && Number(age) < 18;
@@ -31,10 +44,17 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
     return () => window.clearTimeout(timeout);
   }, [message, messageType]);
 
+  useEffect(() => {
+    const names = new Intl.DisplayNames(["en"], { type: "region" });
+    setCountryNames(Object.fromEntries(uniqueCallingCodes.map(([country]) => [country, names.of(country) ?? country])));
+  }, []);
+
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity() || isSubmitting) return;
+    const phoneInput = form.elements.namedItem("phone") as HTMLInputElement;
+    phoneInput.value = `${countryCode}${studentPhone}`;
     if (underEighteen && guardianPhone === studentPhone) {
       setMessageType("error");
       setMessage("The parent or guardian's mobile number must be different from the student's mobile number.");
@@ -54,7 +74,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       setMessage("Thank you. Your enquiry has been sent.");
       form.reset();
       setAge("");
-      setRole("");
+      setCountryId("IN");
       setStudentPhone("");
       setGuardianPhone("");
       setFormKey(current => current + 1);
@@ -71,20 +91,13 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       <h2>{variant === "enquire" ? "Share your question" : "Ask an admissions counsellor"}</h2>
       {variant === "home" ? <p>Tell us what you would like to study. A counsellor will call you back.</p> : <p>Call or WhatsApp <a href={`https://wa.me/${siteConfig.admissionsPhone.replaceAll(" ", "").replace("+", "")}`}>{siteConfig.admissionsPhone}</a> · Email <a href={`mailto:${siteConfig.admissionsEmail}`}>{siteConfig.admissionsEmail}</a></p>}
     </div>
-    <fieldset>
-      <legend>Who is filling in this form?</legend>
-      <div className="home-role-options">
-        <label><input type="radio" name="role" value="Student" required checked={role === "Student"} onChange={event => setRole(event.target.value)} /><span>I am a student</span></label>
-        <label><input type="radio" name="role" value="Parent or guardian" checked={role === "Parent or guardian"} onChange={event => setRole(event.target.value)} /><span>Parent or guardian</span></label>
-      </div>
-    </fieldset>
     <div className="home-form-pair">
+      <label>Your full name<input name="name" autoComplete="name" minLength={2} maxLength={100} pattern="[A-Za-zÀ-ž][A-Za-zÀ-ž .'-]{1,99}" title="Enter a valid name using letters." placeholder="Enter your full name" required /></label>
       <label>Your age<input name="age" type="number" min="1" max="100" inputMode="numeric" required value={age} onChange={event => setAge(event.target.value)} /></label>
-      <label>Your full name<input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter your full name" required /></label>
     </div>
     <div className="home-form-pair">
-      <label>Mobile number<input name="phone" type="tel" autoComplete="tel-national" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} placeholder="10-digit mobile number" required value={studentPhone} onChange={event => setStudentPhone(event.target.value)} /></label>
-      <label>Email address <small>(optional)</small><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" /></label>
+      <label>Mobile number<div className="home-phone-field"><details className="home-country-picker" onToggle={event => { if (event.currentTarget.open) event.currentTarget.querySelector<HTMLInputElement>(".home-country-search")?.focus(); }}><summary aria-label="Choose country calling code"><span>{selectedCountry[0]} {countryCode}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></summary><div className="home-country-list"><input className="home-country-search" type="search" aria-label="Search countries" placeholder="Type a country, then press Enter" value={countrySearch} onChange={event => setCountrySearch(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); if (matchingCountries[0]) { const [country] = matchingCountries[0]; setCountryId(country); setCountrySearch(""); event.currentTarget.closest("details")?.removeAttribute("open"); } } if (event.key === "Escape") { setCountrySearch(""); event.currentTarget.closest("details")?.removeAttribute("open"); } }} />{matchingCountries.map(([country, flag, code]) => <button type="button" key={country} onClick={event => { setCountryId(country); setCountrySearch(""); event.currentTarget.closest("details")?.removeAttribute("open"); }}>{flag} <span>{countryNames[country] ?? country}</span> <small>({code})</small></button>)}{matchingCountries.length === 0 && <span className="home-country-empty">No matching country</span>}</div></details><input name="phone" type="tel" autoComplete="tel-national" inputMode="numeric" pattern="[0-9]{6,14}" maxLength={14} placeholder="Mobile number" required value={studentPhone} onChange={event => setStudentPhone(event.target.value.replace(/\D/g, ""))} /></div></label>
+      <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
     </div>
     <label>Course of interest<select name="programme" defaultValue="Not sure yet" required>{courses.map(course => <option key={course}>{course}</option>)}</select></label>
     <div className="home-form-pair">
@@ -97,15 +110,11 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       <label>Parent or guardian's full name<input name="guardianName" minLength={2} maxLength={100} required /></label>
       <label>They are my<select name="guardianRelationship" required defaultValue=""><option value="" disabled>Select relationship</option><option>Parent</option><option>Legal guardian</option></select></label>
       <label>Parent or guardian's own mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required value={guardianPhone} onChange={event => setGuardianPhone(event.target.value)} /></label>
-      {role === "Student" && <label className="home-consent"><input type="checkbox" name="guardianConsent" value="on" required /><span>My parent or guardian knows I am filling in this form. I understand that ITHS will not call or message me until my parent or guardian contacts ITHS and gives consent.</span></label>}
-      {role === "Parent or guardian" && <label className="home-consent"><input type="checkbox" name="childConsent" value="on" /><span>ITHS may also contact my child directly by call or WhatsApp about admission.</span></label>}
+      <label className="home-consent"><input type="checkbox" name="guardianConsent" value="on" required /><span>My parent or guardian knows I am filling in this form. I understand that ITHS will not call or message me until my parent or guardian contacts ITHS and gives consent.</span></label>
     </fieldset>}
     {!underEighteen && <fieldset className="home-consent-options">
-      <legend>How may we contact you?</legend>
-      <label className="home-consent"><input type="checkbox" name="consent" value="on" required={variant === "home"} /><span>I agree that ITHS may call me about my enquiry.</span></label>
-      <label className="home-consent"><input type="checkbox" name="whatsappConsent" value="on" /><span>I agree that ITHS may message me on WhatsApp about my enquiry.</span></label>
+      <label className="home-consent"><input type="checkbox" name="consent" value="on" required /><span>I agree that ITHS may contact me about this enquiry.</span></label>
     </fieldset>}
-    <small className="home-form-note">Read our <a href="/privacy-policy/">privacy notice</a>.</small>
     <button className="button button-red home-enquiry-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending..." : "Send enquiry"} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
     {variant === "home" && <small className="home-form-note">Or call the admission helpline on <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a>.</small>}
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
