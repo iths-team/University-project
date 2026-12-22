@@ -5,5 +5,5 @@ node_modules
 .git
 output
 ITHSEdu-SEO-Audit-Report.pdf
-.tmp-*/
+.tmp-*
 debug.log
