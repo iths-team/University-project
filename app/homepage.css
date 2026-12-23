@@ -450,7 +450,8 @@
 }
 
 @media (max-width: 900px) {
-  .home-campus-map-layout { grid-template-columns: minmax(250px, .72fr) minmax(0, 1.28fr); gap: 18px; }
+  .home-campus-map-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .home-campus-map-layout > .home-section-head { gap: 16px; }
   .reference-home .home-campus-map-section { padding-block: 34px; }
 }
 @media (max-width: 680px) {
