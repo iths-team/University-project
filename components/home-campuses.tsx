@@ -23,8 +23,6 @@ export function HomeCampuses() {
 
   return (
     <div className={styles.mapStage} aria-label="Interactive map of ITHS campuses across India">
-      <div className={`${styles.orbit} ${styles.orbitOne}`} aria-hidden="true" />
-      <div className={`${styles.orbit} ${styles.orbitTwo}`} aria-hidden="true" />
       <div className={styles.mapCanvas}>
         <svg className={styles.indiaMap} viewBox="0 0 800 828" role="img" aria-labelledby="india-map-title india-map-description" preserveAspectRatio="xMidYMid meet">
           <title id="india-map-title">India map with state boundaries</title>
@@ -67,7 +65,10 @@ export function HomeCampuses() {
                 onClick={() => setSelectedCampus(selected ? null : campus.href)}
                 onKeyDown={event => { if (event.key === "Escape") setSelectedCampus(null); }}
               ><span>{String(index + 1).padStart(2, "0")}</span></button>
-              <span className={styles.label}>{campusLabel}</span>
+              <span className={styles.label}>
+                <Image src={campus.image} alt="" width={72} height={56} />
+                <strong>{campusLabel}<small>{campus.location.split(",").slice(-1)[0].trim()}</small></strong>
+              </span>
               <div id={popupId} className={styles.popup} aria-hidden={!selected}>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
                 <Image className={styles.popupImage} src={campus.image} alt={`${campusLabel} campus`} width={360} height={220} />

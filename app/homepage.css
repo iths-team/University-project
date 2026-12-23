@@ -358,7 +358,7 @@
 
 .reference-home .home-campus-map-section {
   padding-block: 56px;
-  background: linear-gradient(135deg, #f6faff 0%, #eef6ff 55%, #f9fbff 100%);
+  background: linear-gradient(118deg, #07132f 0%, #101d4d 58%, #081a36 100%);
 }
 .home-campus-map-layout {
   display: grid;
@@ -374,8 +374,10 @@
   margin: 0;
 }
 .home-campus-map-layout > .home-section-head > div { max-width: none; }
-.home-campus-map-layout > .home-section-head h2 { color: #102748; }
-.home-campus-map-layout > .home-section-head p:not(.eyebrow) { max-width: 450px; color: #52657d; line-height: 1.7; }
+.home-campus-map-layout > .home-section-head h2 { color: #fff; }
+.home-campus-map-layout > .home-section-head p:not(.eyebrow) { max-width: 450px; color: #c4d3e9; line-height: 1.7; }
+.home-campus-map-layout > .home-section-head .eyebrow { color: #ff6677; }
+.home-campus-map-layout > .home-section-head > a { color: #fff; }
 .home-campus-map-layout > .home-section-head > a { margin-top: 1px; }
 
 @media (max-width: 900px) {

@@ -8,23 +8,13 @@
   place-items: center;
   isolation: isolate;
   border: 0;
-  background:
-    radial-gradient(ellipse at 52% 48%, #64cfff36 0%, #9bd9ff12 44%, transparent 70%),
-    linear-gradient(145deg, #f4f9ff 0%, #eaf4ff 52%, #f7fbff 100%);
+  background: transparent;
 }
 
 .mapStage::before,
 .mapStage::after {
-  position: absolute;
-  z-index: -1;
-  width: min(58vw, 760px);
-  aspect-ratio: 1;
-  border: 1px solid #168bdd12;
-  border-radius: 50%;
-  content: "";
+  display: none;
 }
-
-.mapStage::after { width: min(40vw, 520px); border-color: #168bdd14; }
 
 .mapCanvas {
   position: relative;
@@ -110,26 +100,33 @@
   z-index: 1;
   display: grid;
   width: max-content;
-  max-width: 150px;
-  padding: 6px 10px;
-  border: 1px solid #a9c9e6;
-  border-radius: 7px;
-  background: #fff;
-  box-shadow: 0 5px 15px #1027481a;
-  color: #102748;
+  max-width: 170px;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid #89bcff;
+  border-radius: 9px;
+  background: #102748f2;
+  box-shadow: 0 7px 20px #020a1a70;
+  color: #fff;
   font-size: clamp(11px, .95vw, 14px);
   font-weight: 750;
   line-height: 1.15;
   white-space: nowrap;
-  transition: border-color .2s ease, color .2s ease;
+  transition: none;
 }
+
+.label img { width: 46px; height: 39px; border-radius: 6px; object-fit: cover; }
+.label strong { display: grid; gap: 3px; overflow: hidden; color: #fff; font-size: 11px; line-height: 1.2; text-overflow: ellipsis; }
+.label small { color: #bcd8fa; font-size: 9px; font-weight: 550; }
 
 .labelwest .label { right: 24px; }
 .labeleast .label { left: 24px; }
 .offsettop .label { bottom: 15px; }
 .offsetcenter .label { top: 50%; transform: translateY(-50%); }
 .offsetbottom .label { top: 15px; }
-.marker:hover .label, .marker:focus-within .label, .selected .label { border-color: #58aee8; color: #061d3e; }
+.marker:hover .label, .marker:focus-within .label, .selected .label { border-color: #b1e8ff; background: #173a66; }
 
 .popup {
   position: absolute;
@@ -157,18 +154,20 @@
 @media (max-width: 900px) {
   .mapStage { min-height: clamp(400px, 54vw, 540px); }
   .mapCanvas { height: min(92%, 520px); max-width: 88%; }
-  .orbit { width: 96%; height: 45%; }
-  .orbitTwo { width: 86%; height: 34%; }
-  .label { max-width: 130px; padding: 5px 8px; font-size: 10px; }
+  .label { max-width: 138px; grid-template-columns: 38px minmax(0, 1fr); gap: 6px; padding: 4px 7px 4px 4px; font-size: 10px; }
+  .label img { width: 38px; height: 33px; }
+  .label strong { font-size: 10px; }
+  .label small { font-size: 8px; }
   .pin { width: 30px; height: 30px; }
 }
 
 @media (max-width: 600px) {
   .mapStage { min-height: 390px; }
   .mapCanvas { height: 94%; max-width: 94%; }
-  .orbit { width: 99%; height: 43%; border-width: 1px; }
-  .orbitTwo { width: 90%; height: 32%; }
-  .label { max-width: 112px; padding: 4px 6px; font-size: 9px; }
+  .label { max-width: 112px; grid-template-columns: 31px minmax(0, 1fr); gap: 4px; padding: 3px 5px 3px 3px; font-size: 9px; }
+  .label img { width: 31px; height: 28px; }
+  .label strong { font-size: 9px; }
+  .label small { font-size: 7px; }
   .labelwest .label { right: 17px; }
   .labeleast .label { left: 17px; }
   .offsettop .label { bottom: 11px; }
@@ -183,7 +182,10 @@
 @media (max-width: 380px) {
   .mapStage { min-height: 360px; }
   .mapCanvas { max-width: 96%; }
-  .label { max-width: 105px; padding-inline: 5px; font-size: 8px; }
+  .label { max-width: 102px; grid-template-columns: 27px minmax(0, 1fr); gap: 4px; padding-right: 4px; font-size: 8px; }
+  .label img { width: 27px; height: 25px; }
+  .label strong { font-size: 8px; }
+  .label small { font-size: 7px; }
   .labelwest .label { right: 15px; }
   .labeleast .label { left: 15px; }
 }
