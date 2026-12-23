@@ -424,10 +424,15 @@
 @media (min-width: 901px) {
   .home-hero-active-slide .home-intro-copy { transform: translateY(60px); }
   .home-hero-active-slide .home-enquiry-card { transform: translateY(80px); }
+  .home-hero-carousel.is-courses-slide .home-enquiry-card,
+  .home-hero-carousel.is-campus-slide .home-enquiry-card { transform: translateY(40px); }
 }
 .home-feature-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 24px 0 0; padding: 0; list-style: none; }
 .home-feature-highlights li { position: relative; min-width: 0; padding: 8px 9px 8px 19px; border: 0; border-bottom: 1px solid #ffffff25; border-radius: 0; background: transparent; color: #e6efff; font-size: 12px; font-weight: 650; line-height: 1.3; }
 .home-feature-highlights li::before { position: absolute; top: 13px; left: 5px; width: 5px; height: 5px; border-radius: 50%; background: #ed2342; box-shadow: 0 0 10px #ed2342a6; content: ""; }
+.home-feature-highlights.has-thumbnails li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 8px; padding: 5px 7px; }
+.home-feature-highlights.has-thumbnails li::before { display: none; }
+.home-feature-highlight-thumb { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
 .home-feature-highlights.is-research { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-feature-footer { margin: 12px 0 0; color: #b7c9e6; font-size: 12px; font-weight: 600; }
 .home-feature-visual { position: relative; min-width: 0; padding: 22px 10px 22px 0; perspective: 1200px; }

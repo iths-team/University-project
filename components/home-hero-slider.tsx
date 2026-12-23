@@ -15,9 +15,28 @@ const slides = [
   { label: "Campuses and partner universities", title: "Six campuses. One ITHS.", description: "Study at an ITHS campus with a partner university awarding your degree or diploma.", highlights: ["Mohali · Punjab", "Hoshiarpur · Punjab", "Shimla Hills · Himachal Pradesh", "Bhopal · Madhya Pradesh", "Vaishali · Bihar", "Hazaribagh · Jharkhand"], footer: "Find your campus and university partner", image: "/images/departments/neuroscience-students-lab.jpg", alt: "ITHS students learning together in a laboratory.", href: "/campuses/", action: "Explore campuses", kicker: "Campuses & Partners" },
 ];
 
+const courseHighlightImages: Record<string, string> = {
+  "Clinical Embryology & ART": "/images/departments/clinical-embryology-lab-sharp.webp",
+  "Cancer Biology": "/images/departments/cancer-biology-pipette-sharp.webp",
+  "Stem Cell & Regenerative Medicine": "/images/departments/stem-cell-microscope-sharp.webp",
+  "Nutrigenetics & Personalized Nutrition": "/images/departments/nutrigenetics-lab-sharp.webp",
+  "Molecular Medicine": "/images/departments/molecular-microscope-sharp.webp",
+  Neuroscience: "/images/departments/neuroscience-student-microscope-sharp.webp",
+};
+
+const campusHighlightImages: Record<string, string> = {
+  "Mohali · Punjab": "/images/campuses/chandigarh-mohali.jpg",
+  "Hoshiarpur · Punjab": "/images/campuses/hoshiarpur.jpg",
+  "Shimla Hills · Himachal Pradesh": "/images/campuses/shimla-hills.jpg",
+  "Bhopal · Madhya Pradesh": "/images/campuses/bhopal.jpg",
+  "Vaishali · Bihar": "/home/campus-cvru.jpg",
+  "Hazaribagh · Jharkhand": "/home/campus-aisect.webp",
+};
+
 export function HomeHeroSlider() {
   const [active, setActive] = useState(0);
   const slide = slides[active];
+  const highlightImages = active === 1 ? courseHighlightImages : active === 3 ? campusHighlightImages : undefined;
 
   useEffect(() => {
     const timer = window.setTimeout(() => setActive(current => (current + 1) % slides.length), active === 3 ? 24000 : 6000);
@@ -41,8 +60,8 @@ export function HomeHeroSlider() {
           <h1>{active === 3 ? <>Campuses &amp;<br />Partner Universities</> : slide.title}</h1>
           <p className="home-intro-lede">{slide.description}</p>
           <Link className="button button-red" href={slide.href}>{slide.action}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
-          <ul className={`home-feature-highlights${active === 2 ? " is-research" : ""}`} aria-label={`${slide.kicker} highlights`}>
-            {slide.highlights.map(item => <li key={item}>{item}</li>)}
+          <ul className={`home-feature-highlights${active === 2 ? " is-research" : ""}${highlightImages ? " has-thumbnails" : ""}`} aria-label={`${slide.kicker} highlights`}>
+            {slide.highlights.map(item => <li key={item}>{highlightImages?.[item] && <Image className="home-feature-highlight-thumb" src={highlightImages[item]} alt="" width={28} height={28} sizes="28px" />}{item}</li>)}
           </ul>
           <p className="home-feature-footer">{slide.footer}</p>
         </>}
