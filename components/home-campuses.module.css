@@ -147,6 +147,20 @@
 .popup address { color: #50647c; font-size: 11px; font-style: normal; line-height: 1.5; }
 .popup a { display: inline-flex; gap: 7px; margin-top: 9px; color: #bd1522; font-size: 11px; font-weight: 750; text-decoration: none; }
 .popup a:hover { color: #102748; }
+.popup .mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  padding: 8px 11px;
+  border: 1px solid #b6d9fb;
+  border-radius: 8px;
+  background: #eaf5ff;
+  color: #123b6b;
+  font-size: 12px;
+  font-weight: 750;
+}
+.popup .mapLink:hover { border-color: #78baff; background: #d9edff; color: #102748; }
 
 @media (max-width: 900px) {
   .mapStage { min-height: clamp(430px, 58vw, 590px); }

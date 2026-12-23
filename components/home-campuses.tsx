@@ -52,6 +52,7 @@ export function HomeCampuses() {
           const selected = selectedCampus === campus.href;
           const campusLabel = campus.title;
           const address = campusDetails[key].address;
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${campusLabel}, ${address}`)}`;
           const popupId = `campus-map-popup-${key}`;
 
           return (
@@ -72,6 +73,7 @@ export function HomeCampuses() {
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
                 <Image className={styles.popupImage} src={campus.image} alt={`${campusLabel} campus`} width={360} height={220} />
                 <address>{address}</address>
+                <a className={styles.mapLink} href={mapsUrl} target="_blank" rel="noopener noreferrer">Open map location <span aria-hidden="true">↗</span></a>
                 <Link href={campus.href}>View campus <span aria-hidden="true">↗</span></Link>
               </div>
             </div>
