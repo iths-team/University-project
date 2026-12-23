@@ -7,6 +7,7 @@ import { HomeEnquiryForm } from "@/components/home-enquiry-form";
 import { SiteIcon } from "@/components/site-icon";
 import { siteConfig } from "@/lib/site-config";
 import { labPhotos } from "@/lib/lab-photos";
+import { campusDetails, type CampusKey } from "@/lib/campus-details";
 
 const slides = [
   { label: "Admissions 2027–28", title: "Institute of Translational Health Science", description: "Laboratory science for a career in health, taught with partner universities.", highlights: [], footer: "", image: labPhotos.microscopy.src, alt: labPhotos.microscopy.alt, href: "/admissions/", action: "Explore admissions", kicker: "Admissions" },
@@ -24,27 +25,27 @@ const courseHighlightImages: Record<string, string> = {
   Neuroscience: "/images/departments/neuroscience-student-microscope-sharp.webp",
 };
 
-const campusLocations = [
-  { name: "Mohali", region: "Punjab", href: "/campuses/mohali/", x: 30, y: 24 },
-  { name: "Hoshiarpur", region: "Punjab", href: "/campuses/hoshiarpur/", x: 40, y: 19 },
-  { name: "Shimla Hills", region: "Himachal Pradesh", href: "/campuses/shimla-hills/", x: 49, y: 14 },
-  { name: "Bhopal", region: "Madhya Pradesh", href: "/campuses/bhopal/", x: 53, y: 48 },
-  { name: "Vaishali", region: "Bihar", href: "/campuses/vaishali/", x: 76, y: 34 },
-  { name: "Hazaribagh", region: "Jharkhand", href: "/campuses/hazaribagh/", x: 70, y: 39 },
+const campusLocations: { key: CampusKey; name: string; region: string; href: string; x: number; y: number; label: "left" | "right" }[] = [
+  { key: "mohali", name: "Mohali", region: "Punjab", href: "/campuses/mohali/", x: 28.4, y: 21.5, label: "left" },
+  { key: "hoshiarpur", name: "Hoshiarpur", region: "Punjab", href: "/campuses/hoshiarpur/", x: 26.2, y: 18.5, label: "left" },
+  { key: "shimla", name: "Shimla Hills", region: "Himachal Pradesh", href: "/campuses/shimla-hills/", x: 31.8, y: 20, label: "right" },
+  { key: "bhopal", name: "Bhopal", region: "Madhya Pradesh", href: "/campuses/bhopal/", x: 32.9, y: 46.3, label: "left" },
+  { key: "cvru", name: "Vaishali", region: "Bihar", href: "/campuses/vaishali/", x: 57.3, y: 38.2, label: "right" },
+  { key: "aisect", name: "Hazaribagh", region: "Jharkhand", href: "/campuses/hazaribagh/", x: 58.3, y: 43.6, label: "right" },
 ];
 
 function HomeCampusMap() {
-  return <div className="home-campus-map" aria-label="ITHS campus locations across India">
+  const [selectedCampus, setSelectedCampus] = useState<CampusKey | null>(null);
+  return <div className="home-campus-map" role="group" aria-label="ITHS campuses on the map of India">
     <div className="home-campus-map-visual">
-      <svg className="home-campus-map-art" viewBox="0 0 240 300" role="img" aria-label="Stylized outline map of India">
-        <path d="M65 26 91 18 118 21 141 17 164 25 184 36 199 49 215 58 207 69 225 77 218 86 203 91 210 101 199 111 202 124 193 136 191 151 181 166 176 183 167 199 160 218 151 237 142 256 132 279 122 265 112 247 102 231 91 214 80 199 68 181 58 163 49 144 42 126 36 109 43 94 39 80 49 68 47 54 57 43 58 32Z" />
-        <path className="home-campus-map-ridge" d="m67 34 28 4 27-5 29 8 26 10 22 13" />
-        <path className="home-campus-map-river" d="m125 72 8 35-5 30 11 28-4 32" />
-      </svg>
-      {campusLocations.map((location, index) => <Link key={location.name} className="home-campus-map-pin" href={location.href} style={{ left: `${location.x}%`, top: `${location.y}%` }} aria-label={`${location.name}, ${location.region} campus`} title={`${location.name}, ${location.region}`}><span>{String(index + 1).padStart(2, "0")}</span></Link>)}
-    </div>
-    <div className="home-campus-map-key" aria-label="Campus locations">
-      {campusLocations.map((location, index) => <Link key={location.name} href={location.href} className="home-campus-map-location"><span>{String(index + 1).padStart(2, "0")}</span><strong>{location.name}<small>{location.region}</small></strong></Link>)}
+      <span className="home-campus-map-orbit home-campus-map-orbit-one" aria-hidden="true" />
+      <span className="home-campus-map-orbit home-campus-map-orbit-two" aria-hidden="true" />
+      <Image className="home-campus-map-art" src="/images/campuses/india-states-map.svg" alt="Map of India with state boundaries and six ITHS campus locations" fill sizes="(max-width: 760px) 72vw, 430px" />
+      {campusLocations.map((location, index) => <div key={location.key} className={`home-campus-map-marker label-${location.label}${selectedCampus === location.key ? " is-selected" : ""}`} style={{ left: `${location.x}%`, top: `${location.y}%` }}>
+        <button className="home-campus-map-pin" type="button" aria-label={`${location.name}, ${location.region}`} aria-expanded={selectedCampus === location.key} onClick={() => setSelectedCampus(selectedCampus === location.key ? null : location.key)}><span>{String(index + 1).padStart(2, "0")}</span></button>
+        <span className="home-campus-map-label"><strong>{location.name}</strong><small>{location.region}</small></span>
+        <div className="home-campus-map-tooltip"><strong>{location.name}, {location.region}</strong><address>{campusDetails[location.key].address}</address><Link href={location.href}>Campus details <span aria-hidden="true">↗</span></Link></div>
+      </div>)}
     </div>
   </div>;
 }
@@ -72,14 +73,14 @@ export function HomeHeroSlider() {
             <Link className="button button-outline-light" href="/iths-set/">About ITHS-SET</Link>
           </div>
         </> : <>
-          <span className="home-admissions-pill"><span /> {slide.kicker}</span>
-          <h1>{active === 3 ? <>Campuses &amp;<br />Partner Universities</> : slide.title}</h1>
-          <p className="home-intro-lede">{slide.description}</p>
-          <Link className="button button-red" href={slide.href}>{slide.action}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+          {active !== 3 && <span className="home-admissions-pill"><span /> {slide.kicker}</span>}
+          <h1 className={active === 3 ? "home-campus-heading" : undefined}>{active === 3 ? "Campuses & Partner Universities" : slide.title}</h1>
+          {active !== 3 && <p className="home-intro-lede">{slide.description}</p>}
+          <Link className="button button-red" href={slide.href}>{active === 3 ? "Explore Campuses" : slide.action}<span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
           {active === 3 ? <HomeCampusMap /> : <ul className={`home-feature-highlights${active === 2 ? " is-research" : ""}${highlightImages ? " has-thumbnails" : ""}`} aria-label={`${slide.kicker} highlights`}>
             {slide.highlights.map(item => <li key={item}>{highlightImages?.[item] && <Image className="home-feature-highlight-thumb" src={highlightImages[item]} alt="" width={28} height={28} sizes="28px" />}{item}</li>)}
           </ul>}
-          <p className="home-feature-footer">{slide.footer}</p>
+          {active !== 3 && <p className="home-feature-footer">{slide.footer}</p>}
         </>}
       </div>
       <HomeEnquiryForm />
