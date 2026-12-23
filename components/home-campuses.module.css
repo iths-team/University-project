@@ -102,11 +102,11 @@
   display: grid;
   width: max-content;
   max-width: 155px;
-  padding: 7px 10px;
-  border: 1px solid #89bcff;
-  border-radius: 9px;
-  background: #102748f2;
-  box-shadow: 0 7px 20px #020a1a70;
+  padding: 7px 12px;
+  border: 1px solid #72bdffb8;
+  border-radius: 999px;
+  background: #102748d9;
+  box-shadow: 0 4px 14px #020a1a60, 0 0 12px #45baff24;
   color: #fff;
   font-size: clamp(11px, .95vw, 14px);
   font-weight: 750;
@@ -118,8 +118,19 @@
 .label strong { display: grid; gap: 3px; overflow: hidden; color: #fff; font-size: 11px; line-height: 1.2; text-overflow: ellipsis; }
 .label small { color: #bcd8fa; font-size: 9px; font-weight: 550; }
 
+.label::before {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: #89d5ffb8;
+  box-shadow: 0 0 5px #45baff80;
+  content: "";
+}
 .labelwest .label { right: 12px; }
-.labeleast .label { left: 12px; }
+.labelwest .label::before { right: -12px; }
+.labeleast .label { left: -8px; }
+.labeleast .label::before { left: -10px; }
 .offsettop .label { bottom: 7px; }
 .offsetcenter .label { top: 50%; transform: translateY(-50%); }
 .offsetbottom .label { top: 7px; }
@@ -170,7 +181,7 @@
 @media (max-width: 900px) {
   .mapStage { width: min(100%, 680px); min-height: clamp(520px, 76vw, 650px); justify-self: center; }
   .mapCanvas { height: min(96%, 650px); max-width: 96%; margin-inline: auto; justify-self: center; }
-  .label { max-width: 128px; padding: 6px 8px; font-size: 10px; }
+  .label { max-width: 128px; padding: 6px 9px; font-size: 10px; }
   .label strong { font-size: 10px; }
   .label small { font-size: 8px; }
   .pin { width: 48px; height: 48px; }
@@ -180,11 +191,12 @@
 @media (max-width: 600px) {
   .mapStage { min-height: 400px; }
   .mapCanvas { height: 96%; max-width: 96%; }
-  .label { max-width: 96px; padding: 5px 6px; font-size: 9px; white-space: normal; }
+  .label { max-width: 96px; padding: 5px 7px; font-size: 9px; white-space: normal; }
   .label strong { max-width: 100%; font-size: 9px; line-height: 1.15; }
-  .label small { display: none; }
+  .label small { display: block; font-size: 7px; }
   .labelwest .label { right: auto; left: 10px; }
-  .labeleast .label { left: 10px; }
+  .labeleast .label { left: -6px; }
+  .labelwest .label::before, .labeleast .label::before { right: auto; left: -10px; }
   .offsettop .label { bottom: 5px; }
   .offsetbottom .label { top: 5px; }
   .pin { width: 42px; height: 42px; border-width: 2px; }
@@ -201,9 +213,10 @@
   .mapCanvas { max-width: 96%; }
   .label { max-width: 96px; padding-inline: 5px; font-size: 8px; }
   .label strong { font-size: 8px; }
-  .label small { font-size: 7px; }
-  .labelwest .label { right: 8px; }
-  .labeleast .label { left: 8px; }
+  .label small { font-size: 6px; }
+  .labelwest .label { right: auto; left: 8px; }
+  .labeleast .label { left: -4px; }
+  .labelwest .label::before, .labeleast .label::before { left: -8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
