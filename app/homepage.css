@@ -377,8 +377,25 @@
 .home-campus-map-layout > .home-section-head h2 { color: #fff; }
 .home-campus-map-layout > .home-section-head p:not(.eyebrow) { max-width: 450px; color: #c4d3e9; line-height: 1.7; }
 .home-campus-map-layout > .home-section-head .eyebrow { color: #ff6677; }
-.home-campus-map-layout > .home-section-head > a { color: #fff; }
-.home-campus-map-layout > .home-section-head > a { margin-top: 1px; }
+.home-campus-map-layout > .home-section-head > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 1px;
+  padding: 13px 19px;
+  border: 1px solid #f33b49;
+  border-radius: 9px;
+  background: #d71925;
+  box-shadow: 0 7px 20px #00000024;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.home-campus-map-layout > .home-section-head > a > span { display: inline-flex; color: #fff; }
+.home-campus-map-layout > .home-section-head > a:hover { background: #b91420; border-color: #ff6470; }
+.home-campus-map-layout > .home-section-head > a:focus-visible { outline: 3px solid #a9e7ff; outline-offset: 3px; }
 .home-campus-map-layout .campus-map-tagline {
   max-width: 420px;
   margin-top: 20px;
