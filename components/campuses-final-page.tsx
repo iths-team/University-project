@@ -123,6 +123,8 @@ const questions = [
 
 const collectionData = {
   "@context": "https://schema.org",
+  "@graph": [
+  {
   "@type": "CollectionPage",
   "@id": "https://ithsedu.in/campuses/#webpage",
   url: "https://ithsedu.in/campuses/",
@@ -141,6 +143,9 @@ const collectionData = {
       },
     })),
   },
+  },
+  { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://ithsedu.in/" }, { "@type": "ListItem", position: 2, name: "Campuses", item: "https://ithsedu.in/campuses/" }] },
+  ],
 };
 
 export function CampusesFinalPage() {

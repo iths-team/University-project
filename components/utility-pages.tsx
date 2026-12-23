@@ -85,7 +85,9 @@ function FaqGroup({ group }: { group: typeof faqGroups[number] }) {
 }
 
 export function FaqPage() {
+  const faqData = { "@context": "https://schema.org", "@graph": [{ "@type": "FAQPage", "@id": "https://ithsedu.in/faqs/#faq", mainEntity: questions.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://ithsedu.in/" }, { "@type": "ListItem", position: 2, name: "FAQs", item: "https://ithsedu.in/faqs/" }] }] };
   return <main id="main-content" className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData).replace(/</g, "\\u003c") }} />
     <section className={styles.faqIntro}><div className={`${styles.container} ${styles.faqIntroInner}`}><div><p className={styles.eyebrow}>Your questions, answered</p><h1>Frequently asked questions</h1><p>Answers to the questions students and parents ask most about ITHS. For your course and campus, an admissions counsellor can tell you more.</p></div><Link className={styles.button} href="/academics/">Browse courses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section>
     <section className={styles.faqSection} aria-label="Frequently asked questions">
       <div className={`${styles.container} ${styles.section}`}>

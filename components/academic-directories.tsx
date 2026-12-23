@@ -71,7 +71,10 @@ export function UniversityPartnersSection() {
 
 export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | "showcase" }) {
   const showcase = variant === "showcase";
-  return <div className={showcase ? "leadership-showcase" : "leadership-profile-grid"}>
+  const leadershipSchema = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://ithsedu.in/" }, { "@type": "ListItem", position: 2, name: "About ITHS", item: "https://ithsedu.in/about/" }, { "@type": "ListItem", position: 3, name: "Leadership", item: "https://ithsedu.in/about/leadership/" }] }, ...leadership.map(person => ({ "@type": "Person", "@id": `https://ithsedu.in${person.profileHref}#person`, name: person.name, jobTitle: person.title, url: `https://ithsedu.in${person.profileHref}`, image: `https://ithsedu.in${person.image}`, description: person.description, worksFor: { "@id": "https://ithsedu.in/#organization" } }))] };
+  return <>
+    {showcase && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(leadershipSchema).replace(/</g, "\\u003c") }} />}
+    <div className={showcase ? "leadership-showcase" : "leadership-profile-grid"}>
     {showcase && <header className="leadership-showcase-heading">
       <nav className="leadership-breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about/">About ITHS</Link><span aria-hidden="true">/</span><span aria-current="page">Leadership</span>
@@ -80,7 +83,8 @@ export function LeadershipProfiles({ variant = "cards" }: { variant?: "cards" | 
       <p>ITHS is led by its Founder &amp; Director, Ms. Jyoti Garhewal, and its Co-Founder &amp; Director, Prof. (Dr.) Pulakes Purkait.</p>
     </header>}
     {leadership.map((person, index) => <LeadershipCard key={person.name} person={person} index={index} showcase={showcase} />)}
-  </div>;
+    </div>
+  </>;
 }
 
 function LeadershipCard({ person, index, showcase }: { person: (typeof leadership)[number]; index: number; showcase: boolean }) {

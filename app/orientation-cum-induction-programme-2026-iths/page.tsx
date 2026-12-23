@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function OrientationPage() {
-  return <NewsArticle article={articles.orientation} />;
+  return <NewsArticle article={articles.orientation} href="/orientation-cum-induction-programme-2026-iths" image="/images/notices/New-Batch-at-ITHS-2026.webp" />;
 }

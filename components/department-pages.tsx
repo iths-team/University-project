@@ -51,6 +51,7 @@ export function DepartmentPage({ department }: { department: DepartmentKey }) {
   }[department];
   return <main className={`${styles.page} ${styles[department]}`}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "ItemList", "@id": `https://ithsedu.in${address}#courses`, name: `${data.name} courses at ITHS`, itemListElement: data.courses.map((course, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "Course", name: course.title, description: `${course.eligibility} ${course.duration ?? ""}`.trim(), url: `https://ithsedu.in${address}`, provider: { "@id": "https://ithsedu.in/#organization" }, inLanguage: "en-IN" } })) }, { "@type": "FAQPage", "@id": `https://ithsedu.in${address}#faq`, mainEntity: data.faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }] }).replace(/</g, "\\u003c") }} />
     <section className={styles.hero}>
       <div className={styles.heroImage}><Image src={data.image} alt={data.imageAlt} fill priority quality={95} sizes="100vw" /></div>
       <div className={styles.heroShade} />

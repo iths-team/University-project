@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function TeachersDayPage() {
-  return <NewsArticle article={articles.teachersDay} />;
+  return <NewsArticle article={articles.teachersDay} href="/iths-teachers-day-2026-celebration" image="/images/notices/iths-teachers-day-2026-celebration.webp" />;
 }

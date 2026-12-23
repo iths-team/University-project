@@ -48,6 +48,7 @@ export function AcademicsPage() {
   return (
     <main id="main-content" className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(departmentList).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://ithsedu.in/" }, { "@type": "ListItem", position: 2, name: "Courses and departments", item: "https://ithsedu.in/academics/" }] }).replace(/</g, "\\u003c") }} />
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">

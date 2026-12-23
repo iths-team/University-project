@@ -546,18 +546,3 @@
 .site-header .header-mega-feature p { margin: 0; }
 .site-header .nav-dropdown > .nav-trigger:hover,
 .site-header .nav-dropdown.menu-open > .nav-trigger { background: transparent !important; color: var(--header-accent) !important; }
-
-/* Slightly tighten the site navigation without changing its layout. */
-@media (min-width: 1081px) {
-  .site-header .brand-row,
-  .site-header .nav-inner { min-height: 92px; }
-  .site-header .nav-dropdown > .nav-trigger,
-  .site-header .direct-nav-link,
-  .site-header .home-link { min-height: 92px; }
-}
-@media (max-width: 1080px) {
-  .site-header .brand-inner { min-height: 82px; }
-}
-@media (max-width: 600px) {
-  .site-header .brand-inner { min-height: 72px; padding-block: 8px; }
-}

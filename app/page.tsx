@@ -31,8 +31,17 @@ function SectionHead({ eyebrow, title, description, href, link = "Explore more",
   return <div className="home-section-head"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description && <p>{description}</p>}{children}</div>{href && <Link className="text-link" href={href}>{link} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}</div>;
 }
 
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebPage", "@id": "https://ithsedu.in/#webpage", url: "https://ithsedu.in/", name: "ITHS | Institute of Translational Health Science", isPartOf: { "@id": "https://ithsedu.in/#website" }, about: { "@id": "https://ithsedu.in/#organization" }, primaryImageOfPage: { "@type": "ImageObject", url: "https://ithsedu.in/opengraph-image" } },
+    { "@type": "FAQPage", "@id": "https://ithsedu.in/#faq", mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
+  ],
+};
+
 export default function HomePage() {
   return <main id="main-content" className="reference-home">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
     <HomeHeroSlider />
     <section className="home-facts" aria-label="Study at ITHS"><div className="container home-facts-inner"><h2>Courses from<br />B.Sc to PhD</h2><div><strong>6</strong><span>Departments</span></div><div><strong>4</strong><span>Study levels: B.Sc, M.Sc, PG Diploma, PhD</span></div><div><strong>6</strong><span>Partner universities</span></div><Link href="#home-enquiry">Request a call back <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div></section>
 

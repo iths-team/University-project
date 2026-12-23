@@ -3,8 +3,11 @@ import styles from "./news-article.module.css";
 
 type Article = { title: string; date: string; dateLabel: string; html: string };
 
-export function NewsArticle({ article }: { article: Article }) {
+export function NewsArticle({ article, href, image }: { article: Article; href: string; image: string }) {
+  const url = `https://ithsedu.in${href}`;
+  const articleData = { "@context": "https://schema.org", "@type": "NewsArticle", "@id": `${url}#article`, headline: article.title, url, datePublished: article.date, dateModified: article.date, mainEntityOfPage: { "@type": "WebPage", "@id": url }, image: [`https://ithsedu.in${image}`], author: { "@id": "https://ithsedu.in/#organization" }, publisher: { "@id": "https://ithsedu.in/#organization" }, inLanguage: "en-IN" };
   return <main id="main-content" className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData).replace(/</g, "\\u003c") }} />
     <article className={styles.article}>
       <h1>{article.title}</h1>
       <div className={styles.metadata}>
