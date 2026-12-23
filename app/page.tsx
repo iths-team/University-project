@@ -70,7 +70,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="home-section home-campus-map-section" id="campuses"><div className="container home-campus-map-layout"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses"><p className="campus-map-tagline">Six partner campuses connect students with specialist health science education across India.</p></SectionHead><HomeCampuses /></div></section>
+    <section className="home-section home-campus-map-section" id="campuses"><div className="container home-campus-map-layout"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses"><p className="campus-map-tagline"><span className="campus-map-tagline-icon"><SiteIcon name="graduation" /></span><span><strong>Six partner campuses</strong> connect <strong>students</strong> with specialist health science education across India.</span></p></SectionHead><HomeCampuses /></div></section>
 
     <HomeCoursesSection />
 
