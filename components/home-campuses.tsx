@@ -46,7 +46,7 @@ export function HomeCampuses() {
             {mapCampuses.map(campus => { const point = campusMapPoints[campus.href]; return <g key={`connector-${campus.href}`}><line x1={point.x * 8} y1={point.y * 8.28} x2={point.pinX * 8} y2={point.pinY * 8.28} /><circle cx={point.x * 8} cy={point.y * 8.28} r="4" /></g>; })}
           </g>
         </svg>
-        {mapCampuses.map((campus, index) => {
+        {mapCampuses.map(campus => {
           const point = campusMapPoints[campus.href];
           const key = point.key;
           const selected = selectedCampus === campus.href;
@@ -64,9 +64,8 @@ export function HomeCampuses() {
                 aria-controls={popupId}
                 onClick={() => setSelectedCampus(selected ? null : campus.href)}
                 onKeyDown={event => { if (event.key === "Escape") setSelectedCampus(null); }}
-              ><span>{String(index + 1).padStart(2, "0")}</span></button>
+              ><span><Image src={campus.image} alt="" width={96} height={96} /></span></button>
               <span className={styles.label}>
-                <Image src={campus.image} alt="" width={72} height={56} />
                 <strong>{campusLabel}<small>{campus.location.split(",").slice(-1)[0].trim()}</small></strong>
               </span>
               <div id={popupId} className={styles.popup} aria-hidden={!selected}>
