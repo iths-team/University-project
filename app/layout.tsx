@@ -15,13 +15,28 @@ import "./responsive.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} (ITHS)`,
-    template: `%s | ${siteConfig.name}`,
+    default: "ITHS | Institute of Translational Health Science",
+    template: "%s | ITHS",
   },
-  description:
-    "Biomedical science courses from B.Sc to PhD, clinical embryology to neuroscience. The partner university at your campus awards the degree or diploma.",
+  description: "Explore ITHS biomedical and health science courses from B.Sc to PhD, specialist departments, admissions and partner campuses across India.",
   metadataBase: new URL("https://ithsedu.in"),
   alternates: { canonical: "https://ithsedu.in/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+    title: "ITHS | Health Science Courses from B.Sc to PhD",
+    description: "Explore health science courses, specialist departments, admissions and partner campuses at ITHS.",
+    url: "https://ithsedu.in/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Institute of Translational Health Science" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ITHS | Health Science Courses from B.Sc to PhD",
+    description: "Explore health science courses, specialist departments, admissions and partner campuses at ITHS.",
+    images: ["/opengraph-image"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   appleWebApp: {
     title: siteConfig.shortName,
   },
@@ -33,7 +48,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const isHomeRoute = pathname === "/" || pathname === "";
   return (
     <html lang="en">
-      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "EducationalOrganization", "@id": "https://ithsedu.in/#organization", name: siteConfig.name, alternateName: "ITHS", url: "https://ithsedu.in/", logo: "https://ithsedu.in/iths-logo.webp", foundingDate: "2023", telephone: "+91-7696614978" }, { "@type": "WebSite", "@id": "https://ithsedu.in/#website", url: "https://ithsedu.in/", name: siteConfig.name, publisher: { "@id": "https://ithsedu.in/#organization" } }] }).replace(/</g, "\\u003c") }} /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P6W786QQ" /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
+      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "EducationalOrganization", "@id": "https://ithsedu.in/#organization", name: siteConfig.name, alternateName: "ITHS", url: "https://ithsedu.in/", logo: "https://ithsedu.in/iths-logo.webp", foundingDate: "2023", telephone: "+91-7696614978" }, { "@type": "WebSite", "@id": "https://ithsedu.in/#website", url: "https://ithsedu.in/", name: siteConfig.name, publisher: { "@id": "https://ithsedu.in/#organization" }, potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: "https://ithsedu.in/search/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }] }).replace(/</g, "\\u003c") }} /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P6W786QQ" /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());` }} /></head>
       <body className={isAdminRoute ? `admin-shell${pathname === "/admin/login" ? " admin-login-shell" : ""}` : undefined}>

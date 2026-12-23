@@ -8,7 +8,7 @@ import { getAdminDataClient, getAdminSession, isAdminEmail } from "@/lib/supabas
 import { cloudinarySignedImageUrl, parseCloudinaryRef } from "@/lib/cloudinary";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "Website admin" };
+export const metadata: Metadata = { title: "Website admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 function date(value: string) {
@@ -36,7 +36,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   let applicationsQuery = supabase.from("applications").select("id, reference, full_name, phone, email, programme, course, campus, status, created_at").order("created_at", { ascending: false }).limit(1000);
   let enquiriesQuery = supabase.from("enquiries").select("id, form_type, full_name, phone, email, programme, campus, city, level, message, created_at").order("created_at", { ascending: false }).limit(1000);
-  let documentsQuery = supabase.from("application_documents").select("id, application_id, original_name, storage_path, mime_type, size_bytes, created_at").order("created_at", { ascending: false }).limit(1000);
+  const documentsQuery = supabase.from("application_documents").select("id, application_id, original_name, storage_path, mime_type, size_bytes, created_at").order("created_at", { ascending: false }).limit(1000);
   if (view === "applications") {
     if (search) applicationsQuery = applicationsQuery.or(`full_name.ilike.%${search}%,reference.ilike.%${search}%,email.ilike.%${search}%,course.ilike.%${search}%`);
   }

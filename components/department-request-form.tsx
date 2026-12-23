@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { SiteIcon } from "@/components/site-icon";
 import { siteConfig } from "@/lib/site-config";
 
@@ -69,8 +70,8 @@ export function DepartmentRequestForm({ course, levels, campuses }: Props) {
     </div>
     {isMinor && <fieldset className="home-guardian-fields">
       <legend>Parent or guardian details (student under 18)</legend>
-      <label>Parent or guardian's name<input name="guardianName" minLength={2} maxLength={100} required /></label>
-      <label>Parent or guardian's mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required /></label>
+      <label>Parent or guardian&apos;s name<input name="guardianName" minLength={2} maxLength={100} required /></label>
+      <label>Parent or guardian&apos;s mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required /></label>
       <label className="home-consent"><input type="checkbox" name="guardianConsent" value="on" required /><span>I am the parent or guardian and I agree to this enquiry.</span></label>
     </fieldset>}
     <fieldset className="home-consent-options">
@@ -78,7 +79,7 @@ export function DepartmentRequestForm({ course, levels, campuses }: Props) {
       <label className="home-consent"><input type="checkbox" name="consent" value="on" required /><span>I agree that ITHS may call me about my enquiry.</span></label>
       <label className="home-consent"><input type="checkbox" name="whatsappConsent" value="on" /><span>I agree that ITHS may message me on WhatsApp about my enquiry.</span></label>
     </fieldset>
-    <small className="home-form-note">Read our <a href="/privacy-policy/">privacy notice</a>.</small>
+    <small className="home-form-note">Read our <Link href="/privacy-policy">privacy notice</Link>.</small>
     <button className="button button-red home-enquiry-submit" type="submit" disabled={sending}>{sending ? "Sending..." : "Request a call back"} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
     <small className="home-form-note">Or call or WhatsApp <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a>.</small>
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}

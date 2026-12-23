@@ -2,7 +2,11 @@ import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import styles from "./page.module.css";
 
-export const metadata = { title: "Privacy notice" };
+export const metadata = {
+  title: "Privacy notice",
+  description: "Read how ITHS handles information submitted through its website and enquiry forms.",
+  alternates: { canonical: "https://ithsedu.in/privacy-policy" },
+};
 
 export default function PrivacyPolicyPage() {
   return <main id="main-content" className={styles.page}>

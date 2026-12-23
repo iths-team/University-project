@@ -3,7 +3,11 @@ import Link from "next/link";
 import { searchSitePages } from "@/lib/site-search";
 import styles from "./search.module.css";
 
-export const metadata: Metadata = { title: "Search ITHS" };
+export const metadata: Metadata = {
+  title: "Search ITHS",
+  description: "Search courses, campuses, admissions and other pages on the ITHS website.",
+  robots: { index: false, follow: true },
+};
 
 export default async function SearchPage({
   searchParams,

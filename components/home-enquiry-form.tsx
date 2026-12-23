@@ -107,9 +107,9 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
     {underEighteen && <fieldset className="home-guardian-fields">
       <legend>Parent or guardian details (student under 18)</legend>
       <p>Because you are under 18, we need consent from your parent or guardian before we can help you. Please ask them to call or WhatsApp ITHS admissions on +91 76966 14978. We will not call or message you until they do.</p>
-      <label>Parent or guardian's full name<input name="guardianName" minLength={2} maxLength={100} required /></label>
+      <label>Parent or guardian&apos;s full name<input name="guardianName" minLength={2} maxLength={100} required /></label>
       <label>They are my<select name="guardianRelationship" required defaultValue=""><option value="" disabled>Select relationship</option><option>Parent</option><option>Legal guardian</option></select></label>
-      <label>Parent or guardian's own mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required value={guardianPhone} onChange={event => setGuardianPhone(event.target.value)} /></label>
+      <label>Parent or guardian&apos;s own mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required value={guardianPhone} onChange={event => setGuardianPhone(event.target.value)} /></label>
       <label className="home-consent"><input type="checkbox" name="guardianConsent" value="on" required /><span>My parent or guardian knows I am filling in this form. I understand that ITHS will not call or message me until my parent or guardian contacts ITHS and gives consent.</span></label>
     </fieldset>}
     {!underEighteen && <fieldset className="home-consent-options">

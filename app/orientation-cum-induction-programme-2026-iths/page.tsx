@@ -4,6 +4,7 @@ import articles from "@/lib/news-articles.json";
 
 export const metadata: Metadata = {
   title: articles.orientation.title,
+  alternates: { canonical: "https://ithsedu.in/orientation-cum-induction-programme-2026-iths" },
   description: "ITHS welcomes its new batch at Rayat Bahra University with the Orientation cum Induction Programme 2026, laboratory exposure and student engagement sessions.",
 };
 

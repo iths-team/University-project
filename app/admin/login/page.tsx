@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminLoginForm } from "@/components/admin-login-form";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "Admin sign in" };
+export const metadata: Metadata = { title: "Admin sign in", robots: { index: false, follow: false } };
 
 export default function AdminLoginPage() {
   return (

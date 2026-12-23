@@ -79,10 +79,12 @@ export function HeaderSearch({ onOpen, className = "" }: { onOpen: () => void; c
         <input
           ref={inputRef}
           type="search"
+          role="combobox"
           className="header-search-input"
           aria-label="Search pages and programmes"
           aria-controls="header-search-panel"
           aria-expanded={isOpen}
+          aria-autocomplete="list"
           name="q"
           placeholder="Search..."
           value={query}

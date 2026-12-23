@@ -7,7 +7,7 @@ import { campuses, leadership } from "@/lib/site-content";
 import { AdmissionEnquiryForm } from "@/components/enquiry-form";
 import { admissionsGmailHref, siteConfig } from "@/lib/site-config";
 import { AcademicsPage } from "@/components/academics-page";
-import { CampusProfile, LeadershipProfiles, ProgrammeDirectory, UniversityPartnersSection } from "@/components/academic-directories";
+import { LeadershipProfiles, ProgrammeDirectory, UniversityPartnersSection } from "@/components/academic-directories";
 import { PlacedStudentsDirectory } from "@/components/placed-students-directory";
 import { CampusDetailFinalPage } from "@/components/campus-detail-final-page";
 import { CancerBiologyPage } from "@/components/cancer-biology-page";
@@ -24,7 +24,6 @@ import { AboutApprovalsPage, AboutAwardsPage, AboutFacultyPage, AboutLabsPage } 
 import aboutPageStyles from "@/components/about-info-pages.module.css";
 import { GovernancePage, PartnershipsPage } from "@/components/institutional-pages";
 import { BtechTissueEngineeringPage } from "@/components/btech-tissue-engineering-page";
-import { CourseDirectoryPage } from "@/components/course-directory-page";
 import { DepartmentDirectoryPage } from "@/components/department-directory-page";
 import { DepartmentPage } from "@/components/department-pages";
 import { departmentByPath } from "@/lib/department-data";
@@ -159,7 +158,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
   if (canonicalTitles[href]) return { title: { absolute: canonicalTitles[href] }, description: seoDescriptions[href] ?? pageDescriptions[href], alternates: { canonical: `https://ithsedu.in${href}` } };
   const page = lookup(href);
-  return page ? { title: page.title, description: pageDescriptions[href] ?? `${page.title} at ${siteConfig.name}.` } : {};
+  return page ? {
+    title: page.title,
+    description: pageDescriptions[href] ?? `${page.title} at ${siteConfig.name}.`,
+    alternates: { canonical: `https://ithsedu.in${href}` },
+  } : {};
 }
 
 function siblingLinks(href: string): SitePage[] {
