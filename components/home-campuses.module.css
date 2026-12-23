@@ -168,8 +168,8 @@
 .popup > a:last-child { justify-self: start; padding: 7px 4px; white-space: nowrap; }
 
 @media (max-width: 900px) {
-  .mapStage { min-height: clamp(520px, 76vw, 650px); }
-  .mapCanvas { height: min(96%, 650px); max-width: 96%; }
+  .mapStage { width: min(100%, 680px); min-height: clamp(520px, 76vw, 650px); justify-self: center; }
+  .mapCanvas { height: min(96%, 650px); max-width: 96%; margin-inline: auto; justify-self: center; }
   .label { max-width: 128px; padding: 6px 8px; font-size: 10px; }
   .label strong { font-size: 10px; }
   .label small { font-size: 8px; }
