@@ -396,6 +396,8 @@
 .home-hero-carousel.is-campus-slide.has-feature-backdrop .home-feature-copy h1 { color: #fff; }
 .home-hero-carousel.is-courses-slide.has-feature-backdrop .home-feature-copy .home-intro-lede,
 .home-hero-carousel.is-campus-slide.has-feature-backdrop .home-feature-copy .home-intro-lede { color: #e5edfa; }
+.home-hero-carousel.is-courses-slide.has-feature-backdrop .home-feature-highlights li,
+.home-hero-carousel.is-campus-slide.has-feature-backdrop .home-feature-highlights li { border-color: #ffffff25; color: #e6efff; }
 .home-hero-carousel.is-courses-slide.has-feature-backdrop .home-admissions-pill,
 .home-hero-carousel.is-campus-slide.has-feature-backdrop .home-admissions-pill { border-color: #ffffff40; background: #ffffff12; color: #fff; }
 .home-hero-carousel.is-courses-slide.has-feature-backdrop .home-feature-footer,
@@ -408,6 +410,7 @@
 .home-hero-carousel.is-courses-slide .home-feature-footer, .home-hero-carousel.is-campus-slide .home-feature-footer { color: #61728b; }
 .home-feature-slide { position: relative; z-index: 2; display: grid; height: 100%; min-height: 0; box-sizing: border-box; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(38px, 6vw, 100px); padding-block: 30px 45px; color: #fff; }
 .home-feature-copy { position: relative; z-index: 2; max-width: 560px; animation: home-feature-enter .55s cubic-bezier(.2,.7,.2,1) both; }
+.home-hero-active-slide .home-feature-copy { animation: home-feature-copy-fade .55s ease both; }
 .home-feature-copy h1 { max-width: 650px; margin: 22px 0 16px; color: #fff; font-size: clamp(42px, 5vw, 72px); line-height: 1.02; letter-spacing: -.055em; }
 .home-feature-copy h1 em { color: #ed2342; font-style: normal; }
 .home-feature-copy .home-intro-lede { max-width: 500px; margin-bottom: 27px; color: #e5edfa; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.48; }
@@ -505,6 +508,7 @@
 .home-hero-progress.is-active > span { width: 100%; transition: width 6s linear; }
 .home-hero-progress:focus-visible, .home-hero-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @keyframes home-feature-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes home-feature-copy-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes home-feature-image-enter { from { opacity: .55; transform: translateX(20px) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
 
 @media (max-width: 900px) {
