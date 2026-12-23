@@ -67,12 +67,10 @@ export function HomeCampuses() {
                 onClick={() => setSelectedCampus(selected ? null : campus.href)}
                 onKeyDown={event => { if (event.key === "Escape") setSelectedCampus(null); }}
               ><span>{String(index + 1).padStart(2, "0")}</span></button>
-              <span className={styles.label}>
-                <Image src={campus.image} alt="" width={72} height={56} />
-                <strong>{campusLabel}</strong>
-              </span>
+              <span className={styles.label}>{campusLabel}</span>
               <div id={popupId} className={styles.popup} aria-hidden={!selected}>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
+                <Image className={styles.popupImage} src={campus.image} alt={`${campusLabel} campus`} width={360} height={220} />
                 <address>{address}</address>
                 <Link href={campus.href}>View campus <span aria-hidden="true">↗</span></Link>
               </div>

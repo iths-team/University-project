@@ -70,7 +70,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="home-section" id="campuses"><div className="container"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
+    <section className="home-section home-campus-map-section" id="campuses"><div className="container home-campus-map-layout"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
 
     <HomeCoursesSection />
 
