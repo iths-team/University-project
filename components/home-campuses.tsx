@@ -51,6 +51,8 @@ export function HomeCampuses() {
           const key = point.key;
           const selected = selectedCampus === campus.href;
           const campusLabel = campus.title;
+          const mapCampusLabel = campus.href === "/campuses/vaishali/" ? "Varanasi" : campusLabel;
+          const mapStateLabel = campus.href === "/campuses/vaishali/" ? "Uttar Pradesh" : campus.location.split(",").slice(-1)[0].trim();
           const address = campusDetails[key].address;
           const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${campusLabel}, ${address}`)}`;
           const popupId = `campus-map-popup-${key}`;
@@ -66,8 +68,8 @@ export function HomeCampuses() {
                 onClick={() => setSelectedCampus(selected ? null : campus.href)}
                 onKeyDown={event => { if (event.key === "Escape") setSelectedCampus(null); }}
               ><span><Image src={campus.image} alt="" width={96} height={96} /></span></button>
-              <span className={styles.label}>
-                <strong>{campusLabel}<small>{campus.location.split(",").slice(-1)[0].trim()}</small></strong>
+              <span className={`${styles.label} ${key === "shimla" ? styles.labelLong : ""}`}>
+                <strong>{mapCampusLabel}<small>{mapStateLabel}</small></strong>
               </span>
               <div id={popupId} className={styles.popup} aria-hidden={!selected}>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
