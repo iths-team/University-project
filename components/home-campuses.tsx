@@ -1,84 +1,81 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { SiteIcon } from "@/components/site-icon";
 import { campusDetails, type CampusKey } from "@/lib/campus-details";
 import { campuses } from "@/lib/site-content";
+import { indiaStatePaths } from "@/components/india-state-paths";
 import styles from "./home-campuses.module.css";
 
-const campusDetailKeyByHref: Record<string, CampusKey> = {
-  "/campuses/bhopal/": "bhopal",
-  "/campuses/shimla-hills/": "shimla",
-  "/campuses/hoshiarpur/": "hoshiarpur",
-  "/campuses/mohali/": "mohali",
-  "/campuses/vaishali/": "cvru",
-  "/campuses/hazaribagh/": "aisect",
+const campusMapPoints: Record<string, { key: CampusKey; x: number; y: number; pinX: number; pinY: number; label: "west" | "east"; offset: "top" | "center" | "bottom" }> = {
+  "/campuses/bhopal/": { key: "bhopal", x: 32.9, y: 46.3, pinX: 32.9, pinY: 46.3, label: "west", offset: "center" },
+  "/campuses/vaishali/": { key: "cvru", x: 57.3, y: 38.2, pinX: 54, pinY: 34, label: "east", offset: "top" },
+  "/campuses/hazaribagh/": { key: "aisect", x: 58.3, y: 43.6, pinX: 61, pinY: 46, label: "east", offset: "bottom" },
+  "/campuses/shimla-hills/": { key: "shimla", x: 31.8, y: 20, pinX: 38, pinY: 14, label: "east", offset: "bottom" },
+  "/campuses/hoshiarpur/": { key: "hoshiarpur", x: 26.2, y: 18.5, pinX: 21, pinY: 14, label: "east", offset: "top" },
+  "/campuses/mohali/": { key: "mohali", x: 28.4, y: 21.5, pinX: 23, pinY: 26, label: "west", offset: "center" },
 };
 
-function getStateName(location: string) {
-  const parts = location.split(",");
-  return parts.length > 1 ? parts.slice(1).join(",").trim() : location;
-}
-
-function getPathwaySummary(detail: (typeof campusDetails)[CampusKey]) {
-  if (detail.programmes.length === 1 && detail.programmes[0].duration === "Not yet published") {
-    return "MoU · Clinical Embryology";
-  }
-  const count = detail.programmes.length;
-  return `${count} ${count === 1 ? "programme area" : "programme areas"}`;
-}
-
 export function HomeCampuses() {
+  const [selectedCampus, setSelectedCampus] = useState<string | null>(null);
+  const mapCampuses = campuses.filter(campus => campusMapPoints[campus.href]);
+
   return (
-    <div className={styles.grid}>
-      {campuses.filter(campus => campus.href !== "/campuses/vaishali/" && campus.href !== "/campuses/hazaribagh/").map((campus, index) => {
-        const title = campus.title;
-        const stateName = getStateName(campus.location);
-        const indexLabel = String(index + 1).padStart(2, "0");
-        const detail = campusDetails[campusDetailKeyByHref[campus.href] ?? "bhopal"];
+    <div className={styles.mapStage} aria-label="Interactive map of ITHS campuses across India">
+      <div className={`${styles.orbit} ${styles.orbitOne}`} aria-hidden="true" />
+      <div className={`${styles.orbit} ${styles.orbitTwo}`} aria-hidden="true" />
+      <div className={styles.mapCanvas}>
+        <svg className={styles.indiaMap} viewBox="0 0 800 828" role="img" aria-labelledby="india-map-title india-map-description" preserveAspectRatio="xMidYMid meet">
+          <title id="india-map-title">India map with state boundaries</title>
+          <desc id="india-map-description">A glowing map showing the six ITHS campus locations across India.</desc>
+          <defs>
+            <linearGradient id="india-map-fill" x1="0" y1="0" x2=".25" y2="1">
+              <stop offset="0%" stopColor="#8ceaff" />
+              <stop offset="48%" stopColor="#39b8ff" />
+              <stop offset="100%" stopColor="#1680ef" />
+            </linearGradient>
+            <filter id="india-map-glow" x="-30%" y="-20%" width="160%" height="150%">
+              <feGaussianBlur stdDeviation="9" result="blur" />
+              <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.58 0 0 0 0 1 0 0 0 .9 0" result="blue-glow" />
+              <feMerge><feMergeNode in="blue-glow" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <g className={styles.stateShapes} filter="url(#india-map-glow)">
+            {indiaStatePaths.map((path, index) => <path key={index} d={path} fill="url(#india-map-fill)" fillOpacity=".9" stroke="#d1f6ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}
+          </g>
+          <g className={styles.pinConnectors} aria-hidden="true">
+            {mapCampuses.map(campus => { const point = campusMapPoints[campus.href]; return <g key={`connector-${campus.href}`}><line x1={point.x * 8} y1={point.y * 8.28} x2={point.pinX * 8} y2={point.pinY * 8.28} /><circle cx={point.x * 8} cy={point.y * 8.28} r="4" /></g>; })}
+          </g>
+        </svg>
+        {mapCampuses.map((campus, index) => {
+          const point = campusMapPoints[campus.href];
+          const key = point.key;
+          const selected = selectedCampus === campus.href;
+          const campusLabel = campus.title === "Shimla Hills (Waknaghat)" ? "Shimla Hills" : campus.title;
+          const address = campusDetails[key].address;
+          const popupId = `campus-map-popup-${key}`;
 
-        return (
-          <Link key={campus.href} href={campus.href} className={styles.card}>
-            <div className={styles.cardMedia}>
-              <Image
-                className={styles.cardPhoto}
-                src={campus.image}
-                alt={`${title} campus — ${campus.partner}`}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1080px) 45vw, 240px"
-              />
-              <span className={styles.cardIndex} aria-hidden="true">
-                {indexLabel}
-              </span>
-            </div>
-
-            <div className={styles.cardBody}>
-              <div className={styles.cardMetaRow}>
-                <span className={styles.cardState}>{stateName}</span>
-                <span className={styles.pathwayBadge}>{getPathwaySummary(detail)}</span>
+          return (
+            <div key={campus.href} className={`${styles.marker} ${styles[`label${point.label}`]} ${styles[`offset${point.offset}`]}${selected ? ` ${styles.selected}` : ""}`} style={{ left: `${point.pinX}%`, top: `${point.pinY}%` }}>
+              <button
+                type="button"
+                className={styles.pin}
+                aria-label={`${campusLabel}, ${campus.location.split(",").slice(-1)[0].trim()}`}
+                aria-expanded={selected}
+                aria-controls={popupId}
+                onClick={() => setSelectedCampus(selected ? null : campus.href)}
+                onKeyDown={event => { if (event.key === "Escape") setSelectedCampus(null); }}
+              ><span>{String(index + 1).padStart(2, "0")}</span></button>
+              <span className={styles.label}>{campusLabel}</span>
+              <div id={popupId} className={styles.popup} aria-hidden={!selected}>
+                <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
+                <address>{address}</address>
+                <Link href={campus.href}>View campus <span aria-hidden="true">↗</span></Link>
               </div>
-
-              <h3>{title}</h3>
-              <p className={styles.cardIntro}>{title}: ITHS in collaboration with {campus.partner}</p>
-
-              <div className={styles.cardFooter}>
-                <div className={styles.cardPartner}>
-                  <span className={styles.cardLogoWrap}>
-                    <Image src={campus.logo} alt={`${campus.partner} logo`} width={84} height={42} />
-                  </span>
-                  <strong>{campus.partner}</strong>
-                </div>
-
-                <span className={styles.cardAction}>
-                  View campus{" "}
-                  <span aria-hidden="true">
-                    <SiteIcon name="arrowRight" />
-                  </span>
-                </span>
-              </div>
             </div>
-          </Link>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }
