@@ -6,6 +6,7 @@ import { SiteMotion } from "@/components/site-motion";
 import { SiteChatbot } from "@/components/site-chatbot";
 import { siteConfig } from "@/lib/site-config";
 import { HomeNotices } from "@/components/home-notices";
+import { HomeAdmissionsStrip } from "@/components/home-admissions-strip";
 import "./globals.css";
 import "./homepage.css";
 import "./header.css";
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className={isAdminRoute ? `admin-shell${pathname === "/admin/login" ? " admin-login-shell" : ""}` : undefined}>
         {!isAdminRoute && <a className="skip-link" href="#main-content">Skip to content</a>}
         {!isAdminRoute && isHomeRoute && <HomeNotices />}
+        {!isAdminRoute && isHomeRoute && <HomeAdmissionsStrip />}
         {!isAdminRoute && <SiteHeader />}
         {children}
         {!isAdminRoute && <SiteFooter />}
