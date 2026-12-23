@@ -118,8 +118,8 @@
 .label strong { display: grid; gap: 3px; overflow: hidden; color: #fff; font-size: 11px; line-height: 1.2; text-overflow: ellipsis; }
 .label small { color: #bcd8fa; font-size: 9px; font-weight: 550; }
 
-.labelwest .label { right: 24px; }
-.labeleast .label { left: 24px; }
+.labelwest .label { right: 12px; }
+.labeleast .label { left: 12px; }
 .offsettop .label { bottom: 7px; }
 .offsetcenter .label { top: 50%; transform: translateY(-50%); }
 .offsetbottom .label { top: 7px; }
@@ -183,8 +183,8 @@
   .label { max-width: 96px; padding: 5px 6px; font-size: 9px; white-space: normal; }
   .label strong { max-width: 100%; font-size: 9px; line-height: 1.15; }
   .label small { display: none; }
-  .labelwest .label { right: auto; left: 17px; }
-  .labeleast .label { left: 17px; }
+  .labelwest .label { right: auto; left: 10px; }
+  .labeleast .label { left: 10px; }
   .offsettop .label { bottom: 5px; }
   .offsetbottom .label { top: 5px; }
   .pin { width: 42px; height: 42px; border-width: 2px; }
@@ -202,8 +202,8 @@
   .label { max-width: 96px; padding-inline: 5px; font-size: 8px; }
   .label strong { font-size: 8px; }
   .label small { font-size: 7px; }
-  .labelwest .label { right: 15px; }
-  .labeleast .label { left: 15px; }
+  .labelwest .label { right: 8px; }
+  .labeleast .label { left: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
