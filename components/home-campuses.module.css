@@ -141,7 +141,10 @@
   transform: translateX(-50%);
 }
 
-.selected .popup { display: block; }
+.selected .popup { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8px; align-items: start; }
+.popup > strong,
+.popupImage,
+.popup address { grid-column: 1 / -1; }
 .popup > strong { display: block; margin-bottom: 8px; color: #102748; font-size: 14px; }
 .popupImage { display: block; width: 100%; height: 116px; margin-bottom: 9px; border-radius: 6px; object-fit: cover; }
 .popup address { color: #50647c; font-size: 11px; font-style: normal; line-height: 1.5; }
@@ -150,17 +153,19 @@
 .popup .mapLink {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   margin-top: 11px;
-  padding: 8px 11px;
+  padding: 7px 9px;
   border: 1px solid #b6d9fb;
   border-radius: 8px;
   background: #eaf5ff;
   color: #123b6b;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 750;
+  white-space: nowrap;
 }
 .popup .mapLink:hover { border-color: #78baff; background: #d9edff; color: #102748; }
+.popup > a:last-child { justify-self: start; padding: 7px 4px; white-space: nowrap; }
 
 @media (max-width: 900px) {
   .mapStage { min-height: clamp(430px, 58vw, 590px); }
@@ -185,6 +190,8 @@
   .pin { width: 42px; height: 42px; border-width: 2px; }
   .pin span { width: 32px; height: 32px; }
   .popup { top: 25px; width: min(235px, 74vw); padding: 11px 12px; }
+  .selected .popup { grid-template-columns: minmax(0, 1fr); }
+  .popup > a { grid-column: 1; }
   .popup > strong { font-size: 12px; }
   .popup address { font-size: 10px; }
 }
