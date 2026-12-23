@@ -120,9 +120,9 @@
 
 .labelwest .label { right: 24px; }
 .labeleast .label { left: 24px; }
-.offsettop .label { bottom: 15px; }
+.offsettop .label { bottom: 7px; }
 .offsetcenter .label { top: 50%; transform: translateY(-50%); }
-.offsetbottom .label { top: 15px; }
+.offsetbottom .label { top: 7px; }
 .marker:hover .label, .marker:focus-within .label, .selected .label { border-color: #b1e8ff; background: #173a66; }
 
 .popup {
@@ -166,8 +166,8 @@
   .label small { font-size: 7px; }
   .labelwest .label { right: 17px; }
   .labeleast .label { left: 17px; }
-  .offsettop .label { bottom: 11px; }
-  .offsetbottom .label { top: 11px; }
+  .offsettop .label { bottom: 5px; }
+  .offsetbottom .label { top: 5px; }
   .pin { width: 42px; height: 42px; border-width: 2px; }
   .pin span { width: 32px; height: 32px; }
   .popup { top: 25px; width: min(235px, 74vw); padding: 11px 12px; }

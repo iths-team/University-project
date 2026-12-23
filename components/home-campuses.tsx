@@ -50,7 +50,7 @@ export function HomeCampuses() {
           const point = campusMapPoints[campus.href];
           const key = point.key;
           const selected = selectedCampus === campus.href;
-          const campusLabel = campus.title === "Shimla Hills (Waknaghat)" ? "Shimla Hills" : campus.title;
+          const campusLabel = campus.title;
           const address = campusDetails[key].address;
           const popupId = `campus-map-popup-${key}`;
 
