@@ -1,17 +1,18 @@
 .mapStage {
   position: relative;
   display: grid;
-  min-height: clamp(500px, 48vw, 680px);
-  margin-top: 26px;
+  width: 100vw;
+  min-height: clamp(540px, 52vw, 760px);
+  margin-top: 30px;
+  margin-left: calc(50% - 50vw);
   overflow: hidden;
   place-items: center;
   isolation: isolate;
-  border: 1px solid #3e8fdb65;
-  border-radius: clamp(22px, 3vw, 38px);
+  border: 0;
   background:
-    radial-gradient(ellipse at 50% 47%, #177bc74d 0%, #0c396c40 34%, transparent 64%),
+    radial-gradient(ellipse at 50% 47%, #177bc766 0%, #0c396c40 36%, transparent 66%),
     linear-gradient(135deg, #071b38 0%, #102748 46%, #06182f 100%);
-  box-shadow: 0 24px 68px #10274824, inset 0 1px #b4e4ff20;
+  box-shadow: inset 0 1px #b4e4ff20;
 }
 
 .mapStage::before,
@@ -30,8 +31,8 @@
 .mapCanvas {
   position: relative;
   width: auto;
-  height: min(92%, 642px);
-  max-width: 70%;
+  height: min(94%, 720px);
+  max-width: 78%;
   aspect-ratio: 800 / 828;
   isolation: isolate;
 }
@@ -53,7 +54,7 @@
   border-radius: 50%;
   box-shadow: 0 0 13px #20a7ff85, inset 0 0 12px #20a7ff30;
   transform: translate(-50%, -50%) rotate(-12deg);
-  animation: orbit-drift 19s linear infinite;
+  animation: none;
   pointer-events: none;
 }
 
@@ -71,7 +72,7 @@
 
 .orbit::before { left: -5px; }
 .orbit::after { right: -5px; }
-.orbitTwo { width: min(76%, 980px); height: 35%; border-color: #54d3ff; opacity: .75; transform: translate(-50%, -50%) rotate(14deg); animation-direction: reverse; animation-duration: 24s; }
+.orbitTwo { width: min(76%, 980px); height: 35%; border-color: #54d3ff; opacity: .75; transform: translate(-50%, -50%) rotate(14deg); }
 
 .marker {
   position: absolute;
@@ -97,7 +98,7 @@
   color: #fff;
   cursor: pointer;
   transform: translate(-50%, -80%) rotate(-45deg);
-  animation: pin-pulse 2.6s ease-out infinite;
+  animation: none;
   transition: scale .2s ease, box-shadow .2s ease;
 }
 
@@ -109,12 +110,15 @@
 .label {
   position: absolute;
   z-index: 1;
-  display: block;
+  display: grid;
   width: max-content;
-  max-width: 185px;
-  padding: 7px 12px;
+  max-width: 210px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 5px;
   border: 1px solid #4cb9ffb3;
-  border-radius: 999px;
+  border-radius: 9px;
   background: linear-gradient(115deg, #061a37f5, #102e54f2);
   box-shadow: 0 5px 18px #020b1d66, 0 0 14px #249bff40;
   color: #fff;
@@ -124,6 +128,9 @@
   white-space: nowrap;
   transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
+
+.label img { width: 52px; height: 42px; border-radius: 5px; object-fit: cover; }
+.label strong { overflow: hidden; text-overflow: ellipsis; }
 
 .labelwest .label { right: 24px; }
 .labeleast .label { left: 24px; }
@@ -154,26 +161,25 @@
 .popup a { display: inline-flex; gap: 7px; margin-top: 9px; color: #7bd4ff; font-size: 11px; font-weight: 750; text-decoration: none; }
 .popup a:hover { color: #fff; }
 
-@keyframes orbit-drift { to { rotate: 360deg; } }
-@keyframes pin-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
-
 @media (max-width: 900px) {
-  .mapStage { min-height: clamp(440px, 60vw, 560px); }
-  .mapCanvas { height: min(92%, 520px); max-width: 76%; }
+  .mapStage { min-height: clamp(450px, 62vw, 600px); }
+  .mapCanvas { height: min(92%, 560px); max-width: 78%; }
   .orbit { width: 96%; height: 45%; }
   .orbitTwo { width: 86%; height: 34%; }
-  .label { max-width: 155px; padding: 6px 9px; font-size: 11px; }
+  .label { max-width: 155px; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; padding: 4px 7px 4px 4px; font-size: 11px; }
+  .label img { width: 42px; height: 35px; }
   .pin { width: 30px; height: 30px; }
 }
 
 @media (max-width: 600px) {
-  .mapStage { min-height: 390px; margin-top: 18px; border-radius: 22px; }
-  .mapCanvas { height: 94%; max-width: 82%; }
+  .mapStage { min-height: 420px; margin-top: 18px; }
+  .mapCanvas { height: 94%; max-width: 86%; }
   .orbit { width: 99%; height: 43%; border-width: 1px; }
   .orbitTwo { width: 90%; height: 32%; }
-  .label { max-width: 116px; padding: 5px 7px; font-size: 9px; }
-  .labelwest .label { right: 19px; }
-  .labeleast .label { left: 19px; }
+  .label { max-width: 135px; grid-template-columns: 34px minmax(0, 1fr); gap: 4px; padding: 3px 6px 3px 3px; font-size: 9px; }
+  .label img { width: 34px; height: 29px; }
+  .labelwest .label { right: 17px; }
+  .labeleast .label { left: 17px; }
   .offsettop .label { bottom: 11px; }
   .offsetbottom .label { top: 11px; }
   .pin { width: 25px; height: 25px; border-width: 2px; }
@@ -184,11 +190,12 @@
 }
 
 @media (max-width: 380px) {
-  .mapStage { min-height: 350px; }
-  .mapCanvas { max-width: 91%; }
-  .label { max-width: 94px; padding-inline: 5px; font-size: 8px; }
-  .labelwest .label { right: 16px; }
-  .labeleast .label { left: 16px; }
+  .mapStage { min-height: 390px; }
+  .mapCanvas { max-width: 88%; }
+  .label { max-width: 122px; grid-template-columns: 28px minmax(0, 1fr); padding-right: 4px; font-size: 8px; }
+  .label img { width: 28px; height: 24px; }
+  .labelwest .label { right: 15px; }
+  .labeleast .label { left: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

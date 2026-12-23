@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { campusDetails, type CampusKey } from "@/lib/campus-details";
 import { campuses } from "@/lib/site-content";
@@ -66,7 +67,10 @@ export function HomeCampuses() {
                 onClick={() => setSelectedCampus(selected ? null : campus.href)}
                 onKeyDown={event => { if (event.key === "Escape") setSelectedCampus(null); }}
               ><span>{String(index + 1).padStart(2, "0")}</span></button>
-              <span className={styles.label}>{campusLabel}</span>
+              <span className={styles.label}>
+                <Image src={campus.image} alt="" width={72} height={56} />
+                <strong>{campusLabel}</strong>
+              </span>
               <div id={popupId} className={styles.popup} aria-hidden={!selected}>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
                 <address>{address}</address>
