@@ -52,7 +52,7 @@ export function HomeCampuses() {
           const selected = selectedCampus === campus.href;
           const campusLabel = campus.title;
           const mapCampusLabel = campus.href === "/campuses/vaishali/" ? "Varanasi" : campusLabel;
-          const mapStateLabel = campus.href === "/campuses/vaishali/" ? "Uttar Pradesh" : campus.location.split(",").slice(-1)[0].trim();
+          const mapStateLabel = campus.href === "/campuses/vaishali/" ? "Bihar" : campus.location.split(",").slice(-1)[0].trim();
           const address = campusDetails[key].address;
           const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${campusLabel}, ${address}`)}`;
           const popupId = `campus-map-popup-${key}`;
