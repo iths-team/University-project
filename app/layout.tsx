@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  verification: { google: "uFutFXiLZYOwti6MCU14m2l6k3CzmE2Vt2vL-obRtn4" },
   appleWebApp: {
     title: siteConfig.shortName,
   },
