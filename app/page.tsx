@@ -27,8 +27,8 @@ const faqs = [
   ["What are the fees?", "Fee details are available from an admissions counsellor. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm."],
 ];
 
-function SectionHead({ eyebrow, title, description, href, link = "Explore more" }: { eyebrow: string; title: React.ReactNode; description?: string; href?: string; link?: string }) {
-  return <div className="home-section-head"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description && <p>{description}</p>}</div>{href && <Link className="text-link" href={href}>{link} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}</div>;
+function SectionHead({ eyebrow, title, description, href, link = "Explore more", children }: { eyebrow: string; title: React.ReactNode; description?: string; href?: string; link?: string; children?: React.ReactNode }) {
+  return <div className="home-section-head"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description && <p>{description}</p>}{children}</div>{href && <Link className="text-link" href={href}>{link} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}</div>;
 }
 
 export default function HomePage() {
@@ -70,7 +70,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="home-section home-campus-map-section" id="campuses"><div className="container home-campus-map-layout"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses" /><HomeCampuses /></div></section>
+    <section className="home-section home-campus-map-section" id="campuses"><div className="container home-campus-map-layout"><SectionHead eyebrow="Campuses" title="Where you can study" description="ITHS works in collaboration with a partner university at each campus. Each campus page gives the courses, the address and the hostel." href="/campuses/" link="All campuses"><p className="campus-map-tagline">Six partner campuses connect students with specialist health science education across India.</p></SectionHead><HomeCampuses /></div></section>
 
     <HomeCoursesSection />
 
