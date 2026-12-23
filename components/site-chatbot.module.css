@@ -1,7 +1,7 @@
 /* Floating Admissions Chatbot Styles */
 .chatbotWrapper {
   position: fixed;
-  bottom: calc(var(--notice-dock-height, 0px) + 24px);
+  bottom: 24px;
   right: 24px;
   z-index: 999;
   font-family: inherit;
@@ -563,7 +563,7 @@
 /* Responsive adjustments */
 @media (max-width: 480px) {
   .chatbotWrapper {
-    bottom: calc(var(--notice-dock-height, 0px) + 12px);
+    bottom: 12px;
     right: 12px;
   }
 
@@ -601,7 +601,7 @@
 
 @media (min-width: 481px) and (max-width: 900px) {
   .chatbotWrapper {
-    bottom: calc(var(--notice-dock-height, 0px) + 14px);
+    bottom: 14px;
     right: 14px;
   }
 
