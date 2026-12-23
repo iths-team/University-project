@@ -9,6 +9,7 @@ const limits: Record<string, number> = {
   name: 100,
   phone: 20,
   email: 254,
+  address: 300,
   programme: 200,
   campus: 120,
   city: 100,
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
   const guardianRelationship = cleanText(body.guardianRelationship, 30);
   const dob = cleanText(body.dob, 20);
   if (formType === "admissions" && ["homepage-enquiry", "department-callback", "enquire-page"].includes(cleanText(body.topic, 80))) {
-    if (!Number.isInteger(age) || age < 1 || age > 100) return NextResponse.json({ error: "Please enter a valid age." }, { status: 400 });
+    if (body.topic !== "homepage-enquiry" && (!Number.isInteger(age) || age < 1 || age > 100)) return NextResponse.json({ error: "Please enter a valid age." }, { status: 400 });
     if (body.topic !== "enquire-page" && body.consent !== "on" && body.consent !== true) return NextResponse.json({ error: "Please agree that ITHS may call you about this enquiry." }, { status: 400 });
     if (body.topic === "department-callback" && (!enquiry.city || !["Student", "Parent or guardian"].includes(enquiry.role))) {
       return NextResponse.json({ error: "Please enter your city and select who is filling in the form." }, { status: 400 });
@@ -86,6 +87,7 @@ export async function POST(request: Request) {
     full_name: enquiry.name,
     phone: enquiry.phone,
     email: enquiry.email || null,
+    address: enquiry.address || null,
     programme: enquiry.programme || null,
     campus: enquiry.campus || null,
     city: enquiry.city || null,
@@ -118,6 +120,7 @@ export async function POST(request: Request) {
       ...(dob ? [`Date of birth: ${dob}`] : []),
       `Email: ${enquiry.email || "Not provided"}`,
       `Phone: ${enquiry.phone}`,
+      ...(enquiry.address ? [`Address: ${enquiry.address}`] : []),
       ...(Number.isInteger(age) ? [`Age: ${age}`] : []),
       ...(enquiry.guardianName ? [`Parent or guardian: ${enquiry.guardianName}`, ...(guardianRelationship ? [`Relationship: ${guardianRelationship}`] : []), `Parent or guardian phone: ${enquiry.guardianPhone}`] : []),
       `Call consent: ${body.consent === "on" || body.consent === true ? "Yes" : "No"}`,

@@ -6,6 +6,7 @@ create table if not exists public.enquiries (
   full_name text not null check (char_length(full_name) between 2 and 100),
   phone text not null check (char_length(phone) between 10 and 20),
   email text check (email is null or char_length(email) <= 254),
+  address text check (address is null or char_length(address) <= 300),
   programme text,
   campus text,
   city text,

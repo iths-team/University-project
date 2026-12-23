@@ -6,6 +6,7 @@ export type EnquiryInsertPayload = {
   full_name: string;
   phone: string;
   email: string | null;
+  address?: string | null;
   programme: string | null;
   campus: string | null;
   city?: string | null;
@@ -29,6 +30,7 @@ const optionalColumns = [
   "guardian_name",
   "guardian_phone",
   "guardian_consent",
+  "address",
   "level",
   "topic",
   "city",
@@ -73,6 +75,7 @@ function extractMissingColumn(error: PostgrestError) {
 function collectDroppedNotes(payload: Record<string, unknown>, dropped: Set<string>) {
   const notes: string[] = [];
   if (dropped.has("enquiring_as") && payload.enquiring_as) notes.push(`Role: ${payload.enquiring_as}`);
+  if (dropped.has("address") && payload.address) notes.push(`Address: ${payload.address}`);
   if (dropped.has("age") && payload.age !== null && payload.age !== undefined) notes.push(`Age: ${payload.age}`);
   if (dropped.has("level") && payload.level) notes.push(`Level: ${payload.level}`);
   if (dropped.has("city") && payload.city) notes.push(`City: ${payload.city}`);
