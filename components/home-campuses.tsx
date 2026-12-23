@@ -10,9 +10,9 @@ import styles from "./home-campuses.module.css";
 
 const campusMapPoints: Record<string, { key: CampusKey; x: number; y: number; pinX: number; pinY: number; label: "west" | "east"; offset: "top" | "center" | "bottom" }> = {
   "/campuses/bhopal/": { key: "bhopal", x: 32.9, y: 46.3, pinX: 32.9, pinY: 46.3, label: "west", offset: "center" },
-  "/campuses/vaishali/": { key: "cvru", x: 57.3, y: 38.2, pinX: 54, pinY: 34, label: "east", offset: "top" },
-  "/campuses/hazaribagh/": { key: "aisect", x: 58.3, y: 43.6, pinX: 61, pinY: 46, label: "east", offset: "bottom" },
-  "/campuses/shimla-hills/": { key: "shimla", x: 31.8, y: 20, pinX: 42, pinY: 12, label: "east", offset: "bottom" },
+  "/campuses/vaishali/": { key: "cvru", x: 57.3, y: 38.2, pinX: 54, pinY: 34, label: "west", offset: "top" },
+  "/campuses/hazaribagh/": { key: "aisect", x: 58.3, y: 43.6, pinX: 61, pinY: 46, label: "west", offset: "bottom" },
+  "/campuses/shimla-hills/": { key: "shimla", x: 31.8, y: 20, pinX: 42, pinY: 12, label: "west", offset: "top" },
   "/campuses/hoshiarpur/": { key: "hoshiarpur", x: 26.2, y: 18.5, pinX: 20, pinY: 14, label: "west", offset: "top" },
   "/campuses/mohali/": { key: "mohali", x: 28.4, y: 21.5, pinX: 23, pinY: 29, label: "west", offset: "center" },
 };
