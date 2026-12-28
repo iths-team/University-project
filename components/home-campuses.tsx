@@ -58,7 +58,7 @@ export function HomeCampuses() {
           const popupId = `campus-map-popup-${key}`;
 
           return (
-            <div key={campus.href} className={`${styles.marker} ${styles[`label${point.label}`]} ${styles[`offset${point.offset}`]}${selected ? ` ${styles.selected}` : ""}`} style={{ left: `${point.pinX}%`, top: `${point.pinY}%` }}>
+            <div key={campus.href} data-campus={key} className={`${styles.marker} ${styles[`label${point.label}`]} ${styles[`offset${point.offset}`]}${selected ? ` ${styles.selected}` : ""}`} style={{ left: `${point.pinX}%`, top: `${point.pinY}%` }}>
               <button
                 type="button"
                 className={styles.pin}
@@ -72,6 +72,7 @@ export function HomeCampuses() {
                 <strong>{mapCampusLabel}<small>{mapStateLabel}</small></strong>
               </span>
               <div id={popupId} className={styles.popup} aria-hidden={!selected}>
+                <button type="button" className={styles.popupClose} onClick={() => setSelectedCampus(null)} aria-label="Close campus details">×</button>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
                 <Image className={styles.popupImage} src={campus.image} alt={`${campusLabel} campus`} width={360} height={220} />
                 <address>{address}</address>

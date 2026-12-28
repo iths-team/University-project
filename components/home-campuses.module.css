@@ -154,6 +154,7 @@
 }
 
 .selected .popup { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8px; align-items: start; }
+.popupClose { display: none; }
 .popup > strong,
 .popupImage,
 .popup address { grid-column: 1 / -1; }
@@ -190,9 +191,14 @@
   .pin span { width: 36px; height: 36px; }
 }
 
+@media (min-width: 761px) and (max-width: 900px) {
+  .mapStage { margin-top: 16px; }
+}
+
 @media (max-width: 600px) {
-  .mapStage { min-height: 400px; }
-  .mapCanvas { height: 96%; max-width: 96%; }
+  .mapStage { min-height: 430px; padding: 28px 0 12px; }
+  .mapStage:has(.selected) { z-index: 1000; }
+  .mapCanvas { width: 100%; height: auto; max-width: 96%; }
   .label { max-width: 108px; padding: 5px 7px; font-size: 9px; }
   .labelLong { max-width: 120px; }
   .label strong { max-width: 100%; font-size: 9px; line-height: 1.15; }
@@ -205,17 +211,54 @@
   .pin { width: 42px; height: 42px; border-width: 2px; }
   .pin span { width: 32px; height: 32px; }
   .popup { top: 25px; width: min(235px, 74vw); padding: 11px 12px; }
-  .selected .popup { grid-template-columns: minmax(0, 1fr); }
+  .selected .popup {
+    position: fixed;
+    z-index: 1001;
+    top: auto;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    max-height: min(62dvh, 480px);
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px #020a1acc, 0 0 0 100vmax #020a1a66;
+    transform: none;
+  }
+  .popupClose {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #102748;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+  }
   .popup > a { grid-column: 1; }
-  .popup > strong { font-size: 12px; }
+  .popup > strong { padding-right: 34px; font-size: 12px; }
   .popup address { font-size: 10px; }
+
+  .marker[data-campus="shimla"] .label { left: 12px; }
+  .marker[data-campus="vaishali"] .label { top: -18px; right: auto; left: -82px; transform: none; }
+  .marker[data-campus="hazaribagh"] .label { top: 7px; left: 12px; transform: none; }
 }
 
 @media (max-width: 380px) {
-  .mapStage { min-height: 340px; }
+  .mapStage { min-height: 365px; }
   .mapCanvas { max-width: 96%; }
-  .label { max-width: 96px; padding-inline: 5px; font-size: 8px; }
-  .label strong { font-size: 8px; }
+  .label { max-width: 82px; padding-inline: 4px; font-size: 7px; }
+  .labelLong { max-width: 104px; }
+  .label strong { font-size: 7px; }
   .label small { font-size: 6px; }
   .labelwest .label { right: auto; left: 8px; }
   .labeleast .label { left: -4px; }
