@@ -253,7 +253,7 @@
   .popup address { font-size: 10px; }
 
   .marker[data-campus="shimla"] .label { left: 12px; }
-  .marker[data-campus="vaishali"] .label { top: -18px; right: auto; left: -82px; transform: none; }
+  .marker[data-campus="vaishali"] .label { top: -18px; right: auto; left: 12px; transform: none; }
   .marker[data-campus="hazaribagh"] .label { top: 7px; left: 12px; transform: none; }
 }
 
