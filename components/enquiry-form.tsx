@@ -11,6 +11,49 @@ type AdmissionEnquiryFormProps = { variant?: "admissions" | "contact" };
 
 const admissionProgrammes = courseCatalogue.map(course => course.title);
 
+function getEnquiryAttribution() {
+  const url = new URL(window.location.href);
+  const trackingParams = new URLSearchParams();
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"]) {
+    const value = url.searchParams.get(key)?.trim();
+    if (value) trackingParams.set(key, value.slice(0, 200));
+  }
+
+  let referrerUrl = "";
+  try {
+    if (document.referrer) {
+      const referrer = new URL(document.referrer);
+      referrerUrl = `${referrer.origin}${referrer.pathname}`;
+    }
+  } catch {
+    referrerUrl = "";
+  }
+
+  const utmSource = url.searchParams.get("utm_source")?.trim();
+  const trackingQuery = trackingParams.toString();
+  let attributionSource = utmSource || "Direct / unknown";
+  if (!utmSource && referrerUrl) {
+    try {
+      const host = new URL(referrerUrl).hostname.toLowerCase();
+      if (host.includes("instagram.com")) attributionSource = "Instagram (referrer)";
+      else if (host.includes("facebook.com") || host.includes("fb.com")) attributionSource = "Facebook (referrer)";
+      else if (host.includes("google.")) attributionSource = "Google (referrer)";
+      else if (host.endsWith("ithsedu.in")) attributionSource = "Website navigation";
+      else attributionSource = `${host} (referrer)`;
+    } catch {
+      attributionSource = "Referrer";
+    }
+  }
+
+  return {
+    attributionSource: attributionSource.slice(0, 200),
+    pageUrl: `${url.origin}${url.pathname}${trackingQuery ? `?${trackingQuery}` : ""}`.slice(0, 500),
+    referrerUrl: referrerUrl.slice(0, 500),
+    utmMedium: url.searchParams.get("utm_medium")?.trim().slice(0, 200) || "",
+    utmCampaign: url.searchParams.get("utm_campaign")?.trim().slice(0, 200) || "",
+  };
+}
+
 /** Admissions form matching the fields shown on the official admissions page. */
 export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquiryFormProps) {
   const [message, setMessage] = useState("");
@@ -41,7 +84,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, formType: variant, topic: values.topic || topic }),
+        body: JSON.stringify({ ...values, ...getEnquiryAttribution(), formType: variant, topic: values.topic || topic }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");
@@ -103,7 +146,7 @@ export function EnquiryForm({ compact = false, campaign = false, courseOptions =
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), formType: "admissions", topic: campaign ? "campaign" : compact ? "course-callback" : undefined }),
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), ...getEnquiryAttribution(), formType: "admissions", topic: campaign ? "campaign" : compact ? "course-callback" : undefined }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not save your enquiry. Please try again.");

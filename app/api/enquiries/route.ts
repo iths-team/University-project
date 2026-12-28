@@ -26,6 +26,10 @@ function cleanText(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+function cleanMetadata(value: unknown, maxLength: number) {
+  return typeof value === "string" ? value.replace(/[\r\n\u0000-\u001f]/g, " ").trim().slice(0, maxLength) : "";
+}
+
 export async function POST(request: Request) {
   const contentLength = Number(request.headers.get("content-length") || 0);
   if (contentLength > 12_000) {
@@ -44,6 +48,11 @@ export async function POST(request: Request) {
   const enquiry = Object.fromEntries(
     Object.entries(limits).map(([field, maxLength]) => [field, cleanText(body[field], maxLength)]),
   );
+  const attributionSource = cleanMetadata(body.attributionSource, 200) || "Direct / unknown";
+  const pageUrl = cleanMetadata(body.pageUrl, 500) || "Not provided";
+  const referrerUrl = cleanMetadata(body.referrerUrl, 500) || "Not provided";
+  const utmMedium = cleanMetadata(body.utmMedium, 200);
+  const utmCampaign = cleanMetadata(body.utmCampaign, 200);
   if (!allowedFormTypes.has(formType)) {
     return NextResponse.json({ error: "This form is not supported." }, { status: 400 });
   }
@@ -131,6 +140,13 @@ export async function POST(request: Request) {
       `City: ${enquiry.city || "—"}`,
       `Course level: ${enquiry.level || "—"}`,
       `Message: ${enquiry.message || "—"}`,
+      "",
+      "Traffic source:",
+      `Source: ${attributionSource}`,
+      `Submitted page: ${pageUrl}`,
+      `Referrer: ${referrerUrl}`,
+      ...(utmMedium ? [`Campaign medium: ${utmMedium}`] : []),
+      ...(utmCampaign ? [`Campaign name: ${utmCampaign}`] : []),
     ].join("\n"),
   });
 
