@@ -71,7 +71,7 @@ export function HomeCampuses() {
               <span className={`${styles.label} ${key === "shimla" ? styles.labelLong : ""}`}>
                 <strong>{mapCampusLabel}<small>{mapStateLabel}</small></strong>
               </span>
-              <div id={popupId} className={styles.popup} aria-hidden={!selected}>
+              <div id={popupId} className={styles.popup} aria-hidden={!selected} inert={!selected}>
                 <button type="button" className={styles.popupClose} onClick={() => setSelectedCampus(null)} aria-label="Close campus details">×</button>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
                 <Image className={styles.popupImage} src={campus.image} alt={`${campusLabel} campus`} width={360} height={220} />
