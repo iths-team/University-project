@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@ITHScience",
     title: articles.teachersDay.title,
     description: "ITHS celebrated Teachers’ Day with a student-organised programme of performances, a quiz, games and faculty appreciation.",
     images: ["/images/notices/iths-teachers-day-2026-celebration.webp"],

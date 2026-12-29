@@ -165,7 +165,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       alternates: { canonical: url },
       openGraph: { type: "website", url, title, description, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }] },
-      twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+      twitter: { card: "summary_large_image", site: "@ITHScience", title, description, images: ["/opengraph-image"] },
     };
   }
   const page = lookup(href);
@@ -178,7 +178,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     openGraph: { type: "website", url, title, description, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }] },
-    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", site: "@ITHScience", title, description, images: ["/opengraph-image"] },
   };
 }
 

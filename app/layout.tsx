@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@ITHScience",
     title: "ITHS | Health Science Courses from B.Sc to PhD",
     description: "Explore health science courses, specialist departments, admissions and partner campuses at ITHS.",
     images: ["/opengraph-image"],

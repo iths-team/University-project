@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@ITHScience",
     title: articles.orientation.title,
     description: "ITHS welcomes its new batch with laboratory exposure and student engagement sessions.",
     images: ["/images/notices/New-Batch-at-ITHS-2026.webp"],

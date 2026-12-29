@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@ITHScience",
     title: "Privacy notice | ITHS",
     description: "Read how ITHS handles information submitted through its website and enquiry forms.",
     images: ["/opengraph-image"],
