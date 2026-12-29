@@ -35,7 +35,7 @@ export function HomeHeroSlider() {
   }, [active]);
 
   return <section className={`home-intro home-hero-carousel${active === 0 ? " is-admissions-slide" : " is-feature-slide has-feature-backdrop"}${active === 1 ? " is-courses-slide" : active === 2 ? " is-research-slide" : active === 3 ? " is-campus-slide" : ""}`} aria-label="ITHS homepage highlights">
-    <Image className={`home-hero-photo${active > 0 ? " home-feature-backdrop" : ""}`} src={slide.image} alt={active === 0 ? slide.alt : ""} fill priority={active === 0} sizes="100vw" />
+    <Image className={`home-hero-photo${active > 0 ? " home-feature-backdrop" : ""}`} src={slide.image} alt={slide.alt} fill priority={active === 0} sizes="100vw" />
     <div className="container home-intro-grid home-hero-active-slide">
       <div className={`home-intro-copy${active > 0 ? " home-feature-copy" : ""}`} key={active}>
         {active === 0 ? <>
