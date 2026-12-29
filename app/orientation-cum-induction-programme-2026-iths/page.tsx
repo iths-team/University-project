@@ -6,6 +6,19 @@ export const metadata: Metadata = {
   title: articles.orientation.title,
   alternates: { canonical: "https://ithsedu.in/orientation-cum-induction-programme-2026-iths" },
   description: "ITHS welcomes its new batch at Rayat Bahra University with the Orientation cum Induction Programme 2026, laboratory exposure and student engagement sessions.",
+  openGraph: {
+    type: "article",
+    url: "https://ithsedu.in/orientation-cum-induction-programme-2026-iths",
+    title: articles.orientation.title,
+    description: "ITHS welcomes its new batch with laboratory exposure and student engagement sessions.",
+    images: [{ url: "/images/notices/New-Batch-at-ITHS-2026.webp", alt: articles.orientation.title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: articles.orientation.title,
+    description: "ITHS welcomes its new batch with laboratory exposure and student engagement sessions.",
+    images: ["/images/notices/New-Batch-at-ITHS-2026.webp"],
+  },
 };
 
 export default function OrientationPage() {

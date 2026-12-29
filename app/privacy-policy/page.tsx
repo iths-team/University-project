@@ -1,11 +1,25 @@
+import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import styles from "./page.module.css";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy notice",
   description: "Read how ITHS handles information submitted through its website and enquiry forms.",
   alternates: { canonical: "https://ithsedu.in/privacy-policy" },
+  openGraph: {
+    type: "website",
+    url: "https://ithsedu.in/privacy-policy",
+    title: "Privacy notice | ITHS",
+    description: "Read how ITHS handles information submitted through its website and enquiry forms.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ITHS privacy notice" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy notice | ITHS",
+    description: "Read how ITHS handles information submitted through its website and enquiry forms.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function PrivacyPolicyPage() {

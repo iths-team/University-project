@@ -156,13 +156,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/apply/": "Apply online to ITHS for 2027-28. Choose your campus and course, send your details, and an admissions counsellor will contact you about the next steps.",
     "/iths-set/": "ITHS-SET is a free, optional online scholarship test: 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it. Apply by May 2027.",
   };
-  if (canonicalTitles[href]) return { title: { absolute: canonicalTitles[href] }, description: seoDescriptions[href] ?? pageDescriptions[href], alternates: { canonical: `https://ithsedu.in${href}` } };
+  if (canonicalTitles[href]) {
+    const title = canonicalTitles[href];
+    const description = seoDescriptions[href] ?? pageDescriptions[href];
+    const url = `https://ithsedu.in${href}`;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "website", url, title, description, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }] },
+      twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+    };
+  }
   const page = lookup(href);
-  return page ? {
-    title: page.title,
-    description: pageDescriptions[href] ?? `${page.title} at ${siteConfig.name}.`,
-    alternates: { canonical: `https://ithsedu.in${href}` },
-  } : {};
+  if (!page) return {};
+  const title = page.title;
+  const description = pageDescriptions[href] ?? `${page.title} at ${siteConfig.name}.`;
+  const url = `https://ithsedu.in${href}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", url, title, description, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+  };
 }
 
 function siblingLinks(href: string): SitePage[] {
