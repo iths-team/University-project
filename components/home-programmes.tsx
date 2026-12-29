@@ -82,7 +82,7 @@ export function HomeProgrammes() {
   const resultRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const tabsShellRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".site-header");
