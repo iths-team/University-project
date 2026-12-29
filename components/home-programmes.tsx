@@ -166,14 +166,14 @@ export function HomeProgrammes() {
         </div>
         <button className="home-department-tabs-arrow home-department-tabs-arrow-next" type="button" aria-label="Scroll departments right" aria-controls="department-tabs" onClick={() => scrollDepartmentTabs(1)}><SiteIcon name="arrowRight" /></button>
       </div>
-      <article ref={panelRef} className="home-department-panel" id="home-department-panel" role="tabpanel" aria-labelledby={`department-tab-${active.index}`} tabIndex={0}>
+      <div ref={panelRef} className="home-department-panel" id="home-department-panel" role="tabpanel" aria-labelledby={`department-tab-${active.index}`} tabIndex={0}>
         <div className="home-department-image" key={`image-${active.index}`}><Image unoptimized src={departmentImages[active.index]} alt={`${active.shortTitle} study and laboratory learning`} style={{ objectPosition: departmentImagePositions[active.index] ?? "center" }} fill sizes="(max-width: 760px) 90vw, 40vw" /><div className="department-image-caption"><span>Discover your discipline</span><p>Curiosity today.<br />Possibility tomorrow.</p></div></div>
         <div className="home-department-content" key={`copy-${active.index}`}><p className="eyebrow">Department spotlight</p><span className="department-spotlight-icon" aria-hidden="true"><DepartmentMark index={active.index} /></span><h3>{active.shortTitle}</h3><p>{descriptions[active.index]}</p>
           <div className="department-focus" aria-label="Areas of study">{departmentFocus[active.index].map(focus => <span key={focus}>{focus}</span>)}</div>
           <div className="home-button-row"><Link className="button button-red" href={active.href}>Explore department</Link><Link className="department-enquiry-link" href={`/enquire/?department=${encodeURIComponent(active.shortTitle)}`}>Talk to admissions</Link></div>
         </div>
         <div className="department-study-options"><div className="department-options-heading"><div><p className="eyebrow">Choose your pathway</p><h4>Make your next move.</h4></div><span>{active.matched.length} study option{active.matched.length === 1 ? "" : "s"}</span></div><ul>{active.matched.map(programme => <li key={programme}><Link href={getProgrammeHref(active.href, programme)}><span>{programmeLevel(programme)}</span><h5>{programme}</h5><span className="department-option-action">View programme <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg></span></Link></li>)}</ul></div>
-      </article>
+      </div>
       <p className="home-department-level-note">Not every level runs at every campus. Each department page shows which levels run where.</p>
       <div className="home-course-paths"><strong>Where are you<br />starting from?</strong><Link href="/admissions/courses-after-12th/">After Class 12</Link><Link href="/admissions/courses-after-graduation/">After graduation</Link><Link href="/admissions/courses-after-post-graduation/">After post-graduation</Link></div>
       <div className="home-level-pathways" aria-label="Browse courses by study level">
