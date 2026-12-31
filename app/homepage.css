@@ -833,6 +833,8 @@
 
 .home-enquiry-card .home-consent-options,
 .home-enquiry-card .home-guardian-fields { display: grid; gap: 9px; }
+.home-enquiry-card .home-consent-options { gap: 6px; }
+.home-enquiry-card .home-consent-options > p { margin: 1px 0 0; font-size: 13px; line-height: 1.4; }
 .home-enquiry-card .home-guardian-fields label { display: grid; gap: 5px; color: #232741; font-size: 12px; font-weight: 600; }
 .home-enquiry-card .home-guardian-fields > p { margin: 0 0 2px; color: #647089; font-size: 11.5px; line-height: 1.55; }
 .home-enquiry-card .home-consent-options legend,
