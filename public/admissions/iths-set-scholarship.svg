@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1250" viewBox="0 0 900 1250" role="img" aria-labelledby="title description">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
   <title id="title">ITHS-SET scholarship test</title>
-  <desc id="description">Scholarships up to ₹1 Lakh. Fee ₹99. Apply by May 2027.</desc>
+  <desc id="description">Scholarships up to &#8377;1 Lakh. Fee &#8377;99. Apply by May 2027.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#082b4a"/><stop offset="1" stop-color="#0876a8"/></linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#ffc247"/></linearGradient>
   </defs>
-  <rect width="900" height="1250" rx="40" fill="url(#bg)"/>
-  <circle cx="790" cy="135" r="220" fill="#27b6df" opacity=".16"/>
-  <circle cx="95" cy="1160" r="250" fill="#27b6df" opacity=".12"/>
-  <text x="64" y="120" fill="#80e4ff" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="5">ITHS-SET</text>
-  <text x="64" y="300" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="700">Scholarships</text>
-  <text x="64" y="370" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="700">up to</text>
-  <text x="58" y="570" fill="url(#gold)" font-family="Arial,sans-serif" font-size="148" font-weight="800">₹1 Lakh</text>
-  <text x="64" y="700" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700">Fee ₹99</text>
-  <text x="64" y="780" fill="#d5f4ff" font-family="Arial,sans-serif" font-size="34">Online test · 50 questions · 30 min</text>
-  <text x="64" y="850" fill="#d5f4ff" font-family="Arial,sans-serif" font-size="34">Apply by May 2027</text>
+  <rect width="1200" height="700" rx="40" fill="url(#bg)"/>
+  <circle cx="1080" cy="80" r="220" fill="#27b6df" opacity=".16"/>
+  <circle cx="110" cy="700" r="250" fill="#27b6df" opacity=".12"/>
+  <text x="64" y="100" fill="#80e4ff" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="5">ITHS-SET</text>
+  <text x="64" y="215" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="700">Scholarships up to</text>
+  <text x="58" y="390" fill="url(#gold)" font-family="Arial,sans-serif" font-size="148" font-weight="800">&#8377;1 Lakh</text>
+  <text x="64" y="495" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700">Fee &#8377;99</text>
+  <text x="64" y="570" fill="#d5f4ff" font-family="Arial,sans-serif" font-size="34">Online test &#183; 50 questions &#183; 30 min</text>
+  <text x="64" y="640" fill="#d5f4ff" font-family="Arial,sans-serif" font-size="34">Apply by May 2027</text>
 </svg>
