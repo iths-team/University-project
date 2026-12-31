@@ -38,7 +38,6 @@ import { personByHref } from "@/lib/team-data";
 import { ResearchOverview, ResearchRecordPage } from "@/components/research-page";
 import { isResearchPageAvailable } from "@/lib/research";
 import { navigationPublication } from "@/lib/site-map";
-import { NewPartnerCampusPage } from "@/components/new-partner-campus-page";
 
 type Props = { params: Promise<{ slug: string[] }> };
 const normalizedPath = (slug: string[]) => `/${slug.join("/")}/`;
@@ -326,7 +325,7 @@ export default async function ContentPage({ params }: Props) {
       {!isCancerBiologyPage && !isCourseLandingPage && programmes ? <><p className="eyebrow">Academic department</p><h2>Programmes in {page.title.replace("Department of ", "")}</h2><p>Explore the study options listed for this department. Programme details, eligibility, campus availability, and current admission status can be confirmed with the ITHS admissions team.</p><div className="programme-chip-list">{programmes.map(programme => <span key={programme}>{programme}</span>)}</div><Link className="button button-primary" href="/enquire/">Enquire about this department <span><SiteIcon name="arrowUpRight" /></span></Link></> : null}
 
       {href.startsWith("/programmes/") ? <><p className="eyebrow">Study pathways</p><h2>{href === "/programmes/" ? "Find a programme pathway." : page.title}</h2><p>Explore the programme levels listed for ITHS departments. Detailed curricula, eligibility, duration, fees, and campus availability will be published when confirmed for the 2027-28 admission cycle.</p><ProgrammeDirectory href={href} /></> : null}
-      {href === "/campuses/vaishali/" ? <NewPartnerCampusPage campus="vaishali" /> : href === "/campuses/hazaribagh/" ? <NewPartnerCampusPage campus="hazaribagh" /> : isCampusPage && campus ? <CampusDetailFinalPage campusKey={href === "/campuses/mohali/" ? "mohali" : href === "/campuses/hoshiarpur/" ? "hoshiarpur" : href === "/campuses/shimla-hills/" ? "shimla-hills" : "bhopal"} /> : null}
+      {isCampusPage && campus ? <CampusDetailFinalPage campusKey={href === "/campuses/mohali/" ? "mohali" : href === "/campuses/hoshiarpur/" ? "hoshiarpur" : href === "/campuses/shimla-hills/" ? "shimla-hills" : href === "/campuses/vaishali/" ? "vaishali" : href === "/campuses/hazaribagh/" ? "hazaribagh" : "bhopal"} /> : null}
       {isCancerBiologyPage ? <CancerBiologyPage /> : null}{isMolecularMedicinePage ? <MolecularMedicinePage /> : null}{isClinicalEmbryologyPage ? <ClinicalEmbryologyPage /> : null}{isNutrigeneticsPage ? <NutrigeneticsPage /> : null}{isStemCellPage ? <StemCellPage /> : null}{isNeurosciencePage ? <NeurosciencePage /> : null}{isBtechPage ? <BtechTissueEngineeringPage /> : null}
       {href === "/about/leadership/" ? <><LeadershipProfiles variant="showcase" /><MentorsSection /></> : null}
       {href === "/partnerships/" || href === "/partnerships/university-partners/" ? <UniversityPartnersSection /> : null}
