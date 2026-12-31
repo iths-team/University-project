@@ -231,7 +231,7 @@ function MegaMenuContent({ group, close }: { group: NavigationGroup; close: () =
         )}
       </div>
     </div>
-    {!!cards.length && <div className={`header-mega-cards${cards.length === 1 ? " header-mega-cards-single" : ""}`}>{cards.map((item, index) => {
+    {!!cards.length && <div className="header-mega-cards">{cards.map((item, index) => {
       const megaCardImagesByMenu: Record<string, string[]> = {
         About: ["/home/founder.png", "/home/director.webp", "/images/about-iths-biomedical.webp"],
         Courses: ["/iths-learning-01.webp", "/clinical-embryology.webp", "/stem-cell.webp"],
