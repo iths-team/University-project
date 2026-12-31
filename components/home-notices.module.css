@@ -217,3 +217,9 @@
   .copy { display: none; }
   .highlight, .newYear, .newYear::before, .newYear::after { animation: none; }
 }
+
+.newYear::before,
+.newYear::after {
+  display: none;
+  content: none;
+}

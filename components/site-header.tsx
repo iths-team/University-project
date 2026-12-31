@@ -299,7 +299,7 @@ export function SiteHeader() {
     cancelMenuClose();
     menuCloseTimer.current = setTimeout(() => {
       if (menuInteraction.current === "hover") setOpenMenu(current => current === label ? null : current);
-    }, 180);
+    }, 350);
   }
   function toggleMenu(label: string) {
     cancelMenuClose();

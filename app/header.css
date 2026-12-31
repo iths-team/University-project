@@ -119,8 +119,8 @@
 .site-header .brand-inner > .brand:hover { opacity: 1; }
 /* Scroll zoom on the brand stays small so the logo and name stay inside the header row. */
 .site-header.is-scrolled .brand-inner > .brand { transform: scale(1.045); }
-.site-header .nav-inner { min-height: 98px; justify-content: center; gap: 16px; }
-.site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link, .site-header .home-link { min-height: 98px; gap: 7px; padding-inline: 8px; color: var(--header-muted); font-size: 16px; font-weight: 700; }
+.site-header .nav-inner { min-height: 98px; justify-content: center; gap: 10px; }
+.site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link, .site-header .home-link { min-height: 98px; gap: 7px; padding-inline: 6px; color: var(--header-muted); font-size: 16px; font-weight: 700; }
 .site-header .nav-trigger.is-active, .site-header .nav-trigger:hover, .site-header .menu-open > .nav-trigger { color: var(--header-navy); }
 .site-header .nav-trigger::after, .site-header .direct-nav-link::after { bottom: 20px; height: 2px; background: var(--header-accent); }
 .site-header .home-link { display: inline-flex; align-items: center; justify-content: center; padding-inline: 8px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--header-navy, #10063f); cursor: pointer; text-decoration: none; transition: color .18s ease; }
@@ -143,7 +143,8 @@
 .site-header :focus-visible { outline-color: #dc2626; }
 @keyframes header-menu-in { from { opacity: 0; translate: 0 9px; } to { opacity: 1; translate: 0 0; } }
 @media (min-width: 1081px) and (max-width: 1599px) {
-  .site-header .nav-inner { gap: 12px; }
+  .site-header .nav-menu-bridge { height: 28px; }
+  .site-header .nav-inner { gap: 10px; }
   .header-contact-chips { gap: 12px; }
   .header-contact-chip { gap: 7px; padding: 8px 10px; }
   .header-contact-chip > span { font-size: 14px; }
@@ -252,7 +253,7 @@
     background: #fff; box-shadow: 0 24px 65px #06021b30;
     transform: translateX(-50%); overflow: hidden; overscroll-behavior: contain;
   }
-  .site-header .nav-menu-bridge { top: 100%; left: 50%; width: min(1500px, 78.125vw); height: 18px; transform: translateX(-50%); }
+  .site-header .nav-menu-bridge { top: 100%; left: 50%; width: min(1500px, 78.125vw); height: 28px; transform: translateX(-50%); }
   .site-header .menu-open > .nav-trigger { color: var(--header-navy); }
 .site-header .menu-open > .nav-trigger:hover { color: var(--header-accent); }
   .site-header .menu-open > .nav-trigger::before { display: none; content: none; }
@@ -374,8 +375,8 @@
 .header-utility-actions .header-contact-link svg { display: block; width: 22px; height: 22px; stroke-width: 2; color: inherit; }
 .header-utility-actions .header-scholarship-link svg { display: block; width: 20px; height: 20px; stroke-width: 2.2; }
 .site-header .brand-row { grid-template-columns: 245px minmax(0, 1fr) auto; gap: 20px; padding-inline: 0; }
-.site-header .nav-inner { gap: 16px; }
-.site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link { padding-inline: 10px; font-size: 15.5px; }
+.site-header .nav-inner { gap: 10px; }
+.site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link { padding-inline: 6px; font-size: 15.5px; }
 .site-header .header-actions { gap: 10px; align-items: center; }
 .site-header .header-actions .header-enquire, .site-header .header-actions .header-apply { display: inline-flex; min-width: 100px; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 2px solid #cf1420; border-radius: 8px; font-size: 14px; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
 .site-header .header-actions .header-enquire { background: transparent; color: #cf1420; }
@@ -386,8 +387,8 @@
 .mobile-drawer-search { display: none; }
 @media (min-width: 1081px) and (max-width: 1399px) {
   .site-header .brand-row { grid-template-columns: 220px minmax(0, 1fr) auto; gap: 14px; }
-  .site-header .nav-inner { gap: 8px; }
-  .site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link { gap: 6px; padding-inline: 8px; font-size: 14.5px; }
+  .site-header .nav-inner { gap: 6px; }
+  .site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link { gap: 6px; padding-inline: 6px; font-size: 14.5px; }
   .site-header .header-actions .header-enquire, .site-header .header-actions .header-apply { min-width: 82px; padding-inline: 13px; font-size: 12px; }
   .site-header .utility-inner { gap: 14px; }
   .header-search-inline-form { width: 175px; }

@@ -692,7 +692,7 @@ h2 em {
     left: 0;
     display: block;
     width: min(700px, calc(100vw - 48px));
-    height: 23px;
+    height: 32px;
   }
 
   .nav-dropdown:hover>.nav-trigger,
