@@ -2145,7 +2145,7 @@ body:has([data-notice-dock]) {
   position: relative;
   min-width: 0;
   width: 100%;
-  aspect-ratio: 12 / 7;
+  aspect-ratio: 3 / 2;
 }
 
 .home-scholarship-photo {
