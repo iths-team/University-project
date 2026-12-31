@@ -114,13 +114,13 @@
 .header-search-results a { display: flex; min-height: 40px; box-sizing: border-box; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 7px; background: transparent; color: #122542 !important; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; }
 .header-search-results a > span { display: inline-flex; flex: 0 0 auto; color: #dc2626; }
 .header-search-results a:hover, .header-search-results a:focus-visible { background: #fff0f1 !important; color: #bd102b !important; outline: none; }
-.site-header .brand-row { width: calc(100% - 40px); max-width: none; min-height: 98px; grid-template-columns: 275px minmax(0, 1fr) auto; gap: 30px; background: transparent; }
+.site-header .brand-row { width: calc(100% - 40px); max-width: none; min-height: 84px; grid-template-columns: 275px minmax(0, 1fr) auto; gap: 30px; background: transparent; }
 .site-header .brand-inner > .brand { transform-origin: left center; transition: transform .25s ease; }
 .site-header .brand-inner > .brand:hover { opacity: 1; }
 /* Scroll zoom on the brand stays small so the logo and name stay inside the header row. */
 .site-header.is-scrolled .brand-inner > .brand { transform: scale(1.045); }
-.site-header .nav-inner { min-height: 98px; justify-content: center; gap: 10px; }
-.site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link, .site-header .home-link { min-height: 98px; gap: 7px; padding-inline: 6px; color: var(--header-muted); font-size: 16px; font-weight: 700; }
+.site-header .nav-inner { min-height: 84px; justify-content: center; gap: 10px; }
+.site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link, .site-header .home-link { min-height: 84px; gap: 7px; padding-inline: 6px; color: var(--header-muted); font-size: 16px; font-weight: 700; }
 .site-header .nav-trigger.is-active, .site-header .nav-trigger:hover, .site-header .menu-open > .nav-trigger { color: var(--header-navy); }
 .site-header .nav-trigger::after, .site-header .direct-nav-link::after { bottom: 20px; height: 2px; background: var(--header-accent); }
 .site-header .home-link { display: inline-flex; align-items: center; justify-content: center; padding-inline: 8px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--header-navy, #10063f); cursor: pointer; text-decoration: none; transition: color .18s ease; }
@@ -380,7 +380,7 @@
 .header-utility-actions .header-contact-link:hover, .header-contact-link:hover { background: transparent !important; color: #cf1420; transform: translateY(-2px) scale(1.12); }
 .header-utility-actions .header-contact-link svg { display: block; width: 22px; height: 22px; stroke-width: 2; color: inherit; }
 .header-utility-actions .header-scholarship-link svg { display: block; width: 20px; height: 20px; stroke-width: 2.2; }
-.site-header .brand-row { grid-template-columns: 245px minmax(0, 1fr) auto; gap: 20px; padding-inline: 0; }
+.site-header .brand-row { min-height: 84px; grid-template-columns: 245px minmax(0, 1fr) auto; gap: 20px; padding-inline: 0; }
 .site-header .nav-inner { gap: 10px; }
 .site-header .nav-dropdown > .nav-trigger, .site-header .direct-nav-link { padding-inline: 6px; font-size: 15.5px; }
 .site-header .header-actions { gap: 10px; align-items: center; }
