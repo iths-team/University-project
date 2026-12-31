@@ -9,8 +9,8 @@ const partners: { name: string; location: string; href: string; image?: string; 
   { name: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/home/partner-rbpu.png", campusImage: "/images/campuses/hoshiarpur.jpg", href: "/campuses/hoshiarpur/" },
   { name: "Bahra University", location: "Waknaghat, Solan district, Himachal Pradesh", image: "/home/partner-bahra.png", campusImage: "/images/campuses/shimla-hills.jpg", href: "/campuses/shimla-hills/" },
   { name: "Scope Global Skills University", location: "Bhopal, Madhya Pradesh", image: "/home/partner-scope-clean.png", campusImage: "/images/campuses/bhopal.jpg", href: "/campuses/bhopal/" },
-  { name: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/partner-cvru.jpg", href: "/partnerships/university-partners/" },
-  { name: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/partner-aisect.jpg", href: "/partnerships/university-partners/" },
+  { name: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/partner-cvru.jpg", campusImage: "/home/campus-cvru.jpg", href: "/partnerships/university-partners/" },
+  { name: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/partner-aisect.jpg", campusImage: "/home/campus-aisect.webp", href: "/partnerships/university-partners/" },
 ];
 
 export function PartnerUniversitiesSection() {
