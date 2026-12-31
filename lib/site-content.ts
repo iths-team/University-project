@@ -22,10 +22,10 @@ export const leadership = [
     image: "/home/founder.png",
     href: "/about/founder-message/",
     profileHref: "/about/leadership/ms-jyoti-garhewal/",
-    messageLabel: "Read her message",
-    qualification: "M.Sc. (GGU), Ph.D. (DHSGU)",
+    messageLabel: "",
+    qualification: "",
     credentials: ["M.Sc. (GGU), Ph.D. (DHSGU)"],
-    stats: [{ label: "Experience", value: "6+ years" }, { label: "Research publication", value: "6 +" }, { label: "Patent", value: "11 +" }],
+    stats: [],
     description: "Brings a focus on genetics, nutrition and personalized health to the ITHS community.",
   },
   {
@@ -35,21 +35,21 @@ export const leadership = [
     image: "/home/director.webp",
     href: "/about/director-message/",
     profileHref: "/about/leadership/prof-pulakes-purkait/",
-    messageLabel: "Read his message",
-    qualification: "M.Sc. (VU), Ph.D. (AU), Postdoc (PU), JRF & SRF (An.S.I.), PDF (UGC)",
+    messageLabel: "",
+    qualification: "",
     credentials: ["M.Sc. (VU), Ph.D. (AU), Postdoc (PU)", "JRF & SRF (An.S.I., Govt. of India), PDF (UGC)", "Best Innovator Award, NBHC 2024, IIT Delhi"],
-    stats: [{ label: "Experience", value: "15+ years" }, { label: "Research publication", value: "30 +" }, { label: "Patent", value: "15 +" }],
-    description: "Reproductive geneticist and translational research scholar. He leads teaching, laboratory practice and research at ITHS.",
+    stats: [],
+    description: "Connects specialist health science education with practical laboratory learning.",
   },
 ];
 
 export const campuses: { title: string; href: string; partner: string; location: string; image: string; logo: string; status?: string }[] = [
+  { title: "Mohali", href: "/campuses/mohali/", partner: "Rayat Bahra University", location: "Mohali, Punjab", image: "/images/campuses/chandigarh-mohali.jpg", logo: "/home/partner-rbu.png" },
+  { title: "Hoshiarpur", href: "/campuses/hoshiarpur/", partner: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/images/campuses/hoshiarpur.jpg", logo: "/home/partner-rbpu.png" },
+  { title: "Shimla Hills (Waknaghat)", href: "/campuses/shimla-hills/", partner: "Bahra University", location: "Waknaghat, Himachal Pradesh", image: "/images/campuses/shimla-hills.jpg", logo: "/home/partner-bahra.png" },
   { title: "Bhopal", href: "/campuses/bhopal/", partner: "Scope Global Skills University", location: "Bhopal, Madhya Pradesh", image: "/images/campuses/bhopal.jpg", logo: "/home/partner-scope-clean.png" },
   { title: "Vaishali", href: "/campuses/vaishali/", partner: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/campus-cvru.jpg", logo: "/home/partner-cvru.jpg" },
   { title: "Hazaribagh", href: "/campuses/hazaribagh/", partner: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/campus-aisect.webp", logo: "/home/partner-aisect.jpg" },
-  { title: "Shimla Hills (Waknaghat)", href: "/campuses/shimla-hills/", partner: "Bahra University", location: "Waknaghat, Himachal Pradesh", image: "/images/campuses/shimla-hills.jpg", logo: "/home/partner-bahra.png" },
-  { title: "Hoshiarpur", href: "/campuses/hoshiarpur/", partner: "Rayat Bahra Professional University", location: "Hoshiarpur, Punjab", image: "/images/campuses/hoshiarpur.jpg", logo: "/home/partner-rbpu.png" },
-  { title: "Mohali", href: "/campuses/mohali/", partner: "Rayat Bahra University", location: "Mohali, Punjab", image: "/images/campuses/chandigarh-mohali.jpg", logo: "/home/partner-rbu.png" },
 ];
 
 export const universityPartners = [

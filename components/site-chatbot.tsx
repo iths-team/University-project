@@ -5,117 +5,32 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { getActiveHelpline, siteConfig } from "@/lib/site-config";
+import { getActiveHelpline } from "@/lib/site-config";
+import type { ChatbotContent } from "@/lib/chatbot-content-default";
 import styles from "./site-chatbot.module.css";
 
 interface ChatMessage {
   id: string;
   sender: "bot" | "user";
   text: string;
-  actions?: { label: string; href?: string; onClickAction?: string; isWhatsapp?: boolean; isPhone?: boolean }[];
+  actions?: { label: string; href: string }[];
   showQuickChips?: boolean;
 }
 
-const INITIAL_MESSAGE: ChatMessage = {
-  id: "welcome",
-  sender: "bot",
-  text: `Hello! Welcome to **Institute of Translational Health Science (ITHS)**.\n\nI am your admissions assistant. You can call or WhatsApp our admissions counselor directly, or choose a topic below to get instant information:`,
-  actions: [
-    { label: "Call Counselor", href: `tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`, isPhone: true },
-    { label: "Chat on WhatsApp", href: `https://wa.me/917696614978?text=Hello%20ITHS%2C%20I%20would%20like%20to%20enquire%20about%20admissions`, isWhatsapp: true },
-  ],
-  showQuickChips: true,
-};
-
-const QUICK_TOPICS: { id: string; label: string; icon: SiteIconName }[] = [
-  { id: "admissions", label: "Admissions 2027-28", icon: "graduation" },
-  { id: "courses", label: "Health Science Programmes", icon: "book" },
-  { id: "scholarships", label: "Scholarships & ITHS-SET", icon: "trophy" },
-  { id: "campuses", label: "Campuses & Hostels", icon: "university" },
-  { id: "contact", label: "Call & WhatsApp Details", icon: "phone" },
-];
-
-function getBotReply(userInput: string): Omit<ChatMessage, "id" | "sender"> {
+function getBotReply(userInput: string, content: ChatbotContent): Omit<ChatMessage, "id" | "sender"> {
   const query = userInput.toLowerCase();
-
-  if (query.includes("call") || query.includes("phone") || query.includes("contact") || query.includes("number") || query.includes("whatsapp") || query.includes("wtsp") || query.includes("helpline")) {
-    return {
-      text: `You can reach our Admissions Team immediately:\n\n• **Helpline:** ${siteConfig.admissionsPhone}\n• **WhatsApp:** +91 76966 14978\n• **Email:** ${siteConfig.admissionsEmail}\n\nOur counselors are available Monday to Saturday to guide you with programme selection and admissions.`,
-      actions: [
-        { label: "Call Now", href: `tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`, isPhone: true },
-        { label: "Open WhatsApp", href: `https://wa.me/917696614978?text=Hello%20ITHS%2C%20I%20would%20like%20to%20enquire%20about%20admissions`, isWhatsapp: true },
-        { label: "Enquire Online", href: "/enquire/" },
-      ],
-      showQuickChips: true,
-    };
-  }
-
-  if (query.includes("course") || query.includes("programme") || query.includes("program") || query.includes("btech") || query.includes("msc") || query.includes("phd") || query.includes("embryology") || query.includes("cancer") || query.includes("tissue") || query.includes("stem cell")) {
-    return {
-      text: `ITHS offers specialised undergraduate, postgraduate, and doctoral degrees in translational health sciences, including:\n\n• **B.Tech & M.Tech** in Tissue Engineering & Biotechnology\n• **M.Sc** in Clinical Embryology & Assisted Reproductive Technology\n• **M.Sc** in Cancer Biology & Molecular Oncology\n• **M.Sc** in Molecular Medicine & Neuroscience\n• **Ph.D.** Doctoral research programmes with advanced laboratory access.`,
-      actions: [
-        { label: "Explore All Programmes", href: "/programmes/" },
-        { label: "Course Directory", href: "/academics/" },
-        { label: "Apply Online", href: "/apply/" },
-      ],
-      showQuickChips: true,
-    };
-  }
-
-  if (query.includes("scholarship") || query.includes("set") || query.includes("fee") || query.includes("discount") || query.includes("exam")) {
-    return {
-      text: `ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to \u20B91 Lakh, based on your score. Admission does not depend on ITHS-SET. The last date to apply is May 2027.`,
-      actions: [
-        { label: "About ITHS-SET", href: "/iths-set/#register" },
-        { label: "Scholarship Details", href: "/admissions/scholarships-iths-set/" },
-        { label: "Fee Enquiry", href: "/enquire/?topic=fees" },
-      ],
-      showQuickChips: true,
-    };
-  }
-
-  if (query.includes("campus") || query.includes("hostel") || query.includes("bhopal") || query.includes("hoshiarpur") || query.includes("mohali") || query.includes("shimla") || query.includes("location") || query.includes("where")) {
-    return {
-      text: `ITHS has state-of-the-art academic & research campuses equipped with modern research labs, student wellness studios, libraries, and safe residential hostel facilities at:\n\n• **Bhopal Campus** (Scope Global Skills University)\n• **Shimla Hills Campus** (Bahra University, Waknaghat)\n• **Hoshiarpur Campus** (Rayat Bahra Professional University)\n• **Mohali Campus** (Rayat Bahra University)`,
-      actions: [
-        { label: "View Campuses", href: "/campuses/" },
-        { label: "Campus Life", href: "/campus-life/" },
-        { label: "Book Campus Tour", href: "/contact/" },
-      ],
-      showQuickChips: true,
-    };
-  }
-
-  if (query.includes("admission") || query.includes("apply") || query.includes("date") || query.includes("eligibility") || query.includes("how to apply")) {
-    return {
-      text: `Admissions for Academic Session **${siteConfig.admissionsCycle}** are currently OPEN!\n\n**Simple 3-step admission process:**\n1. Select your preferred health science programme.\n2. Complete online application or register for ITHS-SET.\n3. Verify documents and confirm your seat with our admissions office.`,
-      actions: [
-        { label: "Apply Online Now", href: "/apply/" },
-        { label: "Check Eligibility", href: "/admissions/eligibility/" },
-        { label: "How to Apply Guide", href: "/admissions/how-to-apply/" },
-      ],
-      showQuickChips: true,
-    };
-  }
-
-  return {
-    text: `Thank you for your message! Our admissions counselors can give you precise details regarding admissions, fee structure, syllabus, and seat availability.\n\nWould you like to connect with a counselor right now?`,
-    actions: [
-      { label: "Call Admissions", href: `tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`, isPhone: true },
-      { label: "Chat on WhatsApp", href: `https://wa.me/917696614978?text=Hello%20ITHS%2C%20I%20have%20a%20question%20regarding%20${encodeURIComponent(userInput)}`, isWhatsapp: true },
-      { label: "Submit Enquiry Form", href: "/enquire/" },
-    ],
-    showQuickChips: true,
-  };
+  const topic = content.topics.find(item => item.keywords.some(keyword => keyword && query.includes(keyword.toLowerCase())));
+  if (topic) return { text: topic.response, actions: topic.actions, showQuickChips: true };
+  return { text: content.fallbackText, actions: content.fallbackActions, showQuickChips: true };
 }
 
-export function SiteChatbot() {
+export function SiteChatbot({ content }: { content: ChatbotContent }) {
   const pathname = usePathname();
   const helpline = getActiveHelpline(pathname);
   const telPhone = helpline.phone.replaceAll(" ", "");
   const waPhone = helpline.phone.replace(/\D/g, "");
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const [messages, setMessages] = useState<ChatMessage[]>([{ id: "welcome", sender: "bot", text: content.welcomeText, actions: content.welcomeActions, showQuickChips: true }]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -160,7 +75,7 @@ export function SiteChatbot() {
 
     // Simulate smart bot typing delay
     setTimeout(() => {
-      const reply = getBotReply(text);
+      const reply = getBotReply(text, content);
       const botMsg: ChatMessage = {
         id: `bot-${Date.now()}`,
         sender: "bot",
@@ -171,12 +86,12 @@ export function SiteChatbot() {
     }, 450);
   };
 
-  const handleTopicClick = (topicId: string, label: string) => {
+  const handleTopicClick = (label: string) => {
     handleSend(label);
   };
 
   const handleRestart = () => {
-    setMessages([INITIAL_MESSAGE]);
+    setMessages([{ id: "welcome", sender: "bot", text: content.welcomeText, actions: content.welcomeActions, showQuickChips: true }]);
   };
 
   const renderInline = (text: string) => text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
@@ -244,8 +159,8 @@ export function SiteChatbot() {
                 <span className={styles.statusDot} />
               </div>
               <div className={styles.headerText}>
-                <span className={styles.headerTitle}>ITHS Admissions</span>
-                <span className={styles.headerSubtitle}>Online • Instant Assistance</span>
+                <span className={styles.headerTitle}>{content.title}</span>
+                <span className={styles.headerSubtitle}>{content.subtitle}</span>
               </div>
             </div>
             <div className={styles.headerActions}>
@@ -327,13 +242,15 @@ export function SiteChatbot() {
                   {msg.actions && msg.actions.length > 0 && (
                     <div className={styles.msgActionGroup}>
                       {msg.actions.map(action => {
-                        const className = action.isWhatsapp
+                        const isPhone = action.href.startsWith("tel:");
+                        const isWhatsapp = action.href.includes("wa.me/");
+                        const className = isWhatsapp
                           ? `${styles.msgActionBtn} ${styles.msgActionBtnWhatsapp}`
-                          : action.isPhone
+                          : isPhone
                           ? `${styles.msgActionBtn} ${styles.msgActionBtnPrimary}`
                           : `${styles.msgActionBtn} ${styles.msgActionBtnSecondary}`;
 
-                        if (action.href?.startsWith("tel:") || action.href?.startsWith("https:")) {
+                        if (action.href.startsWith("tel:") || action.href.startsWith("https:")) {
                           return (
                             <a
                               key={action.label}
@@ -342,7 +259,7 @@ export function SiteChatbot() {
                               rel={action.href.startsWith("https:") ? "noreferrer" : undefined}
                               className={className}
                             >
-                              <SiteIcon name={action.isPhone ? "phone" : action.isWhatsapp ? "chat" : "external"} />{action.label}
+                              <SiteIcon name={isPhone ? "phone" : isWhatsapp ? "chat" : "external"} />{action.label}
                             </a>
                           );
                         }
@@ -350,7 +267,7 @@ export function SiteChatbot() {
                         return (
                           <Link
                             key={action.label}
-                            href={action.href ?? "#"}
+                            href={action.href}
                             className={className}
                             onClick={() => setIsOpen(false)}
                           >
@@ -366,14 +283,14 @@ export function SiteChatbot() {
                     <div className={styles.quickChipsContainer}>
                       <span className={styles.chipsLabel}>Quick Questions:</span>
                       <div className={styles.quickChips}>
-                        {QUICK_TOPICS.map(topic => (
+                        {content.topics.map(topic => (
                           <button
                             key={topic.id}
                             type="button"
                             className={styles.chipBtn}
-                            onClick={() => handleTopicClick(topic.id, topic.label)}
+                            onClick={() => handleTopicClick(topic.label)}
                           >
-                            <SiteIcon name={topic.icon} />{topic.label}
+                            <SiteIcon name={topic.icon as SiteIconName} />{topic.label}
                           </button>
                         ))}
                       </div>
@@ -418,7 +335,7 @@ export function SiteChatbot() {
               ref={inputRef}
               type="text"
               className={styles.chatInput}
-              placeholder="Ask about admissions, courses, fees..."
+              placeholder={content.inputPlaceholder}
               value={input}
               onChange={e => setInput(e.target.value)}
               aria-label="Type your message"

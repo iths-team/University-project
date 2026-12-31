@@ -47,12 +47,12 @@ const aboutQuestions = [
   {
     question: "What is ITHS?",
     answer:
-      "The Institute of Translational Health Science (ITHS) is an institute that teaches courses from B.Sc to PhD, in six departments, in collaboration with partner universities. It has six departments and four campuses, and has taught since 2023. The partner university at each campus awards the degree or diploma.",
+      "The Institute of Translational Health Science (ITHS) is an institute that teaches courses from B.Sc to PhD, in six departments, in collaboration with partner universities. It has six departments and six campuses, and has taught since 2023. The partner university at each campus awards the degree or diploma.",
   },
   {
     question: "When did ITHS start?",
     answer:
-      "ITHS has taught since 2023. It now works with six partner universities and teaches at four campuses in Punjab, Himachal Pradesh and Madhya Pradesh.",
+      "ITHS has taught since 2023. It now works with six partner universities and teaches at six campuses in Punjab, Himachal Pradesh, Madhya Pradesh, Bihar and Jharkhand.",
   },
   {
     question: "Who leads ITHS?",
@@ -104,7 +104,7 @@ export function AboutPage() {
       <div className={styles.container}>
         <div className={styles.whyCopy}>
           <h2 id="about-why-title">What ITHS is</h2>
-          <p>ITHS has six departments: Clinical Embryology &amp; ART, Cancer Biology, Stem Cell &amp; Regenerative Medicine, Nutrigenetics &amp; Personalized Nutrition, Molecular Medicine and Neuroscience. It teaches at four campuses: Mohali and Hoshiarpur in Punjab, Shimla Hills (Waknaghat) in Himachal Pradesh, and Bhopal in Madhya Pradesh.</p>
+          <p>ITHS has six departments: Clinical Embryology &amp; ART, Cancer Biology, Stem Cell &amp; Regenerative Medicine, Nutrigenetics &amp; Personalized Nutrition, Molecular Medicine and Neuroscience. It teaches at six campuses: Mohali and Hoshiarpur in Punjab, Shimla Hills (Waknaghat) in Himachal Pradesh, Bhopal in Madhya Pradesh, Vaishali in Bihar and Hazaribagh in Jharkhand.</p>
           <p>&ldquo;Translational&rdquo; describes the aim of the subjects taught here: taking what is learned in a laboratory and applying it to human health.</p>
           <Link className={styles.inlineLink} href="/departments/">Explore our departments <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
         </div>
@@ -149,7 +149,7 @@ export function AboutPage() {
                 {person.badge}
               </span>
               {person.description && <p className={styles.leaderSummary}>{person.description}</p>}
-              <Link className={styles.leaderMessageLink} href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+              {person.messageLabel && <Link className={styles.leaderMessageLink} href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}
             </div>
             <div className={styles.portrait}>
               <Image src={person.image} alt={`${person.name}, ${person.badge}`} fill sizes="(max-width: 760px) 90vw, 450px" />

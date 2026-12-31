@@ -11,11 +11,11 @@ export function CampusLifePage() {
       <div className={styles.campusIntro}><div className={styles.campusIntroCopy}><p className={styles.eyebrow}>Campus life</p><h2 id="campus-intro-title">Learn together</h2></div></div>
       <div className={styles.campusPillars} aria-label="Campus life highlights">
         <article><span>01 / LEARN</span><h3>Learn</h3><p>Laboratory learning alongside classroom study.</p></article>
-        <article><span>02 / LIVE</span><h3>Live</h3><p>Separate hostels for boys and girls at Mohali, Hoshiarpur and Shimla Hills, with mess, security and Wi-Fi. Bhopal has a partner hostel outside the campus.</p></article>
+        <article><span>02 / LIVE</span><h3>Live</h3><p>Separate hostels for boys and girls at Mohali, Hoshiarpur and Shimla Hills, with mess, security and Wi-Fi. Bhopal has a partner hostel outside the campus. For Vaishali and Hazaribagh, ask an admissions counsellor.</p></article>
         <article><span>03 / PLAY</span><h3>Play</h3><p>Indoor and outdoor sports at Mohali and Hoshiarpur, and a cafeteria at Mohali, Hoshiarpur and Shimla Hills.</p></article>
       </div>
       <div className={styles.campusExplore}><Link className={styles.button} href="/campuses/">Explore our campuses <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
-      <div className={styles.help}><div><p className={styles.eyebrow}>Campus visits</p><h2>Come and see a campus</h2><p>Call the campus before you visit. Each campus page gives its address and phone number.</p></div><Link className={styles.button} href="/contact/">Talk to admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className={styles.help}><div><p className={styles.eyebrow}>Campus visits</p><h2>Come and see a campus</h2><p>Call the admission helpline, +91 76966 14978, before you visit. Each campus page gives its address.</p></div><Link className={styles.button} href="/contact/">Talk to admissions <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
     </section>
   </main>;
 }
@@ -49,19 +49,19 @@ export function WellnessStudioPage() {
 
 const questions: [string, string][] = [
   ["What is ITHS?", "The Institute of Translational Health Science (ITHS) is an institute that teaches courses from B.Sc to PhD, in six departments, in collaboration with partner universities. It has taught since 2023. The partner university at each campus awards the degree or diploma."],
-  ["Is ITHS a university?", "No. ITHS is an institute. Degrees and diplomas are awarded by the partner university of each campus: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills and Scope Global Skills University at Bhopal."],
-  ["Which universities does ITHS work with?", "ITHS works with six universities: Rayat Bahra University (Mohali), Rayat Bahra Professional University (Hoshiarpur), Bahra University (Waknaghat), Scope Global Skills University (Bhopal), Dr. C.V. Raman University (Vaishali, Bihar) and AISECT University (Hazaribagh, Jharkhand). With the last two, the course is Clinical Embryology; levels and session are not announced yet."],
+  ["Is ITHS a university?", "No. ITHS is an institute. Degrees and diplomas are awarded by the partner university of each campus: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills, Scope Global Skills University at Bhopal, Dr. C.V. Raman University at Vaishali and AISECT University at Hazaribagh."],
+  ["Which universities does ITHS work with?", "ITHS works with six universities: Rayat Bahra University (Mohali), Rayat Bahra Professional University (Hoshiarpur), Bahra University (Waknaghat), Scope Global Skills University (Bhopal), Dr. C.V. Raman University (Vaishali, Bihar) and AISECT University (Hazaribagh, Jharkhand). At Vaishali and Hazaribagh, ITHS teaches the B.Sc, M.Sc and PG Diploma in Clinical Embryology & ART."],
   ["Which courses can I study at ITHS?", "ITHS teaches B.Sc, M.Sc, PG Diploma and PhD courses in Clinical Embryology & ART, Cancer Biology, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition, Molecular Medicine and Neuroscience. Not every level runs at every campus; each department page shows which levels run where."],
-  ["Where are the campuses, and what does each teach?", "ITHS teaches at Mohali and Hoshiarpur (Punjab), Shimla Hills (Waknaghat, Himachal Pradesh) and Bhopal (Madhya Pradesh). Mohali teaches all six departments. Hoshiarpur and Bhopal teach Clinical Embryology & ART. Shimla Hills teaches Clinical Embryology at B.Sc and M.Sc level, and Stem Cell & Regenerative Medicine and Nutrigenetics & Personalized Nutrition at B.Sc level."],
+  ["Where are the campuses, and what does each teach?", "ITHS teaches at Mohali and Hoshiarpur (Punjab), Shimla Hills (Waknaghat, Himachal Pradesh), Bhopal (Madhya Pradesh), Vaishali (Bihar) and Hazaribagh (Jharkhand). Mohali teaches all six departments. Hoshiarpur, Bhopal, Vaishali and Hazaribagh teach Clinical Embryology & ART. Shimla Hills teaches Clinical Embryology at B.Sc and M.Sc level, and Stem Cell & Regenerative Medicine and Nutrigenetics & Personalized Nutrition at B.Sc level."],
   ["How long are the courses?", "The B.Sc takes 3 years, or 4 years for B.Sc (Hons with Research). The M.Sc takes 2 years and the PG Diploma in Clinical Embryology & ART 1 year. For the PhD, ask an admissions counsellor."],
   ["Who can apply for a B.Sc?", "Students who have passed Class 12 with Physics, Chemistry and Biology (PCB). At Mohali, Clinical Embryology & ART, Stem Cell & Regenerative Medicine, Nutrigenetics & Personalized Nutrition and Cancer Biology ask for 50% marks; for Molecular Medicine, minimum marks follow the university's rules. For other campuses, an admissions counsellor confirms the marks."],
   ["Is there an entrance test for admission?", "No. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma. The only test is ITHS-SET, which is for scholarships, and admission does not depend on it. PhD admission includes an entrance test and an interview."],
   ["How do I apply?", "Applying takes five steps: send an enquiry, apply online, talk to an admissions counsellor, get your documents verified, and confirm your seat. Keep your mark sheets, ID proof and a photograph ready."],
   ["When do admissions open?", "Admissions are for the 2027-28 session. The dates for applications and the start of classes are not announced yet. The last date to apply for ITHS-SET is May 2027."],
-  ["What is ITHS-SET?", "ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, and the amount depends on your score. Admission does not depend on ITHS-SET."],
+  ["What is ITHS-SET?", "ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. The fee is ₹99. The test is online, with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, and the amount depends on your score. Admission does not depend on ITHS-SET."],
   ["What are the fees?", "Fee details come from an admissions counsellor, for your course and campus. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm."],
   ["Is there a hostel?", "Yes. Mohali, Hoshiarpur and Shimla Hills have separate hostels for boys and girls, with mess, security and Wi-Fi; at Shimla Hills you can also come as a day scholar. Bhopal has a partner hostel outside the campus, with security and Wi-Fi."],
-  ["How do I contact ITHS?", "Call or WhatsApp the admission helpline on +91 76966 14978, Monday to Saturday, 9 am to 6 pm. Each campus page gives that campus's address and phone number."],
+  ["How do I contact ITHS?", "Call or WhatsApp the admission helpline on +91 76966 14978, Monday to Saturday, 9 am to 6 pm. Each campus page gives its courses and how to reach admissions."],
 ];
 
 const faqGroups = [
@@ -140,7 +140,7 @@ export function BlogPage() {
 
 export function WorkAtIthsPage() {
   return <main id="main-content" className={styles.page}>
-    <PageHero label="Teach · Discover · Support" title="Work at ITHS" description="ITHS teaches courses from B.Sc to PhD in six departments, at four campuses. We welcome people who care about teaching, laboratory work and student support." image="/iths-learning-02.webp" imagePosition="center 44%" />
+    <PageHero label="Teach · Discover · Support" title="Work at ITHS" description="ITHS teaches courses from B.Sc to PhD in six departments, at six campuses. We welcome people who care about teaching, laboratory work and student support." image="/iths-learning-02.webp" imagePosition="center 44%" />
     <section className={`${styles.container} ${styles.section}`} aria-labelledby="work-areas-title">
       <h2 id="work-areas-title">Areas you can work in</h2>
       <div className={styles.workGrid}>{[["Teaching","Share your subject knowledge with B.Sc, M.Sc and PhD students."],["Laboratory work","Support practical teaching in the laboratory."],["Student and campus support","Help with admissions, academic operations or student services."]].map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>

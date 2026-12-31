@@ -56,7 +56,9 @@ export async function POST(request: Request) {
   if (!allowedFormTypes.has(formType)) {
     return NextResponse.json({ error: "This form is not supported." }, { status: 400 });
   }
-  if (enquiry.name.length < 2 || (enquiry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) || !/^[0-9+()\s-]{10,20}$/.test(enquiry.phone)) {
+  const validInternationalPhone = /^\+[1-9][0-9]{6,14}$/.test(enquiry.phone);
+  const validLegacyPhone = /^[0-9+()\s-]{10,20}$/.test(enquiry.phone);
+  if (enquiry.name.length < 2 || (enquiry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) || (!validInternationalPhone && !validLegacyPhone)) {
     return NextResponse.json({ error: "Please enter a valid name and mobile number, and check your email address." }, { status: 400 });
   }
   const age = Number(body.age);
@@ -80,7 +82,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter the student's date of birth." }, { status: 400 });
     }
     if (age < 18 && enquiry.role === "Student") {
-      if (!enquiry.guardianName || !/^[6-9][0-9]{9}$/.test(enquiry.guardianPhone) || enquiry.guardianPhone === enquiry.phone || (body.guardianConsent !== "on" && body.guardianConsent !== true)) {
+      if (!enquiry.guardianName || !/^[6-9][0-9]{9}$/.test(enquiry.guardianPhone) || `+91${enquiry.guardianPhone}` === enquiry.phone || (body.guardianConsent !== "on" && body.guardianConsent !== true)) {
         return NextResponse.json({ error: "For a student under 18, please enter a parent or guardian's details (using a different mobile number) and agreement." }, { status: 400 });
       }
     }

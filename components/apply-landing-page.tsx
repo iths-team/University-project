@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SiteIcon } from "@/components/site-icon";
+import { callingCodes, countryFlag } from "@/lib/country-calling-codes";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./apply-landing-page.module.css";
 
@@ -16,7 +17,7 @@ const departments: Record<string, string> = {
   neuroscience: "Neuroscience",
 };
 
-type CampusId = "mohali" | "hoshiarpur" | "shimla" | "bhopal";
+type CampusId = "mohali" | "hoshiarpur" | "shimla" | "bhopal" | "vaishali" | "hazaribagh";
 
 const campuses: {
   id: CampusId;
@@ -73,6 +74,8 @@ const campuses: {
       { id: "embryology", label: "Clinical Embryology & ART", levels: ["B.Sc", "M.Sc", "PG Diploma", "PhD"] },
     ],
   },
+  { id: "vaishali", title: "Vaishali, with Dr. C.V. Raman University", partner: "Dr. C.V. Raman University", location: "Vaishali, Bihar", image: "/home/campus-cvru.jpg", courses: [{ id: "embryology", label: "Clinical Embryology & ART", levels: ["B.Sc", "M.Sc", "PG Diploma"] }] },
+  { id: "hazaribagh", title: "Hazaribagh, with AISECT University", partner: "AISECT University", location: "Hazaribagh, Jharkhand", image: "/home/campus-aisect.webp", courses: [{ id: "embryology", label: "Clinical Embryology & ART", levels: ["B.Sc", "M.Sc", "PG Diploma"] }] },
 ];
 
 function computeAge(dobString: string) {
@@ -92,6 +95,9 @@ export function ApplyLandingPage() {
   const [role, setRole] = useState("");
   const [dob, setDob] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
+  const [countryId, setCountryId] = useState("IN");
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countryNames, setCountryNames] = useState<Record<string, string>>({});
   const [guardianPhone, setGuardianPhone] = useState("");
   const [campus, setCampus] = useState<CampusId | "">("");
   const [programme, setProgramme] = useState("");
@@ -101,6 +107,18 @@ export function ApplyLandingPage() {
   const [submittedState, setSubmittedState] = useState<{ reference: string; underEighteenStudent: boolean } | null>(null);
   const [formMessage, setFormMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  const selectedCountry = callingCodes.find(([country]) => country === countryId) ?? callingCodes[0];
+  const countryCode = selectedCountry[1];
+  const matchingCountries = callingCodes.filter(([country, code]) => {
+    const query = countrySearch.trim().toLowerCase();
+    return !query || `${countryNames[country] ?? country} ${country} ${code}`.toLowerCase().includes(query);
+  });
+
+  useEffect(() => {
+    const names = new Intl.DisplayNames(["en"], { type: "region" });
+    setCountryNames(Object.fromEntries(callingCodes.map(([country]) => [country, names.of(country) ?? country])));
+  }, []);
 
   const selectedCampus = campuses.find(item => item.id === campus);
   const availableCourses = selectedCampus
@@ -140,7 +158,7 @@ export function ApplyLandingPage() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity() || isSubmitting) return;
-    if (studentUnderEighteen && guardianPhone === studentPhone) {
+    if (studentUnderEighteen && `+91${guardianPhone}` === `${countryCode}${studentPhone}`) {
       setFormMessage("The parent or guardian's mobile number must be different from the student's mobile number.");
       return;
     }
@@ -149,6 +167,7 @@ export function ApplyLandingPage() {
     setFormMessage("");
     setSubmittedState(null);
     const data = new FormData(form);
+    data.set("phone", `${countryCode}${studentPhone}`);
 
     try {
       const response = await fetch("/api/applications", { method: "POST", body: data });
@@ -159,6 +178,8 @@ export function ApplyLandingPage() {
       setRole("");
       setDob("");
       setStudentPhone("");
+      setCountryId("IN");
+      setCountrySearch("");
       setGuardianPhone("");
       setCampus("");
       setProgramme("");
@@ -190,7 +211,7 @@ export function ApplyLandingPage() {
           <section className={styles.campuses} aria-labelledby="apply-campus-title">
             <div className={styles.sectionHead}>
               <div>
-                <p className={styles.eyebrow}>Four campuses</p>
+                <p className={styles.eyebrow}>Six campuses</p>
                 <h2 id="apply-campus-title">Where would you like to study?</h2>
               </div>
             </div>
@@ -279,68 +300,66 @@ export function ApplyLandingPage() {
                 </div>
               </fieldset>
 
-              <label>
-                Student&apos;s date of birth <span>*</span>
-                <input
-                  name="dob"
-                  type="date"
-                  max={todayIso}
-                  value={dob}
-                  required
-                  onChange={event => setDob(event.target.value)}
-                />
-              </label>
+              <div className={styles.pair}>
+                <label>
+                  Student&apos;s date of birth <span>*</span>
+                  <input name="dob" type="date" max={todayIso} value={dob} required onChange={event => setDob(event.target.value)} />
+                </label>
+                <label>
+                  Full name <span>*</span>
+                  <input name="name" autoComplete="name" placeholder="Enter your full name" minLength={2} maxLength={100} required />
+                </label>
+              </div>
 
-              <label>
-                Full name <span>*</span>
-                <input
-                  name="name"
-                  autoComplete="name"
-                  placeholder="Enter your full name"
-                  minLength={2}
-                  maxLength={100}
-                  required
-                />
-              </label>
+              <div className={styles.pair}>
+                <label>
+                  Mobile number <span>*</span>
+                  <div className={styles.phone}>
+                    <details className={styles.countryPicker} onToggle={event => {
+                      if (event.currentTarget.open) event.currentTarget.querySelector<HTMLInputElement>(`.${styles.countrySearch}`)?.focus();
+                    }}>
+                      <summary aria-label="Choose country calling code">
+                        <span>{countryFlag(countryId)} {countryCode}</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                      </summary>
+                      <div className={styles.countryList}>
+                        <input className={styles.countrySearch} type="search" aria-label="Search countries" placeholder="Search country or calling code" value={countrySearch} onChange={event => setCountrySearch(event.target.value)} onKeyDown={event => {
+                          if (event.key === "Enter" && matchingCountries[0]) {
+                            event.preventDefault();
+                            setCountryId(matchingCountries[0][0]);
+                            setCountrySearch("");
+                            event.currentTarget.closest("details")?.removeAttribute("open");
+                          }
+                          if (event.key === "Escape") {
+                            setCountrySearch("");
+                            event.currentTarget.closest("details")?.removeAttribute("open");
+                          }
+                        }} />
+                        {matchingCountries.map(([country, code]) => (
+                          <button type="button" key={country} onClick={event => {
+                            setCountryId(country);
+                            setCountrySearch("");
+                            event.currentTarget.closest("details")?.removeAttribute("open");
+                          }}>
+                            {countryFlag(country)} <span>{countryNames[country] ?? country}</span> <small>{code}</small>
+                          </button>
+                        ))}
+                        {matchingCountries.length === 0 && <span className={styles.countryEmpty}>No matching country</span>}
+                      </div>
+                    </details>
+                    <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{6,14}" maxLength={14} placeholder="Mobile number" value={studentPhone} onChange={event => setStudentPhone(event.target.value.replace(/\D/g, ""))} required />
+                  </div>
+                </label>
+                <label>
+                  Email address <span>*</span>
+                  <input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
+                </label>
+              </div>
 
-              <label>
-                Mobile number <span>*</span>
-                <div className={styles.phone}>
-                  <span>+91</span>
-                  <input
-                    name="phone"
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    pattern="[6-9][0-9]{9}"
-                    maxLength={10}
-                    placeholder="10-digit mobile number"
-                    value={studentPhone}
-                    onChange={event => setStudentPhone(event.target.value)}
-                    required
-                  />
-                </div>
-              </label>
-
-              <label>
-                Email address <span>*</span>
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  maxLength={254}
-                  required
-                />
-              </label>
-
-              <label>
-                Campus <span>*</span>
-                <select
-                  name="campus"
-                  value={campus}
-                  required
-                  onChange={event => {
+              <div className={styles.pair}>
+                <label>
+                  Campus <span>*</span>
+                  <select name="campus" value={campus} required onChange={event => {
                     const next = event.target.value as CampusId;
                     setCampus(next);
                     const nextCampus = campuses.find(item => item.id === next);
@@ -351,18 +370,11 @@ export function ApplyLandingPage() {
                       const match = nextCampus.courses.find(c => c.id === programme);
                       if (match && !match.levels.includes(course)) setCourse("");
                     }
-                  }}
-                >
-                  <option value="" disabled>Select campus</option>
-                  {campuses.map(item => (
-                    <option key={item.id} value={item.id}>
-                      {item.id === "shimla" ? "Shimla Hills (Waknaghat)" : item.id[0].toUpperCase() + item.id.slice(1)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <div className={styles.pair}>
+                  }}>
+                    <option value="" disabled>Select campus</option>
+                    {campuses.map(item => <option key={item.id} value={item.id}>{item.id === "shimla" ? "Shimla Hills (Waknaghat)" : item.id[0].toUpperCase() + item.id.slice(1)}</option>)}
+                  </select>
+                </label>
                 <label>
                   Course <span>*</span>
                   <select
@@ -383,7 +395,9 @@ export function ApplyLandingPage() {
                     ))}
                   </select>
                 </label>
+              </div>
 
+              <div className={styles.pair}>
                 <label>
                   Level <span>*</span>
                   <select
@@ -399,16 +413,11 @@ export function ApplyLandingPage() {
                     ))}
                   </select>
                 </label>
+                <label>
+                  Highest qualification <small>(optional)</small>
+                  <input name="qualification" maxLength={180} placeholder="e.g. Class 12 PCB, 78%" />
+                </label>
               </div>
-
-              <label>
-                Highest qualification so far, and marks <span>(optional)</span>
-                <input
-                  name="qualification"
-                  maxLength={180}
-                  placeholder="e.g. Class 12 PCB (78%) or B.Sc Life Sciences"
-                />
-              </label>
 
               {studentUnderEighteen ? (
                 <fieldset className={styles.guardianFields}>

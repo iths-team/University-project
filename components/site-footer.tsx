@@ -15,7 +15,7 @@ const programmeLinks = [
 
 const quickLinks = [
   { title: "About ITHS", href: "/about/" },
-  { title: "Departments", href: "/academics/" },
+  { title: "Departments", href: "/departments/" },
   { title: "Admissions", href: "/admissions/" },
   { title: "Research", href: "/research/" },
   { title: "Campus life", href: "/campus-life/" },

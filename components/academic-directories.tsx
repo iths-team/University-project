@@ -91,7 +91,7 @@ function LeadershipCard({ person, index, showcase }: { person: (typeof leadershi
   if (!showcase) {
     return <article className="leadership-profile">
       <div className="leadership-photo-wrap"><img className="leadership-profile-photo" src={person.image} alt={`${person.name}, ${person.badge}`} /><span className="leadership-badge">{person.badge}</span></div>
-      <div className="leadership-profile-content"><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>{person.description && <p>{person.description}</p>}<Link className="text-link" href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link></div>
+      <div className="leadership-profile-content"><h2>{person.name}</h2><span className="leadership-role">{person.badge}</span>{person.description && <p>{person.description}</p>}{person.messageLabel && <Link className="text-link" href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}</div>
     </article>;
   }
 
@@ -106,7 +106,7 @@ function LeadershipCard({ person, index, showcase }: { person: (typeof leadershi
       <p className="leadership-card-qualification">{person.qualification}</p>
       {person.description && <p className="leadership-card-summary">{person.description}</p>}
       <div className="leadership-card-actions">
-        <Link className="button button-primary leadership-card-message-btn" href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
+        {person.messageLabel && <Link className="button button-primary leadership-card-message-btn" href={person.href}>{person.messageLabel} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>}
         <Link className="leadership-card-profile-link" href={person.profileHref}>Read more <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
       </div>
     </div>

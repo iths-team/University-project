@@ -12,6 +12,7 @@ export const btechCourseHref = "/programs/b-tech-stem-cell-tissue-engineering/";
 
 export function getCourseDestination(href: string) {
   const legacyDepartments: Record<string, string> = {
+    "/academics/": "/departments/",
     "/academics/clinical-embryology-art/": "/departments/clinical-embryology/",
     "/academics/stem-cell-regenerative-medicine/": "/departments/stem-cell-regenerative-medicine/",
     "/academics/nutrigenetics-personalised-nutrition/": "/departments/nutrigenetics/",
@@ -21,6 +22,15 @@ export function getCourseDestination(href: string) {
     "/molecular-medicine/": "/departments/molecular-medicine/",
     "/msc-neuroscience/": "/departments/neuroscience/",
   };
+  const programmeRoutes: Record<string, string> = {
+    "/programs/clinical-embryology/": "/departments/clinical-embryology/",
+    "/programs/stem-cell-regenerative-medicine/": "/departments/stem-cell-regenerative-medicine/",
+    "/programs/nutrigenetics-personalized-nutrition/": "/departments/nutrigenetics/",
+    "/programs/cancer-biology/": "/departments/cancer-biology/",
+    "/programs/molecular-medicine/": "/departments/molecular-medicine/",
+    "/programs/neuroscience/": "/departments/neuroscience/",
+  };
+  if (programmeRoutes[href]) return programmeRoutes[href];
   return legacyDepartments[href] ?? courseCatalogue.find(course => course.href === href)?.departmentHref ?? href;
 }
 

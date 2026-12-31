@@ -9,7 +9,7 @@ import styles from "./department-pages.module.css";
 const benefits = [
   ["Degree from a partner university", "ITHS is an institute. The partner university at your campus awards your degree or diploma."],
   ["No entrance test for admission", "There is no entrance test for the B.Sc, M.Sc and PG Diploma. PhD admission includes an entrance test and an interview."],
-  ["ITHS-SET scholarship", "A free, optional online test with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh; the amount depends on your score."],
+  ["ITHS-SET scholarship", "An optional online test with a ₹99 fee, 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, and the amount depends on your score."],
   ["Laboratories and library", "Mohali, Hoshiarpur and Shimla Hills list laboratories, a library and a computer lab among their facilities."],
   ["Hostels", "Separate boys’ and girls’ hostels at Mohali, Hoshiarpur and Shimla Hills, with mess, security and Wi-Fi."],
   ["Counsellor support", "An admissions counsellor can help with courses, eligibility and campus choice, Monday to Saturday, 9 am to 6 pm."],

@@ -8,7 +8,7 @@ import styles from "./iths-set-page.module.css";
 const keyFacts: readonly [string, string][] = [
   ["What it is", "An optional scholarship test run by ITHS"],
   ["Who can take it", "Anyone"],
-  ["Fee", "Free"],
+  ["Fee", "₹99"],
   ["Mode", "Online"],
   ["Format", "50 questions in 30 minutes"],
   ["Scholarship", "Up to ₹1 Lakh; the amount depends on your score"],
@@ -27,7 +27,7 @@ const ithsSetQuestions: readonly (readonly [string, string])[] = [
   ],
   [
     "Who can take ITHS-SET, and is there a fee?",
-    "Anyone can take ITHS-SET, and it is free. The test is online, with 50 questions in 30 minutes.",
+    "Anyone can take ITHS-SET. The fee is ₹99. The test is online, with 50 questions in 30 minutes.",
   ],
   [
     "When is the test, and what does it cover?",
@@ -43,13 +43,14 @@ export function IthsSetLandingPage() {
           <div className={styles.posterColumn}>
             <div className={styles.poster}>
               <Image
-                src="/admissions/iths-set-scholarship.webp"
-                alt="ITHS-SET scholarships worth up to 90%. Registrations open."
+                src="/admissions/iths-set-scholarship.svg"
+                alt="ITHS-SET scholarships up to ₹1 Lakh. Fee ₹99. Apply by May 2027."
                 fill
                 priority
                 quality={100}
                 sizes="(max-width: 900px) 100vw, 50vw"
               />
+              <Link className={styles.posterCta} href="#iths-set-enquiry-form">Ask about ITHS-SET</Link>
             </div>
           </div>
 
@@ -63,7 +64,7 @@ export function IthsSetLandingPage() {
             <h1 id="iths-set-heading">ITHS-SET: a scholarship test, not an entrance test</h1>
             <div className={styles.headingRule} aria-hidden="true" />
             <p className={styles.heroCopy}>
-              ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to &#8377;1 Lakh, and the amount depends on your score. Admission does not depend on ITHS-SET.
+              ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. The fee is ₹99. The test is online, with 50 questions in 30 minutes. Scholarships go up to &#8377;1 Lakh, and the amount depends on your score. Admission does not depend on ITHS-SET.
             </p>
             <p className={styles.deadlineLine}>Last date to apply: May 2027.</p>
             <IthsSetRegistrationForm />

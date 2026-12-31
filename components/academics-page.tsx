@@ -214,7 +214,7 @@ export function AcademicsPage() {
               </span>
             </Link>
             <Link className={styles.textLink} href="/campuses/">
-              Compare our 4 campuses
+              Compare our 6 campuses
               <span aria-hidden="true">
                 <SiteIcon name="arrowRight" />
               </span>

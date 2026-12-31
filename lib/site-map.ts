@@ -10,13 +10,13 @@ const pages = (items: [string, string, string?][]): SitePage[] => items.map(([ti
 export const navigation: NavigationGroup[] = [
   {
     label: "About", href: "/about/", columns: [
-      { title: "About ITHS", items: pages([["About ITHS", "/about/"], ["Founder’s Message", "/about/founder-message/"], ["Co-Founder’s Message", "/about/director-message/"], ["Awards and Recognitions", "/about/awards-and-recognitions/"], ["Leadership", "/about/leadership/"], ["ITHS Team", "/about/iths-team/"], ["Faculty", "/about/faculty/"], ["Labs", "/about/labs/"], ["Approvals and Recognition", "/about/approvals-and-recognition/"]]) },
+      { title: "About ITHS", items: pages([["About ITHS", "/about/"], ["Founder’s Message", "/about/founder-message/"], ["Co-Founder’s Message", "/about/director-message/"], ["Awards and Recognitions", "/about/awards-and-recognitions/"], ["Leadership", "/about/leadership/"], ["ITHS Team", "/about/iths-team/"], ["Faculty", "/about/faculty/"], ["Labs", "/about/labs/"]]) },
       { title: "Governance", items: pages([["Governance", "/governance/"], ["Board of Governance", "/governance/board-of-governance/"], ["Board of Management", "/governance/board-of-management/"], ["IQAC", "/governance/iqac/", "Shown when constituted by ITHS"]]) },
       { title: "Partnerships", items: pages([["Partnerships", "/partnerships/"], ["University Partners", "/partnerships/university-partners/"]]) },
     ]
   },
   {
-    label: "Courses", href: "/academics/", columns: [
+    label: "Courses", href: "/departments/", columns: [
       { title: "Departments", items: [{ title: "All Departments", href: "/departments/" }, ...departments.map(department => ({ title: department.name, href: department.href }))] },
       { title: "Study pathways", items: pages([["All Programmes", "/programmes/"], ["Undergraduate (B.Sc)", "/programmes/undergraduate/"], ["Postgraduate (M.Sc)", "/programmes/postgraduate/"], ["PG Diploma", "/programmes/pg-diploma/"], ["Doctoral (PhD)", "/programmes/doctoral/"]]) },
     ]
@@ -25,12 +25,12 @@ export const navigation: NavigationGroup[] = [
     label: "Campuses",
     href: "/campuses/",
     items: [
+      { title: "Rayat Bahra University", href: "/campuses/mohali/", description: "Mohali, Punjab" },
+      { title: "Rayat Bahra Professional University", href: "/campuses/hoshiarpur/", description: "Hoshiarpur, Punjab" },
+      { title: "Bahra University", href: "/campuses/shimla-hills/", description: "Shimla Hills (Waknaghat)" },
       { title: "Scope Global Skills University", href: "/campuses/bhopal/", description: "Bhopal, Madhya Pradesh" },
       { title: "Dr. C.V. Raman University", href: "/campuses/vaishali/", description: "Vaishali, Bihar" },
       { title: "AISECT University", href: "/campuses/hazaribagh/", description: "Hazaribagh, Jharkhand" },
-      { title: "Bahra University", href: "/campuses/shimla-hills/", description: "Shimla Hills (Waknaghat)" },
-      { title: "Rayat Bahra Professional University", href: "/campuses/hoshiarpur/", description: "Hoshiarpur, Punjab" },
-      { title: "Rayat Bahra University", href: "/campuses/mohali/", description: "Mohali, Punjab" },
       { title: "All Campuses Overview", href: "/campuses/", description: "Explore all current campuses" },
     ],
   },
@@ -45,9 +45,7 @@ export const navigation: NavigationGroup[] = [
     label: "Life at ITHS",
     href: "/campus-life/",
     items: [
-      { title: "ITHS Events", href: "/events/", description: "Workshops, celebrations & campus moments" },
       { title: "Life at ITHS", href: "/campus-life/", description: "Student community & campus experiences" },
-      { title: "ITHS Wellness Studio", href: "/wellness-studio/", description: "Wellbeing, mindfulness & student support" },
     ],
   },
   {
@@ -59,13 +57,11 @@ export const navigation: NavigationGroup[] = [
   { label: "Resources", href: "/campuses/", items: [
     { title: "Our Campus", href: "/campuses/" },
     { title: "FAQ", href: "/faqs/" },
-    { title: "Blog", href: "/blog/" },
     { title: "Work With Us", href: "/work-at-iths/" },
   ] },
 ];
 
 export const quickLinks: SitePage[] = [
-  { title: "Placements", href: "/placed-students/" },
   { title: "Contact", href: "/contact/" },
   { title: "Apply Online", href: "/apply/" },
 ];
@@ -86,7 +82,7 @@ export const routePages: SitePage[] = [
   ...departments.map(department => ({ title: department.name, href: department.href })),
   ...teamRoutePages.map(page => ({ title: page.title, href: page.href })),
   { title: "Departments and courses at ITHS", href: "/departments/" },
-  { title: "Health Science Courses", href: "/academics/" },
+  { title: "Health Science Courses", href: "/departments/" },
   { title: "Enquire", href: "/enquire/" },
   { title: "Cancer Biology Course", href: "/programs/cancer-biology/" },
   { title: "Placed Students", href: "/placed-students/" },
@@ -126,7 +122,7 @@ export const pageDescriptions: Record<string, string> = {
   "/admissions/important-dates/": "Important dates for ITHS admissions 2027-28. The last date to apply for ITHS-SET is May 2027. Other dates are listed here once ITHS announces them.",
   "/admissions/for-parents/": "A guide for parents: who awards the degree or diploma, hostels and security, fees and scholarships, and how to reach an ITHS admissions counsellor.",
   "/apply/": "Apply online to ITHS for 2027-28. Choose your campus and course, send your details, and an admissions counsellor will contact you about the next steps.",
-  "/iths-set/": "ITHS-SET is a free, optional online scholarship test: 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it. Apply by May 2027.",
+  "/iths-set/": "ITHS-SET is an optional online scholarship test: fee ₹99, 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it.",
   "/research/": "Discover research activity, publications, projects, patents, and collaboration at ITHS.",
   "/research/research-and-development/": "Explore health science research directions, laboratory learning and how to discuss research opportunities with ITHS.",
   "/research/research-club/": "Explore research skills, scientific reading and participation enquiries for undergraduate and postgraduate students at ITHS.",
@@ -136,7 +132,7 @@ export const pageDescriptions: Record<string, string> = {
   "/research/projects/": "Explore ITHS health science research directions and discuss project ideas.",
   "/research/cipri/": "Contact ITHS about the Centre for Intellectual Property Rights and Innovation.",
   "/research/collaborators/": "Enquire about research collaboration with ITHS and its university partners.",
-  "/campuses/": "ITHS teaches at four campuses with partner universities in Punjab, Himachal Pradesh and Madhya Pradesh. See the courses, address and phone for each.",
+  "/campuses/": "ITHS teaches at six campuses with partner universities in Punjab, Himachal Pradesh, Madhya Pradesh, Bihar and Jharkhand. See each campus.",
   "/campus-life/": "Explore student life, campus events, workshops, and wellbeing initiatives across the ITHS community.",
   "/placed-students/": "Explore career pathways and alumni stories shared only with graduates’ written consent.",
   "/events/": "Explore events, workshops, and moments from the ITHS campus community.",

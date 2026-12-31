@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { HomeEnquiryForm } from "@/components/home-enquiry-form";
 import { SiteIcon } from "@/components/site-icon";
-import { siteConfig } from "@/lib/site-config";
 import { labPhotos } from "@/lib/lab-photos";
 
 const slides = [
@@ -42,8 +41,9 @@ export function HomeHeroSlider() {
           <span className="home-admissions-pill"><span /> Admissions 2027-28</span>
           <h1>Institute of<br />Translational<br />Health Science</h1>
           <p className="home-intro-lede">Laboratory science for a career in health, taught with partner universities.</p>
+          <p className="home-intro-supporting">Study clinical embryology, cancer biology, stem cell science, nutrigenetics, molecular medicine or neuroscience, from B.Sc to PhD. ITHS works with six partner universities, and the university at your campus awards your degree or diploma.</p>
           <div className="home-button-row">
-            <a className="button button-red" href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>Admission Helpline <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></a>
+            <Link className="button button-red" href="/apply/">Apply now <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
             <Link className="button button-outline-light" href="/iths-set/">About ITHS-SET</Link>
           </div>
         </> : <>

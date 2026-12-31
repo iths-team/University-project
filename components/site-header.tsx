@@ -37,7 +37,7 @@ export function HeaderSearch({ onOpen, className = "" }: { onOpen: () => void; c
   const [query, setQuery] = useState("");
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matchingPages = terms.length ? searchSitePages(query).slice(0, 6) : [];
-  const popularPages = ["/academics/", "/campuses/", "/admissions/", "/research/", "/faqs/"]
+  const popularPages = ["/departments/", "/campuses/", "/admissions/", "/research/", "/faqs/"]
     .map(href => searchablePages.find(page => page.href === href)).filter((page): page is SitePage => !!page);
   const results = terms.length ? matchingPages : popularPages;
 

@@ -22,103 +22,53 @@ type CampusEntry = {
 };
 
 const campuses: CampusEntry[] = [
-  {
-    key: "bhopal",
-    shortLabel: "Bhopal",
-    name: "Bhopal",
-    state: "Madhya Pradesh",
-    partner: "Scope Global Skills University",
-    line: "Clinical Embryology & ART from B.Sc to PhD.",
-    courses: ["Clinical Embryology & ART (B.Sc, M.Sc, PG Diploma, PhD)"],
-    highlights: ["Partner hostel outside the campus", "Clinical Embryology & ART", "Central India"],
-    address: "SCOPE Campus, NH-12, Near Misrod, Hoshangabad Road, Bhopal, Madhya Pradesh 462026",
-    phone: "+91 76966 14978",
-    image: "/images/campuses/scope-global-skills-university-hero.png",
-  },
-  {
-    key: "shimla-hills",
-    shortLabel: "Shimla Hills",
-    name: "Shimla Hills (Waknaghat)",
-    state: "Himachal Pradesh",
-    partner: "Bahra University",
-    line: "Clinical Embryology, Stem Cell and Nutrigenetics courses in the hills of Solan district.",
-    courses: ["Clinical Embryology (B.Sc, M.Sc)", "Stem Cell & Regenerative Medicine (B.Sc)", "Nutrigenetics & Personalized Nutrition (B.Sc)"],
-    highlights: ["Hostels for boys and girls", "Day scholars welcome", "Labs and library"],
-    address: "ITHS, Bahra University, Waknaghat, District Solan, Himachal Pradesh 173234",
-    phone: "+91 76966 14978",
-    image: "/images/campuses/bahra-shimla-hero-bg.png",
-  },
-  {
-    key: "hoshiarpur",
-    shortLabel: "Hoshiarpur",
-    name: "Hoshiarpur",
-    state: "Punjab",
-    partner: "Rayat Bahra Professional University",
-    line: "Clinical Embryology & ART at B.Sc and M.Sc level.",
-    courses: ["Clinical Embryology & ART (B.Sc, M.Sc)"],
-    highlights: ["Hostels for boys and girls", "Research labs and library", "Bus from Hoshiarpur"],
-    address: "ITHS, Rayat Bahra Professional University, V.P.O. Bohan, Tehsil & District Hoshiarpur, Punjab 146101",
-    phone: "+91 76966 14978",
-    image: "/images/campuses/rayat-bahra-hoshiarpur-hero.png",
-  },
-  {
-    key: "mohali",
-    shortLabel: "Mohali",
-    name: "Mohali",
-    state: "Punjab",
-    partner: "Rayat Bahra University",
-    line: "All six ITHS departments teach at Mohali, from B.Sc to PhD.",
-    courses: ["ART & Clinical Embryology (B.Sc, M.Sc, PG Diploma, PhD)", "Cancer Biology (B.Sc, M.Sc, PhD)", "Stem Cell & Regenerative Medicine (B.Sc, M.Sc, PhD)", "Nutrigenetics and Personalized Nutrition (B.Sc, M.Sc, PG Diploma, PhD)", "Molecular Medicine (B.Sc, M.Sc, PhD)", "Neuroscience (M.Sc, PhD)"],
-    highlights: ["Hostels for boys and girls", "Research labs and library", "Bus from Chandigarh"],
-    address: "ITHS, Rayat Bahra University, VPO Sahauran, Tehsil Kharar, District Mohali, Punjab 140104",
-    phone: "+91 76966 14978",
-    image: "/images/campuses/rayat-bahra-mohali-hero.png",
-  },
+  { key: "mohali", shortLabel: "Mohali", name: "Mohali", state: "Punjab", partner: "Rayat Bahra University", line: "All six ITHS departments teach at Mohali, from B.Sc to PhD.", courses: ["Clinical Embryology & ART (B.Sc, M.Sc, PG Diploma, PhD)", "Cancer Biology (B.Sc, M.Sc, PhD)", "Stem Cell & Regenerative Medicine (B.Sc, M.Sc, PhD)", "Nutrigenetics & Personalized Nutrition (B.Sc, M.Sc, PG Diploma, PhD)", "Molecular Medicine (B.Sc, M.Sc, PhD)", "Neuroscience (M.Sc, PhD)"], highlights: ["Hostels for boys and girls", "Research labs and library", "Bus from Chandigarh"], address: "ITHS, Rayat Bahra University, VPO Sahauran, Tehsil Kharar, District Mohali, Punjab 140104", phone: "+91 76966 14978", image: "/images/campuses/rayat-bahra-mohali-hero.png" },
+  { key: "hoshiarpur", shortLabel: "Hoshiarpur", name: "Hoshiarpur", state: "Punjab", partner: "Rayat Bahra Professional University", line: "Clinical Embryology & ART at B.Sc and M.Sc level.", courses: ["Clinical Embryology & ART (B.Sc, M.Sc)"], highlights: ["Hostels for boys and girls", "Research labs and library", "Bus from Hoshiarpur"], address: "ITHS, Rayat Bahra Professional University, V.P.O. Bohan, Tehsil & District Hoshiarpur, Punjab 146101", phone: "+91 76966 14978", image: "/images/campuses/rayat-bahra-hoshiarpur-hero.png" },
+  { key: "shimla-hills", shortLabel: "Shimla Hills", name: "Shimla Hills (Waknaghat)", state: "Himachal Pradesh", partner: "Bahra University", line: "Clinical Embryology, Stem Cell and Nutrigenetics courses in the hills of Solan district.", courses: ["Clinical Embryology (B.Sc, M.Sc)", "Stem Cell & Regenerative Medicine (B.Sc)", "Nutrigenetics & Personalized Nutrition (B.Sc)"], highlights: ["Hostels for boys and girls", "Day scholars welcome", "Labs and library"], address: "ITHS, Bahra University, Waknaghat, District Solan, Himachal Pradesh 173234", phone: "+91 76966 14978", image: "/images/campuses/bahra-shimla-hero-bg.png" },
+  { key: "bhopal", shortLabel: "Bhopal", name: "Bhopal", state: "Madhya Pradesh", partner: "Scope Global Skills University", line: "Clinical Embryology & ART from B.Sc to PhD.", courses: ["Clinical Embryology & ART (B.Sc, M.Sc, PG Diploma, PhD)"], highlights: ["Partner hostel outside the campus", "Clinical Embryology & ART", "Central India"], address: "SCOPE Campus, NH-12, Near Misrod, Hoshangabad Road, Bhopal, Madhya Pradesh 462026", phone: "+91 76966 14978", image: "/images/campuses/scope-global-skills-university-hero.png" },
   {
     key: "vaishali",
     shortLabel: "Vaishali",
-    name: "Vaishali (Bihar)",
+    name: "Vaishali",
     state: "Bihar",
     partner: "Dr. C.V. Raman University",
-    line: "MoU signed on 2 December 2026 for Clinical Embryology. Levels, session and place of study are not announced yet.",
-    courses: [],
+    line: "ITHS in collaboration with Dr. C.V. Raman University. Clinical Embryology & ART at three levels, in the university's Department of Clinical Embryology.",
+    courses: ["Clinical Embryology & ART (B.Sc, M.Sc, PG Diploma)"],
     highlights: [],
-    address: "Vaishali, Bihar",
-    phone: "",
+    address: "",
+    phone: "+91 76966 14978",
     image: "/home/campus-cvru.jpg",
-    map: "https://maps.app.goo.gl/jTQjrJw6LFN1HKvr9",
-    pending: true,
   },
   {
     key: "hazaribagh",
     shortLabel: "Hazaribagh",
-    name: "Hazaribagh (Jharkhand)",
+    name: "Hazaribagh",
     state: "Jharkhand",
     partner: "AISECT University",
-    line: "MoU signed on 3 December 2026 for Clinical Embryology. Levels, session and place of study are not announced yet.",
-    courses: [],
+    line: "B.Sc, M.Sc and PG Diploma in Clinical Embryology & ART, under the MoU of 3 December 2026.",
+    courses: ["Clinical Embryology & ART (B.Sc, M.Sc, PG Diploma)"],
     highlights: [],
-    address: "Hazaribagh, Jharkhand",
-    phone: "",
+    address: "",
+    phone: "+91 76966 14978",
     image: "/home/campus-aisect.webp",
-    map: "https://maps.app.goo.gl/5tksxhGXdpZKhhTf8",
-    pending: true,
   },
 ];
 
 const comparison = [
-  ["Bhopal", "Scope Global Skills University", "Madhya Pradesh", "Clinical Embryology & ART"],
-  ["Shimla Hills (Waknaghat)", "Bahra University", "Himachal Pradesh", "Clinical Embryology; Stem Cell & Regenerative Medicine; Nutrigenetics & Personalized Nutrition"],
-  ["Hoshiarpur", "Rayat Bahra Professional University", "Punjab", "Clinical Embryology & ART"],
   ["Mohali", "Rayat Bahra University", "Punjab", "All six"],
+  ["Hoshiarpur", "Rayat Bahra Professional University", "Punjab", "Clinical Embryology & ART"],
+  ["Shimla Hills (Waknaghat)", "Bahra University", "Himachal Pradesh", "Clinical Embryology; Stem Cell & Regenerative Medicine; Nutrigenetics & Personalized Nutrition"],
+  ["Bhopal", "Scope Global Skills University", "Madhya Pradesh", "Clinical Embryology & ART"],
+  ["Vaishali", "Dr. C.V. Raman University", "Bihar", "Clinical Embryology & ART"],
+  ["Hazaribagh", "AISECT University", "Jharkhand", "Clinical Embryology & ART"],
 ] as const;
 
 const questions = [
-  ["Where does ITHS teach?", "ITHS teaches at four campuses: Mohali (Punjab) with Rayat Bahra University, Hoshiarpur (Punjab) with Rayat Bahra Professional University, Shimla Hills (Waknaghat, Himachal Pradesh) with Bahra University and Bhopal (Madhya Pradesh) with Scope Global Skills University. Each campus page gives the address, phone number and courses."],
-  ["Are all courses taught at every campus?", "No. Mohali teaches all six departments. Clinical embryology is also taught at Hoshiarpur, Shimla Hills and Bhopal (each university uses its own course name), and Shimla Hills also teaches Stem Cell & Regenerative Medicine and Nutrigenetics & Personalized Nutrition at B.Sc level. Each campus page lists its courses for 2027-28."],
-  ["Which university awards my degree?", "ITHS is an institute. The partner university at your campus awards your degree or diploma: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills and Scope Global Skills University at Bhopal."],
-  ["Is there a hostel?", "Yes. Mohali, Hoshiarpur and Shimla Hills have separate hostels for boys and girls, with mess, security and Wi-Fi. At Shimla Hills you can also come as a day scholar. Bhopal has a partner hostel outside the campus, with security and Wi-Fi, and students travel to the university."],
-  ["Can I visit a campus?", "Please call the campus before you travel. Ask whether a visit can be arranged and how to reach the campus from where you live. Each campus page gives its phone number. For general questions, call or WhatsApp the admission helpline on +91 76966 14978, Monday to Saturday, 9 am to 6 pm."],
+  ["Where does ITHS teach?", "ITHS teaches at six campuses: Mohali (Punjab) with Rayat Bahra University, Hoshiarpur (Punjab) with Rayat Bahra Professional University, Shimla Hills (Waknaghat, Himachal Pradesh) with Bahra University, Bhopal (Madhya Pradesh) with Scope Global Skills University, Vaishali (Bihar) with Dr. C.V. Raman University and Hazaribagh (Jharkhand) with AISECT University. Each campus page gives its courses and how to reach admissions."],
+  ["Are all courses taught at every campus?", "No. Mohali teaches all six departments. Clinical Embryology & ART is also taught at Hoshiarpur, Shimla Hills, Bhopal, Vaishali and Hazaribagh. Each campus page lists its courses for 2027-28."],
+  ["Which university awards my degree?", "ITHS is an institute. The partner university at your campus awards your degree or diploma: Rayat Bahra University at Mohali, Rayat Bahra Professional University at Hoshiarpur, Bahra University at Shimla Hills, Scope Global Skills University at Bhopal, Dr. C.V. Raman University at Vaishali and AISECT University at Hazaribagh."],
+  ["Is there a hostel?", "Yes. Mohali, Hoshiarpur and Shimla Hills have separate hostels for boys and girls, with mess, security and Wi-Fi. At Shimla Hills you can also come as a day scholar. Bhopal has a partner hostel outside the campus, with security and Wi-Fi, and students travel to the university. For Vaishali and Hazaribagh, ask an admissions counsellor."],
+  ["Can I visit a campus?", "Please call the admission helpline, +91 76966 14978, before you travel (Monday to Saturday, 9 am to 6 pm). Ask whether a visit can be arranged and how to reach the campus from where you live."],
 ] as const;
 
 const collectionData = {
@@ -128,7 +78,7 @@ const collectionData = {
   "@type": "CollectionPage",
   "@id": "https://ithsedu.in/campuses/#webpage",
   url: "https://ithsedu.in/campuses/",
-  name: "ITHS Campuses: Mohali, Hoshiarpur, Shimla, Bhopal",
+  name: "ITHS Campuses: Six Locations, Six Partner Universities",
   isPartOf: { "@id": "https://ithsedu.in/#website" },
   mainEntity: {
     "@type": "ItemList",
@@ -155,10 +105,10 @@ export function CampusesFinalPage() {
       <div className={`container ${styles.heroShell}`}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Our campuses</p>
-          <h1>Four campuses, each with a partner university</h1>
-          <p>ITHS teaches at Mohali, Hoshiarpur, Shimla Hills (Waknaghat) and Bhopal, each in collaboration with a partner university. The university at your campus awards your degree or diploma. ITHS also signed MoUs with Dr. C.V. Raman University, Vaishali, Bihar, and AISECT University, Hazaribagh, Jharkhand, for Clinical Embryology.</p>
+          <h1>Six campuses, each with a partner university</h1>
+          <p>ITHS teaches at Mohali, Hoshiarpur, Shimla Hills (Waknaghat), Bhopal, Vaishali and Hazaribagh, each in collaboration with a partner university. The university at your campus awards your degree or diploma.</p>
           <div className={styles.heroActions}><a href="#explore-campuses">Explore our campuses <SiteIcon name="arrowDown" /></a><Link href="/enquire/">Talk to admissions <SiteIcon name="arrowRight" /></Link></div>
-          <div className={styles.heroFacts}><span><strong>4 campuses</strong></span><span><strong>2 new university partners</strong></span><span><strong>6 departments</strong></span><span><strong>B.Sc to PhD</strong></span></div>
+          <div className={styles.heroFacts}><span><strong>6 campuses</strong></span><span><strong>6 partner universities</strong></span><span><strong>6 departments</strong></span><span><strong>B.Sc to PhD</strong></span></div>
         </div>
         <div className={styles.photoWall}>
           {campuses.map(campus => <Link href={campus.pending ? `#campus-${campus.key}` : `/campuses/${campus.key}/`} key={campus.key}>
@@ -171,7 +121,7 @@ export function CampusesFinalPage() {
 
     <section id="explore-campuses" className={styles.section}>
       <div className={`container ${styles.container}`}>
-        <header className={styles.sectionHead}><p className={styles.eyebrow}>Our campuses</p><h2>Choose your campus</h2><p>Each campus has its own partner university, courses, address and phone number.</p></header>
+        <header className={styles.sectionHead}><p className={styles.eyebrow}>Our campuses</p><h2>Choose your campus</h2><p>Each campus has its own partner university, courses and address.</p></header>
         <nav className={styles.jumpLinks} aria-label="Jump to a campus">{campuses.map(campus => <a href={`#campus-${campus.key}`} key={campus.key}>{campus.shortLabel}</a>)}</nav>
         <div className={styles.campusGrid}>
           {campuses.map(campus => <article className={styles.campusCard} id={`campus-${campus.key}`} key={campus.key}>
@@ -184,21 +134,13 @@ export function CampusesFinalPage() {
               <ul className={styles.courseList}>{campus.courses.map(course => <li key={course}>{course}</li>)}</ul></>}
               {campus.highlights.length > 0 && <><h4>Highlights</h4>
               <ul className={styles.highlightList}>{campus.highlights.map(item => <li key={item}><SiteIcon name="check" />{item}</li>)}</ul></>}
-              <address>{campus.address}</address>
+              {campus.address && <address>{campus.address}</address>}
               {campus.phone && <a className={styles.phone} href={`tel:${campus.phone.replaceAll(" ", "")}`}>Phone: {campus.phone}</a>}
-              <div className={styles.cardActions}>{campus.pending ? <a href={campus.map} target="_blank" rel="noopener noreferrer">View map <SiteIcon name="arrowRight" /></a> : <Link href={`/campuses/${campus.key}/`}>Explore campus <SiteIcon name="arrowRight" /></Link>}<Link href={`/enquire/?campus=${encodeURIComponent(campus.name)}`}>Enquire</Link></div>
+              <div className={styles.cardActions}><Link href={`/campuses/${campus.key}/`}>Explore campus <SiteIcon name="arrowRight" /></Link><Link href={`/enquire/?campus=${encodeURIComponent(campus.name)}`}>Enquire</Link></div>
             </div>
           </article>)}
         </div>
         <p className={styles.note}>Not every course runs at every campus. Each campus page lists the courses for 2027-28.</p>
-      </div>
-    </section>
-
-    <section className={styles.partners}>
-      <div className={`container ${styles.partnerGrid}`}>
-        <div><p className={styles.eyebrow}>New partners</p><h2>Two new university partners</h2></div>
-        <p>ITHS signed an MoU with Dr. C.V. Raman University, Vaishali, Bihar, on 2 December 2026, and with AISECT University, Hazaribagh, Jharkhand, on 3 December 2026, for the Department of Clinical Embryology. The course with both universities is Clinical Embryology; the levels, session and place of study are not announced yet.</p>
-        <Link href="/partnerships/university-partners/">Meet our partner universities <SiteIcon name="arrowRight" /></Link>
       </div>
     </section>
 

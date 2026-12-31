@@ -7,6 +7,8 @@ const siteUrl = "https://ithsedu.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const canonicalPages = allRoutePages.filter(({ href }) => {
+    if (["/about/approvals-and-recognition/", "/blog/", "/events/", "/placed-students/", "/wellness-studio/", "/iths-teachers-day-2026-celebration/", "/orientation-cum-induction-programme-2026-iths/", "/admissions/scholarships-iths-set/"].includes(href)) return false;
+    if (href.startsWith("/academics/")) return false;
     if (getCourseDestination(href) !== href) return false;
     return !href.startsWith("/research/") || isResearchPageAvailable(href, navigationPublication);
   });
@@ -19,8 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: href === "/admissions/" || href === "/academics/" || href === "/campuses/" ? 0.9 : 0.7,
     })),
     { url: `${siteUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${siteUrl}/iths-teachers-day-2026-celebration`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/orientation-cum-induction-programme-2026-iths`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   return [...new Map(pages.map(page => [page.url, page])).values()];

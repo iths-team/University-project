@@ -54,7 +54,6 @@ export function HomeCampuses() {
           const mapCampusLabel = campusLabel;
           const mapStateLabel = campus.location.split(",").slice(-1)[0].trim();
           const address = campusDetails[key].address;
-          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${campusLabel}, ${address}`)}`;
           const popupId = `campus-map-popup-${key}`;
 
           return (
@@ -74,9 +73,9 @@ export function HomeCampuses() {
               <div id={popupId} className={styles.popup} aria-hidden={!selected} inert={!selected}>
                 <button type="button" className={styles.popupClose} onClick={() => setSelectedCampus(null)} aria-label="Close campus details">×</button>
                 <strong>{campusLabel}, {campus.location.split(",").slice(-1)[0].trim()}</strong>
+                <p>{campusLabel}: ITHS in collaboration with {campus.partner}</p>
                 <Image className={styles.popupImage} src={campus.image} alt={`${campusLabel} campus`} width={360} height={220} />
-                <address>{address}</address>
-                <a className={styles.mapLink} href={mapsUrl} target="_blank" rel="noopener noreferrer">Open map location <span aria-hidden="true">↗</span></a>
+                {key !== "cvru" && key !== "aisect" && <address>{address}</address>}
                 <Link href={campus.href}>View campus <span aria-hidden="true">↗</span></Link>
               </div>
             </div>

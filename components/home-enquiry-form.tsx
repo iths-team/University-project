@@ -1,6 +1,7 @@
 "use client";
 
 import { SiteIcon } from "@/components/site-icon";
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site-config";
 
@@ -25,6 +26,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [age, setAge] = useState("");
+  const [fillingAs, setFillingAs] = useState("");
   const [countryId, setCountryId] = useState("IN");
   const [countrySearch, setCountrySearch] = useState("");
   const [countryNames, setCountryNames] = useState<Record<string, string>>({});
@@ -74,6 +76,7 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       setMessage("Thank you. Your enquiry has been sent.");
       form.reset();
       setAge("");
+      setFillingAs("");
       setCountryId("IN");
       setStudentPhone("");
       setGuardianPhone("");
@@ -92,19 +95,20 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       {variant === "home" ? <p>Tell us what you would like to study. A counsellor will call you back.</p> : <p>Call or WhatsApp <a href={`https://wa.me/${siteConfig.admissionsPhone.replaceAll(" ", "").replace("+", "")}`}>{siteConfig.admissionsPhone}</a> · Email <a href={`mailto:${siteConfig.admissionsEmail}`}>{siteConfig.admissionsEmail}</a></p>}
     </div>
     <div className="home-form-pair">
-      <label>Your full name<input name="name" autoComplete="name" minLength={2} maxLength={100} pattern="[A-Za-zÀ-ž][A-Za-zÀ-ž .'-]{1,99}" title="Enter a valid name using letters." placeholder="Enter your full name" required /></label>
-      {variant === "home"
-        ? <label>Your address<input name="address" type="text" autoComplete="street-address" maxLength={300} placeholder="Enter your address" required /></label>
-        : <label>Your age<input name="age" type="number" min="1" max="100" inputMode="numeric" required value={age} onChange={event => setAge(event.target.value)} /></label>}
+      <label>Who is filling in this form?<select name="role" value={fillingAs} onChange={event => setFillingAs(event.target.value)} required><option value="">Choose one</option><option value="Student">I am a student</option><option value="Parent or guardian">Parent or guardian</option></select></label>
+      <label>Your age<input name="age" type="number" min="1" max="100" inputMode="numeric" required value={age} onChange={event => setAge(event.target.value)} /></label>
     </div>
     <div className="home-form-pair">
+      <label>Your full name<input name="name" autoComplete="name" minLength={2} maxLength={100} pattern="[A-Za-zÀ-ž][A-Za-zÀ-ž .''-]{1,99}" title="Enter a valid name using letters." placeholder="Enter your full name" required /></label>
       <label>Mobile number<div className="home-phone-field"><details className="home-country-picker" onToggle={event => { if (event.currentTarget.open) event.currentTarget.querySelector<HTMLInputElement>(".home-country-search")?.focus(); }}><summary aria-label="Choose country calling code"><span>{selectedCountry[0]} {countryCode}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></summary><div className="home-country-list"><input className="home-country-search" type="search" aria-label="Search countries" placeholder="Type a country, then press Enter" value={countrySearch} onChange={event => setCountrySearch(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); if (matchingCountries[0]) { const [country] = matchingCountries[0]; setCountryId(country); setCountrySearch(""); event.currentTarget.closest("details")?.removeAttribute("open"); } } if (event.key === "Escape") { setCountrySearch(""); event.currentTarget.closest("details")?.removeAttribute("open"); } }} />{matchingCountries.map(([country, flag, code]) => <button type="button" key={country} onClick={event => { setCountryId(country); setCountrySearch(""); event.currentTarget.closest("details")?.removeAttribute("open"); }}>{flag} <span>{countryNames[country] ?? country}</span> <small>({code})</small></button>)}{matchingCountries.length === 0 && <span className="home-country-empty">No matching country</span>}</div></details><input name="phone" type="tel" autoComplete="tel-national" inputMode="numeric" pattern="[0-9]{6,14}" maxLength={14} placeholder="Mobile number" required value={studentPhone} onChange={event => setStudentPhone(event.target.value.replace(/\D/g, ""))} /></div></label>
-      <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
     </div>
-    <label>Course of interest<select name="programme" defaultValue="Not sure yet" required>{courses.map(course => <option key={course}>{course}</option>)}</select></label>
+    <div className="home-form-pair">
+      <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
+      <label>Course of interest<select name="programme" defaultValue="Not sure yet" required>{courses.map(course => <option key={course}>{course}</option>)}</select></label>
+    </div>
     <div className="home-form-pair">
       <label>Level <small>(optional)</small><select name="level" defaultValue=""><option value="">Choose a level</option>{["B.Sc", "M.Sc", "PG Diploma", "PhD", "Not sure yet"].map(level => <option key={level}>{level}</option>)}</select></label>
-      <label>Preferred campus <small>(optional)</small><select name="campus" defaultValue="Not sure yet"><option>Not sure yet</option><option>Mohali</option><option>Hoshiarpur</option><option>Shimla Hills (Waknaghat)</option><option>Bhopal</option></select></label>
+      <label>Preferred campus <small>(optional)</small><select name="campus" defaultValue="Not sure yet"><option>Not sure yet</option><option>Mohali</option><option>Hoshiarpur</option><option>Shimla Hills (Waknaghat)</option><option>Bhopal</option><option>Vaishali</option><option>Hazaribagh</option></select></label>
     </div>
     {underEighteen && <fieldset className="home-guardian-fields">
       <legend>Parent or guardian details (student under 18)</legend>
@@ -115,7 +119,9 @@ export function HomeEnquiryForm({ variant = "home" }: { variant?: "home" | "enqu
       <label className="home-consent"><input type="checkbox" name="guardianConsent" value="on" required /><span>My parent or guardian knows I am filling in this form. I understand that ITHS will not call or message me until my parent or guardian contacts ITHS and gives consent.</span></label>
     </fieldset>}
     {!underEighteen && <fieldset className="home-consent-options">
-      <label className="home-consent"><input type="checkbox" name="consent" value="on" required /><span>I agree that ITHS may contact me about this enquiry.</span></label>
+      <label className="home-consent"><input type="checkbox" name="consent" value="on" /><span>I agree that ITHS may call me about my enquiry.</span></label>
+      <label className="home-consent"><input type="checkbox" name="whatsappConsent" value="on" /><span>I agree that ITHS may message me on WhatsApp about my enquiry.</span></label>
+      <p><Link href="/privacy-policy/">Read our privacy notice.</Link></p>
     </fieldset>}
     <button className="button button-red home-enquiry-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending..." : "Send enquiry"} <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></button>
     {variant === "home" && <small className="home-form-note">Or call the admission helpline on <a href={`tel:${siteConfig.admissionsPhone.replaceAll(" ", "")}`}>{siteConfig.admissionsPhone}</a>.</small>}

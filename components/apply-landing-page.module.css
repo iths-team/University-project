@@ -46,17 +46,19 @@
 .formTag { color: #ffb8be; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
 .formHeading h2 { margin: 10px 0 0; color: white; font-family: inherit; font-size: 28px; font-weight: 700; letter-spacing: -.035em; }
 .formHeading p { margin: 9px 0 0; color: #d6d8e9; font-size: 13px; }
-.form { display: grid; gap: 16px; padding: 25px; scroll-margin-top: 120px; }
+.form { display: grid; gap: 12px; padding: 22px; scroll-margin-top: 120px; }
 .form label { display: block; min-width: 0; color: #36435b; font-size: 12px; font-weight: 600; }
 .form label > span:not(:last-child) { color: #cf1420; }
-.form input:not([type="checkbox"]):not([type="radio"]), .form select { display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: 7px; padding: 11px 12px; border: 1px solid #dce2eb; border-radius: 7px; background: #fff; color: #1a1a41; font-size: 14px; }
+.form label > small { color: #69778b; font-size: inherit; font-weight: 400; }
+.form input:not([type="checkbox"]):not([type="radio"]), .form select { display: block; width: 100%; min-width: 0; min-height: 42px; margin-top: 5px; padding: 9px 11px; border: 1px solid #dce2eb; border-radius: 7px; background: #fff; color: #1a1a41; font-size: 14px; }
 .form .fieldset, .guardianFields { margin: 0; padding: 0; border: 0; }
 .form .fieldset legend, .guardianFields legend { margin-bottom: 8px; color: #36435b; font-size: 12px; font-weight: 600; }
 .form .fieldset legend span, .guardianFields legend span { color: #cf1420; }
 .roleOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .form .radioLabel { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid #dce2eb; border-radius: 7px; background: #fff; color: #1a1a41; font-size: 13px; font-weight: 600; cursor: pointer; }
 .radioLabel input { width: 16px; height: 16px; margin: 0; accent-color: #1a1a41; }
-.guardianFields { display: grid; gap: 14px; padding: 14px; border: 1px solid #d5dfec; border-radius: 9px; background: #eef4fb; }
+.guardianFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; border: 1px solid #d5dfec; border-radius: 9px; background: #eef4fb; }
+.guardianFields legend, .guardianNotice, .guardianFields .consent { grid-column: 1 / -1; }
 .guardianNotice { margin: 0; color: #1a1a41; font-size: 12px; line-height: 1.6; }
 .consentGroup { display: grid; gap: 10px; }
 .helplineNote { margin: 0; text-align: center; color: #536179; font-size: 12px; }
@@ -64,9 +66,20 @@
 .form input::placeholder { color: #929baa; }
 .form select:disabled { background: #edf0f5; color: #929baa; }
 .form input:focus-visible, .form select:focus-visible { outline: 2px solid #cf1420; outline-offset: 2px; }
-.phone { display: flex; min-width: 0; align-items: center; overflow: hidden; margin-top: 7px; border: 1px solid #dce2eb; border-radius: 7px; background: white; }
+.phone { display: flex; min-width: 0; align-items: center; overflow: visible; margin-top: 7px; border: 1px solid #dce2eb; border-radius: 7px; background: white; }
 .phone > span { flex: 0 0 auto; padding-left: 12px; color: #536179; font-size: 13px; }
 .phone input:not([type="checkbox"]) { flex: 1 1 auto; width: 0; min-width: 0; margin-top: 0; border: 0; border-radius: 0 6px 6px 0; }
+.form .phone input:not([type="checkbox"]):not([type="radio"]) { min-height: 40px; margin: 0; padding: 9px 10px; border: 0; border-radius: 0 6px 6px 0; background: transparent; box-shadow: none; }
+.countryPicker { position: relative; flex: 0 0 auto; }
+.countryPicker summary { display: flex; min-height: 40px; align-items: center; gap: 6px; padding: 0 9px 0 12px; border-right: 1px solid #e2e7ef; color: #1a1a41; font-size: 13px; font-weight: 600; list-style: none; cursor: pointer; }
+.countryPicker summary::-webkit-details-marker { display: none; }
+.countryPicker summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.countryList { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; display: grid; width: min(300px, calc(100vw - 48px)); max-height: 270px; gap: 2px; overflow-y: auto; padding: 8px; border: 1px solid #dce2eb; border-radius: 9px; background: #fff; box-shadow: 0 12px 28px #15233a26; }
+.form .phone .countrySearch { position: sticky; top: 0; min-height: 36px; margin: 0 0 4px; padding: 7px 9px; border: 1px solid #dce2eb; border-radius: 6px; background: #fff; font-size: 13px; }
+.countryList button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 36px; padding: 6px 8px; border: 0; border-radius: 5px; background: #fff; color: #1a1a41; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.countryList button:hover, .countryList button:focus-visible { background: #f0f4fa; outline: none; }
+.countryList button small { color: #69778b; font-size: 11px; }
+.countryEmpty { padding: 10px 8px; color: #69778b; font-size: 12px; }
 .phone:focus-within { border-color: #cf1420; box-shadow: 0 0 0 2px #cf142033; }
 .phone input:focus-visible { outline: none; }
 .pair { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
@@ -104,7 +117,9 @@
   .photo { height: 190px; }
   .cardBody { padding: 18px; }
   .formHeading { padding: 23px 20px; }
-  .form { padding: 20px; gap: 17px; }
+  .form { padding: 20px; gap: 14px; }
   .pair { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .guardianFields { grid-template-columns: minmax(0, 1fr); }
+  .guardianFields legend, .guardianNotice, .guardianFields .consent { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }

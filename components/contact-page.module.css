@@ -70,7 +70,12 @@
 .formCard :global(.admission-enquiry-form .form-button) { width:100%; margin-top:6px; }
 .formCard :global(.contact-message-form) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 15px; margin-top:18px; }
 .formCard :global(.contact-message-form > label) { margin:0; }
-.formCard :global(.contact-message-form > label:nth-of-type(6)) { grid-column:1 / -1; }
+.formCard :global(.contact-message-form > label:nth-of-type(7)),
+.formCard :global(.contact-message-form > label:nth-of-type(8)) { grid-column:1 / -1; }
+.formCard :global(.contact-message-form > fieldset) { display:grid; min-width:0; grid-column:1 / -1; gap:7px; margin:0; padding:0; border:0; }
+.formCard :global(.contact-message-form .consent-label) { display:flex; align-items:center; gap:8px; margin:0; color:#536179; font-size:12px; font-weight:400; line-height:1.4; }
+.formCard :global(.contact-message-form .consent-label input) { flex:0 0 16px; width:16px; height:16px; min-height:16px; margin:0; padding:0; border:0; accent-color:#102748; }
+.formCard :global(.contact-message-form fieldset > a) { color:#244a76; font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 .formCard :global(.contact-message-form .form-button),.formCard :global(.contact-message-form .form-message) { grid-column:1 / -1; }
 .campusSection { padding-block:52px 0; background:#f5f7fb; }
 .campusSection .sectionHeading { margin-bottom:18px; }
@@ -106,30 +111,32 @@
 }
 
 /* Custom contact enquiry form */
-.formCard { position:relative; overflow:hidden; padding:clamp(24px,3vw,36px); border-color:#dce4ed; border-radius:22px; background:linear-gradient(145deg,#fff 0%,#fbfcfe 100%); box-shadow:0 24px 60px #10274816; }
+.formCard { position:relative; overflow:hidden; padding:clamp(22px,2.5vw,30px); border-color:#dce4ed; border-radius:22px; background:linear-gradient(145deg,#fff 0%,#fbfcfe 100%); box-shadow:0 24px 60px #10274816; }
 .formCard::before { position:absolute; top:0; right:0; left:0; height:4px; background:linear-gradient(90deg,#102748 0%,#42658e 46%,#e8eef6 100%); content:""; }
 .formHeading .eyebrow { color:#102748; }
-.formHeading { align-items:center; padding-bottom:21px; }
+.formHeading { align-items:center; padding-bottom:15px; }
 .formHeading h2 { font-size:clamp(25px,2.5vw,31px); letter-spacing:-.035em; }
 .formHeading > span { padding:7px 11px; border:1px solid #e1e8f0; border-radius:999px; background:#f7f9fc; color:#637087; font-size:10px; font-weight:700; }
-.formCard :global(.contact-message-form) { gap:17px 16px; margin-top:24px; }
+.formCard :global(.contact-message-form) { gap:11px 14px; margin-top:16px; }
 .formCard :global(.contact-message-form > label) { align-content:start; gap:7px; color:#253751; font-size:12px; font-weight:700; }
 .formCard :global(.contact-message-form > label > span) { display:flex; align-items:center; gap:4px; }
 .formCard :global(.contact-message-form > label b) { color:#d7192d; font-size:13px; }
 .formCard :global(.contact-message-form input),
 .formCard :global(.contact-message-form select),
-.formCard :global(.contact-message-form textarea) { min-height:51px; padding:13px 15px; border:1px solid #dce4ed; border-radius:10px; outline:none; background:#f8fafc; color:#172b47; font:inherit; font-size:13px; line-height:1.5; transition:border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+.formCard :global(.contact-message-form textarea) { min-height:43px; padding:10px 12px; border:1px solid #dce4ed; border-radius:9px; outline:none; background:#f8fafc; color:#172b47; font:inherit; font-size:13px; line-height:1.4; transition:border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+.formCard :global(.contact-message-form input:not([type="checkbox"]):not([type="radio"])),
+.formCard :global(.contact-message-form select) { min-height:43px; }
 .formCard :global(.contact-message-form input::placeholder),
 .formCard :global(.contact-message-form textarea::placeholder) { color:#929daf; opacity:1; }
 .formCard :global(.contact-message-form select) { appearance:none; padding-right:42px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%2357657c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 15px center; cursor:pointer; }
-.formCard :global(.contact-message-form textarea) { min-height:76px; resize:vertical; }
-.formCard :global(.contact-message-form input:hover),
+.formCard :global(.contact-message-form textarea) { min-height:64px; resize:vertical; }
+.formCard :global(.contact-message-form input:not([type="checkbox"]):not([type="radio"]):hover),
 .formCard :global(.contact-message-form textarea:hover) { border-color:#bfcbd9; background:#fff; }
 .formCard :global(.contact-message-form select:hover) { border-color:#bfcbd9; background-color:#fff; }
-.formCard :global(.contact-message-form input:focus),
+.formCard :global(.contact-message-form input:not([type="checkbox"]):not([type="radio"]):focus),
 .formCard :global(.contact-message-form textarea:focus) { border-color:#244a76; outline:3px solid #244a7618; background:#fff; box-shadow:0 0 0 1px #244a7630; }
 .formCard :global(.contact-message-form select:focus) { border-color:#244a76; outline:3px solid #244a7618; background-color:#fff; box-shadow:0 0 0 1px #244a7630; }
-.formCard :global(.contact-message-form .form-button) { display:inline-flex; min-height:54px; align-items:center; justify-content:center; gap:14px; margin-top:2px; border:0; border-radius:10px; background:linear-gradient(100deg,#102748,#244a76); box-shadow:0 10px 22px #10274828; color:#fff; font-size:14px; font-weight:800; letter-spacing:.01em; transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; cursor:pointer; }
+.formCard :global(.contact-message-form .form-button) { display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:14px; margin-top:1px; border:0; border-radius:9px; background:linear-gradient(100deg,#102748,#244a76); box-shadow:0 8px 18px #10274822; color:#fff; font-size:14px; font-weight:800; letter-spacing:.01em; transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; cursor:pointer; }
 .formCard :global(.contact-message-form .form-button svg) { width:17px; height:17px; transition:transform .2s ease; }
 .formCard :global(.contact-message-form .form-button:hover) { transform:translateY(-2px); box-shadow:0 14px 28px #10274838; filter:saturate(1.08); }
 .formCard :global(.contact-message-form .form-button:hover svg) { transform:translateX(3px); }

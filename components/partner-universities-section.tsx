@@ -108,13 +108,6 @@ export function PartnerUniversitiesSection() {
             </div>
           ))}
         </div>
-        <div className={styles.partnerUpdate}>
-          <div>
-            <p className={styles.updateEyebrow}>New partners, December 2026</p>
-            <p>ITHS signed MoUs with Dr. C.V. Raman University and AISECT University for Clinical Embryology. Course levels, session and place of study are not announced yet.</p>
-          </div>
-          <Link href="/partnerships/university-partners/">See all six university partners <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
-        </div>
       </div>
     </section>
   );

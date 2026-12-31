@@ -110,7 +110,7 @@ const overviewRoutes: { title: string; href: string; text: string; icon: SiteIco
   { title: "Eligibility", href: "/admissions/eligibility/", text: "Who can apply, level by level.", icon: "shield" },
   { title: "How to apply", href: "/admissions/how-to-apply/", text: "The five steps and the documents.", icon: "arrowRight" },
   { title: "Important dates", href: "/admissions/important-dates/", text: "What is announced so far.", icon: "clock" },
-  { title: "ITHS-SET scholarship", href: "/iths-set/", text: "A free, optional scholarship test.", icon: "award" },
+  { title: "ITHS-SET scholarship", href: "/iths-set/", text: "An optional scholarship test (fee ₹99).", icon: "award" },
   { title: "For parents", href: "/admissions/for-parents/", text: "Questions families ask.", icon: "users" },
   { title: "Apply online", href: "/apply/", text: "Choose a campus and send your details.", icon: "clipboardCheck" },
 ];
@@ -119,7 +119,7 @@ const overviewFacts: readonly [string, string][] = [
   ["Session", "2027-28"],
   ["Levels", "B.Sc, M.Sc, PG Diploma and PhD"],
   ["Entrance test", "None for the B.Sc, M.Sc and PG Diploma. PhD admission includes an entrance test and an interview"],
-  ["Scholarship", "ITHS-SET, a free and optional test, with scholarships up to ₹1 Lakh"],
+  ["Scholarship", "ITHS-SET, an optional test (fee ₹99), with scholarships up to ₹1 Lakh"],
   ["Degree or diploma", "Awarded by the partner university at your campus"],
   ["Help", "Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm"],
 ];
@@ -129,6 +129,8 @@ const overviewCampuses = [
   { title: "Hoshiarpur", partner: campusDetails.hoshiarpur.partner, href: "/campuses/hoshiarpur/", image: campusDetails.hoshiarpur.image },
   { title: "Shimla Hills (Waknaghat)", partner: campusDetails.shimla.partner, href: "/campuses/shimla-hills/", image: campusDetails.shimla.image },
   { title: "Bhopal", partner: campusDetails.bhopal.partner, href: "/campuses/bhopal/", image: campusDetails.bhopal.image },
+  { title: "Vaishali", partner: "Dr. C.V. Raman University", href: "/campuses/vaishali/", image: "/home/campus-cvru.jpg" },
+  { title: "Hazaribagh", partner: "AISECT University", href: "/campuses/hazaribagh/", image: "/home/campus-aisect.webp" },
 ];
 
 const overviewQuestions: readonly (readonly [string, string])[] = [
@@ -146,7 +148,7 @@ const overviewQuestions: readonly (readonly [string, string])[] = [
   ],
   [
     "What are the fees?",
-    "Fee details come from an admissions counsellor, for your course and campus. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm. You can also take ITHS-SET, a free scholarship test, for a scholarship of up to ₹1 Lakh.",
+    "Fee details come from an admissions counsellor, for your course and campus. Call or WhatsApp +91 76966 14978, Monday to Saturday, 9 am to 6 pm. You can also take ITHS-SET, a scholarship test (fee ₹99), for a scholarship of up to ₹1 Lakh.",
   ],
 ];
 
@@ -163,7 +165,7 @@ export function AdmissionsOverviewPage() {
       <Hero
         eyebrow="Admissions · 2027-28"
         title="Admissions 2027-28"
-        intro="ITHS teaches courses from B.Sc to PhD in six departments, at four campuses. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma. An admissions counsellor helps you with courses, eligibility and campus choice."
+        intro="ITHS teaches courses from B.Sc to PhD in six departments, at six campuses. There is no entrance test for admission to the B.Sc, M.Sc and PG Diploma. An admissions counsellor helps you with courses, eligibility and campus choice."
         image="/admissions/admissions-overview-hero.png"
         imagePosition="center 58%"
       />
@@ -222,9 +224,9 @@ export function AdmissionsOverviewPage() {
             <div className={styles.campusIntro}>
               <p className={styles.eyebrow}>Study locations</p>
               <h2 id="admissions-campuses-title">Find your campus</h2>
-              <p>ITHS teaches at four campuses. Not every course runs at every campus.</p>
+              <p>ITHS teaches at six campuses. Not every course runs at every campus.</p>
               <span className={styles.campusCount}>
-                <SiteIcon name="university" />4 campuses
+                <SiteIcon name="university" />6 campuses
               </span>
             </div>
             <div className={styles.campusGrid}>
@@ -302,7 +304,7 @@ const bscQuestions: readonly (readonly [string, string])[] = [
   ],
   [
     "Is there an entrance test for the B.Sc?",
-    "No. There is no entrance test for admission to the B.Sc. ITHS-SET is an optional, free scholarship test for scholarships of up to ₹1 Lakh, and admission does not depend on it.",
+    "No. There is no entrance test for admission to the B.Sc. ITHS-SET is an optional scholarship test (fee ₹99) for scholarships of up to ₹1 Lakh, and admission does not depend on it.",
   ],
 ];
 
@@ -903,7 +905,7 @@ const parentQuestions: readonly (readonly [string, string])[] = [
   ],
   [
     "What are the fees, and is there a scholarship?",
-    "Fee details come from an admissions counsellor, for the course and campus. ITHS-SET is a free, optional scholarship test with scholarships up to ₹1 Lakh; the amount depends on the score. Admission does not depend on ITHS-SET.",
+    "Fee details come from an admissions counsellor, for the course and campus. ITHS-SET is an optional scholarship test (fee ₹99) with scholarships up to ₹1 Lakh; the amount depends on the score. Admission does not depend on ITHS-SET.",
   ],
   [
     "My child is under 18. Can they enquire?",
@@ -1033,8 +1035,8 @@ export function IthsSetPage() {
       <JsonLd
         data={rootStructuredData(
           "/iths-set/",
-          "ITHS-SET: Free Scholarship Test | ITHS",
-          "ITHS-SET is a free, optional online scholarship test: 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it. Apply by May 2027.",
+          "ITHS-SET: Scholarship Test, Up to ₹1 Lakh | ITHS",
+          "ITHS-SET is an optional online scholarship test: fee ₹99, 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it.",
           "ITHS-SET",
         )}
       />

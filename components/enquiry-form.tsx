@@ -1,5 +1,6 @@
 "use client";
 import { SiteIcon } from "@/components/site-icon";
+import Link from "next/link";
 
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -61,6 +62,7 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [topic, setTopic] = useState("admissions");
+  const [age, setAge] = useState("");
 
   useEffect(() => {
     const requestedTopic = new URLSearchParams(window.location.search).get("topic");
@@ -101,23 +103,29 @@ export function AdmissionEnquiryForm({ variant = "admissions" }: AdmissionEnquir
   }
 
   if (variant === "contact") return <form key={formKey} className="enquiry-form admission-enquiry-form contact-message-form" onSubmit={handleSubmit}>
+    <label><span>Who is filling in this form? <b>*</b></span><select name="role" defaultValue="" required><option value="">Choose one</option><option value="Student">I am a student</option><option value="Parent or guardian">Parent or guardian</option></select></label>
+    <label><span>Your age <b>*</b></span><input name="age" type="number" min="1" max="100" required value={age} onChange={event => setAge(event.target.value)} /></label>
     <label><span>Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter Your Name" required /></label>
     <label><span>Phone number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="10-digit mobile number" required /></label>
     <label><span>Email address <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" required /></label>
-    <label><span>Programme of interest</span><select name="programme" defaultValue=""><option value="">Choose a programme</option>{admissionProgrammes.map(programme => <option key={programme}>{programme}</option>)}</select></label>
-    <label><span>Preferred campus</span><select name="campus" defaultValue=""><option value="">Choose a campus</option>{["Mohali", "Hoshiarpur", "Shimla Hills (Waknaghat)", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    <label><span>Programme of interest</span><select name="programme" defaultValue=""><option value="">Choose a programme</option>{admissionProgrammes.filter(programme => !programme.includes("B.Tech")).map(programme => <option key={programme}>{programme}</option>)}</select></label>
+    <label><span>Preferred campus</span><select name="campus" defaultValue=""><option value="">Choose a campus</option>{["Mohali", "Hoshiarpur", "Shimla Hills (Waknaghat)", "Bhopal", "Vaishali", "Hazaribagh"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    {Number(age) < 18 && age !== "" ? <fieldset className="home-guardian-fields"><legend>Parent or guardian details (student under 18)</legend><label>Parent or guardian&apos;s full name<input name="guardianName" minLength={2} maxLength={100} required /></label><label>Relationship<select name="guardianRelationship" defaultValue="" required><option value="" disabled>Select relationship</option><option>Parent</option><option>Legal guardian</option></select></label><label>Parent or guardian&apos;s own mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required /></label><label className="consent-label"><input name="guardianConsent" type="checkbox" required /> My parent or guardian knows I am filling in this form.</label><Link href="/privacy-policy/">Read our privacy notice.</Link></fieldset> : <fieldset className="home-consent-options"><label className="consent-label"><input name="consent" type="checkbox" /> I agree that ITHS may call me about my enquiry.</label><label className="consent-label"><input name="whatsappConsent" type="checkbox" /> I agree that ITHS may message me on WhatsApp about my enquiry.</label><Link href="/privacy-policy/">Read our privacy notice.</Link></fieldset>}
     <label><span>Message</span><textarea name="message" rows={3} maxLength={1500} placeholder="Enter Your Message" /></label>
     <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : <>Send my enquiry <SiteIcon name="arrowRight" /></>}</button>
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
   </form>;
 
   return <form key={formKey} className="enquiry-form admission-enquiry-form" onSubmit={handleSubmit}>
+    <label><span>Who is filling in this form? <b>*</b></span><select name="role" defaultValue="" required><option value="" disabled>Choose one</option><option value="Student">I am a student</option><option value="Parent or guardian">Parent or guardian</option></select></label>
+    <label><span>Your age <b>*</b></span><input name="age" type="number" min="1" max="100" required value={age} onChange={event => setAge(event.target.value)} /></label>
     <label><span>Full Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Enter your full name" required /></label>
     <label><span>Email Address <b>*</b></span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="Enter your email address" required /></label>
     <label><span>Phone Number <b>*</b></span><input name="phone" type="tel" autoComplete="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="10-digit mobile number" required /></label>
     <label><span>Program of Interest <b>*</b></span><select name="programme" defaultValue="" required><option value="" disabled>Select a program</option>{admissionProgrammes.filter(programme => !programme.includes("B.Tech")).map(programme => <option key={programme}>{programme}</option>)}</select></label>
     <label><span>Level <b>*</b></span><select name="level" defaultValue="" required><option value="" disabled>Select a level</option>{["B.Sc.", "M.Sc.", "PG Diploma", "Ph.D."].map(level => <option key={level}>{level}</option>)}</select></label>
-    <label><span>Preferred Campus <b>*</b></span><select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option>{["Mohali", "Hoshiarpur", "Shimla Hills (Waknaghat)", "Bhopal"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    <label><span>Preferred Campus <b>*</b></span><select name="campus" defaultValue="" required><option value="" disabled>Select a campus</option>{["Mohali", "Hoshiarpur", "Shimla Hills (Waknaghat)", "Bhopal", "Vaishali", "Hazaribagh"].map(campus => <option key={campus}>{campus}</option>)}</select></label>
+    {Number(age) < 18 && age !== "" ? <fieldset className="home-guardian-fields"><legend>Parent or guardian details (student under 18)</legend><label>Parent or guardian&apos;s full name<input name="guardianName" minLength={2} maxLength={100} required /></label><label>Relationship<select name="guardianRelationship" defaultValue="" required><option value="" disabled>Select relationship</option><option>Parent</option><option>Legal guardian</option></select></label><label>Parent or guardian&apos;s own mobile number<input name="guardianPhone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} required /></label><label className="consent-label"><input name="guardianConsent" type="checkbox" required /> My parent or guardian knows I am filling in this form.</label><Link href="/privacy-policy/">Read our privacy notice.</Link></fieldset> : <fieldset className="home-consent-options"><label className="consent-label"><input name="consent" type="checkbox" /> I agree that ITHS may call me about my enquiry.</label><label className="consent-label"><input name="whatsappConsent" type="checkbox" /> I agree that ITHS may message me on WhatsApp about my enquiry.</label><Link href="/privacy-policy/">Read our privacy notice.</Link></fieldset>}
     <label><span>Your Message</span><textarea name="message" rows={4} maxLength={1500} placeholder="Share your question (optional)" /></label>
     <button className="button button-primary form-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Submit enquiry"}</button>
     {message && <p className={`form-message form-${messageType}`} role={messageType === "error" ? "alert" : "status"}>{message}</p>}

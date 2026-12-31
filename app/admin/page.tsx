@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
 import { AdminDeleteButton } from "@/components/admin-delete-button";
 import { AdminApplicationEditor, AdminEnquiryDetails } from "@/components/admin-record-actions";
 import { AdminSignOutButton } from "@/components/admin-signout-button";
+import { AdminLatestUpdates } from "@/components/admin-latest-updates";
+import { AdminChatbotContent } from "@/components/admin-chatbot-content";
+import { defaultChatbotContent } from "@/lib/chatbot-content-default";
 import { getAdminDataClient, getAdminSession, isAdminEmail } from "@/lib/supabase/admin";
 import { cloudinarySignedImageUrl, parseCloudinaryRef } from "@/lib/cloudinary";
 import styles from "./page.module.css";
@@ -25,7 +28,7 @@ function NavIcon({ kind }: { kind: "overview" | "applications" | "documents" | "
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ view?: string; q?: string; status?: string; form?: string }> }) {
   const params = await searchParams;
   const requestedView = params.view;
-  const view = ["overview", "applications", "documents", "enquiries"].includes(requestedView || "") ? requestedView! : "overview";
+  const view = ["overview", "applications", "documents", "enquiries", "updates", "chatbot"].includes(requestedView || "") ? requestedView! : "overview";
   const search = (params.q || "").replace(/[^a-zA-Z0-9 @._+-]/g, "").trim().slice(0, 80);
   const { user } = await getAdminSession();
   if (!user || !isAdminEmail(user.email)) redirect("/admin/login");
@@ -37,6 +40,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   let applicationsQuery = supabase.from("applications").select("id, reference, full_name, phone, email, programme, course, campus, status, created_at").order("created_at", { ascending: false }).limit(1000);
   let enquiriesQuery = supabase.from("enquiries").select("id, form_type, full_name, phone, email, programme, campus, city, level, message, created_at").order("created_at", { ascending: false }).limit(1000);
   const documentsQuery = supabase.from("application_documents").select("id, application_id, original_name, storage_path, mime_type, size_bytes, created_at").order("created_at", { ascending: false }).limit(1000);
+  const updatesQuery = supabase.from("latest_updates").select("id,title,href,position,active").order("position", { ascending: true });
+  const chatbotConfigQuery = supabase.from("chatbot_config").select("title,subtitle,welcome_text,welcome_actions,fallback_text,fallback_actions,input_placeholder").eq("id", 1).maybeSingle();
+  const chatbotTopicsQuery = supabase.from("chatbot_topics").select("id,label,icon,keywords,response,actions,position,active").order("position", { ascending: true });
   if (view === "applications") {
     if (search) applicationsQuery = applicationsQuery.or(`full_name.ilike.%${search}%,reference.ilike.%${search}%,email.ilike.%${search}%,course.ilike.%${search}%`);
   }
@@ -44,7 +50,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     if (search) enquiriesQuery = enquiriesQuery.or(`full_name.ilike.%${search}%,email.ilike.%${search}%`);
     if (params.form && ["contact", "admissions", "iths_set"].includes(params.form)) enquiriesQuery = enquiriesQuery.eq("form_type", params.form);
   }
-  const [{ data: applications, error: applicationsError }, { data: enquiries, error: enquiriesError }, { data: documents, error: documentsError }] = await Promise.all([applicationsQuery, enquiriesQuery, documentsQuery]);
+  const [{ data: applications, error: applicationsError }, { data: enquiries, error: enquiriesError }, { data: documents, error: documentsError }, { data: updates, error: updatesError }, { data: chatbotConfig, error: chatbotConfigError }, { data: chatbotTopics, error: chatbotTopicsError }] = await Promise.all([applicationsQuery, enquiriesQuery, documentsQuery, updatesQuery, chatbotConfigQuery, chatbotTopicsQuery]);
   const applicationNames = new Map((applications ?? []).map(application => [application.id, application.full_name]));
   const normalizedDocumentSearch = search.toLocaleLowerCase("en-IN");
   const docs = (documents ?? []).filter(doc => !normalizedDocumentSearch
@@ -57,7 +63,24 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   })) : [];
   const signedUrls = new Map(signedResults);
 
-  const title = view === "applications" ? "Applications" : view === "documents" ? "Uploaded documents" : view === "enquiries" ? "Enquiries" : "Overview";
+  const title = view === "applications" ? "Applications" : view === "documents" ? "Uploaded documents" : view === "enquiries" ? "Enquiries" : view === "updates" ? "Latest updates" : view === "chatbot" ? "Chatbot" : "Overview";
+  const chatbotSettings = chatbotConfig ? {
+    title: chatbotConfig.title,
+    subtitle: chatbotConfig.subtitle,
+    welcomeText: chatbotConfig.welcome_text,
+    welcomeActions: chatbotConfig.welcome_actions,
+    fallbackText: chatbotConfig.fallback_text,
+    fallbackActions: chatbotConfig.fallback_actions,
+    inputPlaceholder: chatbotConfig.input_placeholder,
+  } : {
+    title: defaultChatbotContent.title,
+    subtitle: defaultChatbotContent.subtitle,
+    welcomeText: defaultChatbotContent.welcomeText,
+    welcomeActions: defaultChatbotContent.welcomeActions,
+    fallbackText: defaultChatbotContent.fallbackText,
+    fallbackActions: defaultChatbotContent.fallbackActions,
+    inputPlaceholder: defaultChatbotContent.inputPlaceholder,
+  };
   return (
     <main className={styles.layout}>
       <aside className={styles.sidebar}>
@@ -68,6 +91,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <Link className={view === "applications" ? styles.active : ""} href="/admin?view=applications"><NavIcon kind="applications" /><span>Applications</span></Link>
           <Link className={view === "documents" ? styles.active : ""} href="/admin?view=documents"><NavIcon kind="documents" /><span>Documents</span></Link>
           <Link className={view === "enquiries" ? styles.active : ""} href="/admin?view=enquiries"><NavIcon kind="enquiries" /><span>Enquiries</span></Link>
+          <Link className={view === "updates" ? styles.active : ""} href="/admin?view=updates"><NavIcon kind="overview" /><span>Latest updates</span></Link>
+          <Link className={view === "chatbot" ? styles.active : ""} href="/admin?view=chatbot"><NavIcon kind="enquiries" /><span>Chatbot</span></Link>
         </nav>
         <div className={styles.sidebarBottom}>
           <p className={styles.accountLabel}>SIGNED IN</p>
@@ -80,6 +105,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className={styles.workspace}>
         <header className={styles.topbar}><div><p className={styles.eyebrow}>ITHS <span aria-hidden="true">/</span> ADMINISTRATION</p><h1>{title}</h1></div><span className={styles.secure}><i aria-hidden="true" />Admin account</span></header>
         <div className={styles.content}>
+          {view === "updates" && (updatesError ? <section className={styles.panel}><p className={styles.empty}>Run `supabase/latest-updates.sql` in the Supabase SQL Editor, then refresh this page.</p></section> : <AdminLatestUpdates initial={updates ?? []} />)}
+          {view === "chatbot" && (chatbotConfigError || chatbotTopicsError ? <section className={styles.panel}><p className={styles.empty}>Run `supabase/chatbot-content.sql` in the Supabase SQL Editor, then refresh this page.</p></section> : <AdminChatbotContent initialSettings={chatbotSettings} initialTopics={chatbotTopics ?? []} />)}
           {view === "overview" && <>
             <div className={styles.stats}>
               <Link className={styles.appStat} href="/admin?view=applications"><span className={styles.statIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span className={styles.statCopy}><small>APPLICATIONS</small><strong>{applications?.length ?? 0}</strong><span>View applicant records <b aria-hidden="true">→</b></span></span></Link>

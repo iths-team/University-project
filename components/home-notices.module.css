@@ -99,6 +99,71 @@
   text-decoration: none;
 }
 
+.highlight {
+  display: inline-block;
+  margin-inline: 3px;
+  padding: 3px 9px;
+  border: 1px solid rgb(255 238 190 / 85%);
+  border-radius: 6px;
+  background: linear-gradient(110deg, #f0bd4f 0%, #fff3ca 25%, #f5cc70 52%, #fff0bd 76%, #f0bd4f 100%);
+  background-size: 220% 100%;
+  color: #071b50;
+  font-weight: 850;
+  box-shadow: 0 1px 7px rgb(244 190 74 / 35%), inset 0 1px 0 rgb(255 255 255 / 65%);
+  animation: highlight-shimmer 4s ease-in-out infinite;
+}
+
+.newYear {
+  position: relative;
+  padding: 4px 12px;
+  border-color: #fff6d6;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #edb944 0%, #fff2bb 20%, #f3c457 43%, #fff9df 62%, #e9b23b 82%, #fff0b4 100%);
+  background-size: 260% 100%;
+  font-size: 1.1em;
+  box-shadow: 0 0 9px rgb(255 207 91 / 68%), 0 0 19px rgb(255 207 91 / 32%), inset 0 1px 0 rgb(255 255 255 / 82%);
+  animation: new-year-shine 2.8s ease-in-out infinite;
+}
+
+.newYear::before,
+.newYear::after {
+  position: absolute;
+  color: #fff7d6;
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 0 7px #ffd66c, 0 0 12px #fff0b4;
+  pointer-events: none;
+  animation: side-twinkle 1.7s ease-in-out infinite;
+}
+
+.newYear::before {
+  top: -5px;
+  left: -9px;
+  content: "✦";
+}
+
+.newYear::after {
+  right: -9px;
+  bottom: -4px;
+  content: "✧";
+  animation-delay: .85s;
+}
+
+@keyframes highlight-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes new-year-shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes side-twinkle {
+  0%, 100% { opacity: .55; transform: scale(.75) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(12deg); }
+}
+
 @keyframes notice-scroll {
   to { transform: translateX(-50%); }
 }
@@ -150,4 +215,5 @@
   .viewport { overflow-x: auto; }
   .track { animation: none; }
   .copy { display: none; }
+  .highlight, .newYear, .newYear::before, .newYear::after { animation: none; }
 }

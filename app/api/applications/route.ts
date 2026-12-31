@@ -25,6 +25,12 @@ const campusCourseLevels: Record<string, Record<string, string[]>> = {
   bhopal: {
     embryology: ["B.Sc", "M.Sc", "PG Diploma", "PhD"],
   },
+  vaishali: {
+    embryology: ["B.Sc", "M.Sc", "PG Diploma"],
+  },
+  hazaribagh: {
+    embryology: ["B.Sc", "M.Sc", "PG Diploma"],
+  },
 };
 
 const programmeNames: Record<string, string> = {
@@ -41,6 +47,8 @@ const campusLabels: Record<string, string> = {
   hoshiarpur: "Hoshiarpur (Rayat Bahra Professional University)",
   shimla: "Shimla Hills (Waknaghat) (Bahra University)",
   bhopal: "Bhopal (Scope Global Skills University)",
+  vaishali: "Vaishali (Dr. C.V. Raman University)",
+  hazaribagh: "Hazaribagh (AISECT University)",
 };
 
 function getAdminClient() {
@@ -87,7 +95,7 @@ export async function POST(request: Request) {
   const role = clean(form.get("role"), 30);
   const dob = clean(form.get("dob"), 20);
   const name = clean(form.get("name"), 100);
-  const phone = clean(form.get("phone"), 10);
+  const phone = clean(form.get("phone"), 24).replace(/[^\d+]/g, "");
   const email = clean(form.get("email"), 254).toLowerCase();
   const campus = clean(form.get("campus"), 30);
   const programme = clean(form.get("programme"), 40);
@@ -104,8 +112,8 @@ export async function POST(request: Request) {
   if (age === null || age < 10 || age > 100) {
     return NextResponse.json({ error: "Please enter a valid student date of birth." }, { status: 400 });
   }
-  if (name.length < 2 || !/^[6-9][0-9]{9}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: "Please enter a valid full name, 10-digit mobile number and email address." }, { status: 400 });
+  if (name.length < 2 || !/^\+[1-9][0-9]{6,14}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Please enter a valid full name, international mobile number and email address." }, { status: 400 });
   }
   const allowedLevels = campusCourseLevels[campus]?.[programme];
   if (!allowedLevels || !allowedLevels.includes(course)) {
@@ -125,7 +133,7 @@ export async function POST(request: Request) {
     if (guardianName.length < 2 || !["Parent", "Legal guardian"].includes(guardianRelationship) || !/^[6-9][0-9]{9}$/.test(guardianPhone)) {
       return NextResponse.json({ error: "Because the student is under 18, please enter a parent or guardian's full name, relationship and 10-digit mobile number." }, { status: 400 });
     }
-    if (guardianPhone === phone) {
+    if (`+91${guardianPhone}` === phone) {
       return NextResponse.json({ error: "The parent or guardian's mobile number must be different from the student's mobile number." }, { status: 400 });
     }
     if (!guardianConsent) {

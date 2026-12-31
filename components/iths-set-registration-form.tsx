@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { callingCodes, countryFlag } from "@/lib/country-calling-codes";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./iths-set-page.module.css";
 
@@ -31,6 +32,9 @@ export function IthsSetRegistrationForm() {
   const [role, setRole] = useState("");
   const [dob, setDob] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
+  const [countryId, setCountryId] = useState("IN");
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countryNames, setCountryNames] = useState<Record<string, string>>({});
   const [guardianPhone, setGuardianPhone] = useState("");
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
@@ -42,12 +46,23 @@ export function IthsSetRegistrationForm() {
   const studentUnderEighteen = isUnderEighteen && role === "Student";
   const parentUnderEighteen = isUnderEighteen && role === "Parent or guardian";
   const todayIso = new Date().toISOString().split("T")[0];
+  const selectedCountry = callingCodes.find(([country]) => country === countryId) ?? callingCodes[0];
+  const countryCode = selectedCountry[1];
+  const matchingCountries = callingCodes.filter(([country, code]) => {
+    const query = countrySearch.trim().toLowerCase();
+    return !query || `${countryNames[country] ?? country} ${country} ${code}`.toLowerCase().includes(query);
+  });
+
+  useEffect(() => {
+    const names = new Intl.DisplayNames(["en"], { type: "region" });
+    setCountryNames(Object.fromEntries(callingCodes.map(([country]) => [country, names.of(country) ?? country])));
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity() || submitting) return;
-    if (studentUnderEighteen && guardianPhone === studentPhone) {
+    if (studentUnderEighteen && `+91${guardianPhone}` === `${countryCode}${studentPhone}`) {
       setIsError(true);
       setMessage("The parent or guardian's mobile number must be different from the student's mobile number.");
       return;
@@ -58,7 +73,7 @@ export function IthsSetRegistrationForm() {
     setIsError(false);
 
     const data = new FormData(form);
-    const entries = Object.fromEntries(data.entries());
+    const entries = { ...Object.fromEntries(data.entries()), phone: `${countryCode}${studentPhone}` };
     try {
       const response = await fetch("/api/enquiries", {
         method: "POST",
@@ -76,6 +91,8 @@ export function IthsSetRegistrationForm() {
       setRole("");
       setDob("");
       setStudentPhone("");
+      setCountryId("IN");
+      setCountrySearch("");
       setGuardianPhone("");
       setFormKey(current => current + 1);
       setMessage(
@@ -92,7 +109,7 @@ export function IthsSetRegistrationForm() {
   }
 
   return (
-    <form key={formKey} className={styles.form} onSubmit={handleSubmit}>
+    <form key={formKey} id="iths-set-enquiry-form" className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.formHeader}>
         <h2>Ask about ITHS-SET</h2>
         <p>A counsellor will tell you how to register.</p>
@@ -155,26 +172,49 @@ export function IthsSetRegistrationForm() {
         <label htmlFor="iths-set-phone">
           Mobile number <span className={styles.requiredMark}>*</span>
           <div className={styles.phoneField}>
-            <span className={styles.phonePrefix}>
-              <svg viewBox="0 0 21 15" aria-hidden="true">
-                <path fill="#ff9933" d="M0 0h21v5H0z" />
-                <path fill="#fff" d="M0 5h21v5H0z" />
-                <path fill="#138808" d="M0 10h21v5H0z" />
-                <circle cx="10.5" cy="7.5" r="1.7" fill="none" stroke="#000080" strokeWidth=".6" />
-              </svg>
-              <span>+91</span>
-            </span>
+            <details className={styles.countryPicker} onToggle={event => {
+              if (event.currentTarget.open) event.currentTarget.querySelector<HTMLInputElement>(`.${styles.countrySearch}`)?.focus();
+            }}>
+              <summary aria-label="Choose country calling code">
+                <span>{countryFlag(countryId)} {countryCode}</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <div className={styles.countryList}>
+                <input className={styles.countrySearch} type="search" aria-label="Search countries" placeholder="Search country or calling code" value={countrySearch} onChange={event => setCountrySearch(event.target.value)} onKeyDown={event => {
+                  if (event.key === "Enter" && matchingCountries[0]) {
+                    event.preventDefault();
+                    setCountryId(matchingCountries[0][0]);
+                    setCountrySearch("");
+                    event.currentTarget.closest("details")?.removeAttribute("open");
+                  }
+                  if (event.key === "Escape") {
+                    setCountrySearch("");
+                    event.currentTarget.closest("details")?.removeAttribute("open");
+                  }
+                }} />
+                {matchingCountries.map(([country, code]) => (
+                  <button type="button" key={country} onClick={event => {
+                    setCountryId(country);
+                    setCountrySearch("");
+                    event.currentTarget.closest("details")?.removeAttribute("open");
+                  }}>
+                    {countryFlag(country)} <span>{countryNames[country] ?? country}</span> <small>{code}</small>
+                  </button>
+                ))}
+                {matchingCountries.length === 0 && <span className={styles.countryEmpty}>No matching country</span>}
+              </div>
+            </details>
             <input
               id="iths-set-phone"
               name="phone"
               type="tel"
               inputMode="numeric"
               autoComplete="tel-national"
-              pattern="[6-9][0-9]{9}"
-              maxLength={10}
-              placeholder="10-digit mobile"
+              pattern="[0-9]{6,14}"
+              maxLength={14}
+              placeholder="Mobile number"
               value={studentPhone}
-              onChange={event => setStudentPhone(event.target.value)}
+              onChange={event => setStudentPhone(event.target.value.replace(/\D/g, ""))}
               required
             />
           </div>

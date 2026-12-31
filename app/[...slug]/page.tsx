@@ -1,7 +1,7 @@
 import { SiteIcon } from "@/components/site-icon";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { allRoutePages, departmentProgrammes, navigation, pageDescriptions, type SitePage } from "@/lib/site-map";
 import { campuses, leadership } from "@/lib/site-content";
 import { AdmissionEnquiryForm } from "@/components/enquiry-form";
@@ -38,6 +38,7 @@ import { personByHref } from "@/lib/team-data";
 import { ResearchOverview, ResearchRecordPage } from "@/components/research-page";
 import { isResearchPageAvailable } from "@/lib/research";
 import { navigationPublication } from "@/lib/site-map";
+import { NewPartnerCampusPage } from "@/components/new-partner-campus-page";
 
 type Props = { params: Promise<{ slug: string[] }> };
 const normalizedPath = (slug: string[]) => `/${slug.join("/")}/`;
@@ -54,8 +55,8 @@ function pageCopy(href: string, title: string) {
     "/admissions/courses-after-graduation/": { intro: "Graduates can enquire about M.Sc. and postgraduate diploma routes in specialist health science subjects. The general eligibility guidance names Life Sciences and Allied Health Sciences degrees; exact accepted disciplines depend on the programme.", points: ["M.Sc. and PG Diploma options are listed across selected departments", "Ask admissions to confirm accepted undergraduate subjects and marks"] },
     "/admissions/courses-after-post-graduation/": { intro: "Applicants with a relevant master’s degree can ask about Ph.D. study in the departments that list doctoral pathways. ITHS publishes a general minimum of 55% at master’s level for Ph.D. entry; confirm the research area, supervisor availability, and current admission process.", points: ["Relevant master’s degree", "Published minimum: 55%", "Research topic and supervision availability require confirmation"] },
     "/admissions/how-to-apply/": { intro: "The ITHS admission page describes a five-step journey: submit an enquiry, apply online, upload documents, attend counselling, and confirm the seat by completing the required fee process.", points: ["Start with the course, campus, eligibility, and fee questions", "Use the official application route and submit the documents requested by admissions", "Confirm payment instructions directly with the university"] },
-    "/admissions/scholarships-iths-set/": { intro: "ITHS-SET is an optional scholarship test, not an entrance test. Anyone can take it. Scholarships go up to Rs 1 Lakh, based on the score. Admission does not depend on ITHS-SET.", points: ["Free registration", "Online test with 50 questions in 30 minutes", "Last date to apply: May 2027"] },
-    "/iths-set/": { intro: "ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to Rs 1 Lakh, based on the score. Admission does not depend on ITHS-SET.", points: ["Free registration", "Online", "Last date to apply: May 2027"] },
+    "/admissions/scholarships-iths-set/": { intro: "ITHS-SET is an optional scholarship test, not an entrance test. Anyone can take it. The fee is ₹99. Scholarships go up to ₹1 Lakh, based on the score. Admission does not depend on ITHS-SET.", points: ["Fee ₹99", "Online test with 50 questions in 30 minutes", "Last date to apply: May 2027"] },
+    "/iths-set/": { intro: "ITHS-SET is an optional scholarship test run by ITHS, and anyone can take it. The fee is ₹99. The test is online, with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, based on the score. Admission does not depend on ITHS-SET.", points: ["Fee ₹99", "Online", "Last date to apply: May 2027"] },
     "/admissions/national-scholarship-portal/": { intro: "Students can check whether they qualify for schemes listed on India’s National Scholarship Portal. Scheme rules, application windows, and required documents are set by the relevant government departments and can change each year.", points: ["Review scheme-specific eligibility on the official NSP portal", "Keep identity, income, category, and academic documents ready where applicable", "Contact your university partner’s scholarship office for university procedures"] },
     "/admissions/for-parents/": { intro: "Families can speak with admissions about course fit, entry requirements, campus options, hostel arrangements, costs, and student support. Hostel information is published for selected campuses; ask the partner university to confirm availability and fees for your chosen location.", points: ["Ask for the programme and campus details in writing", "Confirm tuition, hostel, and other charges before enrolment", "Use the admissions helpline: +91 76966 14978"] },
     "/campus-life/": { intro: "ITHS describes campus life as a mix of academic study, laboratory and clinical exposure, collaborative learning, and student support. Its event and blog pages feature induction activities and student-facing academic events.", points: ["Orientation and induction activities", "Laboratory exposure and practical learning", "Student events and campus community"] },
@@ -79,6 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const href = getCourseDestination(normalizedPath(slug));
   if (href.startsWith("/research/") && !isResearchPageAvailable(href, navigationPublication)) notFound();
+  if (["/about/approvals-and-recognition/", "/blog/", "/events/", "/placed-students/", "/wellness-studio/", "/iths-teachers-day-2026-celebration/", "/orientation-cum-induction-programme-2026-iths/"].includes(href)) return { robots: { index: false, follow: true } };
   if (href === "/programs/") return { title: { absolute: "Departments and Courses: B.Sc to PhD | ITHS" }, description: pageDescriptions["/departments/"], alternates: { canonical: "https://ithsedu.in/departments/" } };
   const canonicalTitles: Record<string, string> = {
     "/contact/": "Contact ITHS: Admission Helpline and Campuses",
@@ -106,11 +108,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/departments/cancer-biology/": "Cancer Biology Courses: B.Sc, M.Sc and PhD | ITHS",
     "/departments/molecular-medicine/": "Molecular Medicine Courses: B.Sc, M.Sc, PhD | ITHS",
     "/departments/neuroscience/": "M.Sc and PhD Neuroscience | ITHS",
-    "/campuses/": "ITHS Campuses: Mohali, Hoshiarpur, Shimla, Bhopal",
+    "/campuses/": "ITHS Campuses: Six Locations, Six Partner Universities",
     "/campuses/mohali/": "Mohali: ITHS with Rayat Bahra University",
     "/campuses/hoshiarpur/": "Hoshiarpur: ITHS with Rayat Bahra Professional University",
     "/campuses/shimla-hills/": "Shimla Hills (Waknaghat): ITHS with Bahra University",
     "/campuses/bhopal/": "Bhopal: ITHS with Scope Global Skills University",
+    "/campuses/vaishali/": "Vaishali: ITHS with Dr. C.V. Raman University",
+    "/campuses/hazaribagh/": "Hazaribagh: ITHS with AISECT University",
     "/admissions/": "Admissions 2027-28: How to Apply to ITHS",
     "/admissions/courses-after-12th/": "Courses after Class 12 (PCB): B.Sc at ITHS",
     "/admissions/courses-after-graduation/": "M.Sc and PG Diploma Courses after Graduation | ITHS",
@@ -120,10 +124,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/admissions/important-dates/": "Admissions 2027-28: Important Dates | ITHS",
     "/admissions/for-parents/": "For Parents: Admissions Guide | ITHS",
     "/apply/": "Apply Online for 2027-28 | ITHS",
-    "/iths-set/": "ITHS-SET: Free Scholarship Test | ITHS",
+    "/iths-set/": "ITHS-SET: Scholarship Test, Up to ₹1 Lakh | ITHS",
   };
   const seoDescriptions: Record<string, string> = {
-    "/contact/": "Call or WhatsApp ITHS admissions on +91 76966 14978, Monday to Saturday. Addresses and phone numbers for Mohali, Hoshiarpur, Shimla Hills and Bhopal.",
+    "/contact/": "Contact ITHS admissions by call or WhatsApp, Monday to Saturday, 9 am to 6 pm. Find the address of each of the six ITHS campuses and send an enquiry.",
     "/enquire/": "Send an enquiry to ITHS admissions about courses, eligibility, fees, ITHS-SET scholarships or campuses. An admissions counsellor will call you back.",
     "/faqs/": "Answers to common questions about ITHS: courses, who can apply, entrance tests, ITHS-SET scholarships, who awards the degree, hostels and fees.",
     "/academics/": "Six departments at ITHS, from clinical embryology to neuroscience: the levels each one teaches, the campuses and the university that awards the degree.",
@@ -140,11 +144,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/about/labs/": "Laboratory learning at ITHS: photos of the teaching labs, microscopes and bench work. Facilities differ by campus; ask the campus about your course.",
     "/partnerships/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
     "/partnerships/university-partners/": "ITHS works with six partner universities. At each campus, the partner university awards the degree. See each university, its state and the ITHS campus.",
-    "/campuses/": "ITHS teaches at four campuses with partner universities in Punjab, Himachal Pradesh and Madhya Pradesh. See the courses, address and phone for each.",
+    "/campuses/": "ITHS teaches at six campuses with partner universities in Punjab, Himachal Pradesh, Madhya Pradesh, Bihar and Jharkhand. See each campus.",
     "/campuses/mohali/": "ITHS at Mohali, in collaboration with Rayat Bahra University: courses from B.Sc to PhD in six departments, the address, phone, hostel and how to apply.",
-    "/campuses/hoshiarpur/": "ITHS at Hoshiarpur, with Rayat Bahra Professional University: B.Sc and M.Sc in Clinical Embryology & ART, eligibility, the address, phone and hostel.",
-    "/campuses/shimla-hills/": "ITHS at Waknaghat, Shimla Hills, with Bahra University: courses in Clinical Embryology, Stem Cell and Nutrigenetics, the address, phone and hostel.",
-    "/campuses/bhopal/": "ITHS at Bhopal, in collaboration with Scope Global Skills University: the campus address, phone number, the partner hostel and how to ask about courses.",
+    "/campuses/hoshiarpur/": "ITHS at Hoshiarpur, with Rayat Bahra Professional University: B.Sc and M.Sc in Clinical Embryology & ART, eligibility, the address and the hostel.",
+    "/campuses/shimla-hills/": "ITHS at Waknaghat, Shimla Hills, with Bahra University: courses in Clinical Embryology, Stem Cell and Nutrigenetics, the address and the hostel.",
+    "/campuses/bhopal/": "ITHS at Bhopal, in collaboration with Scope Global Skills University: the campus address, the partner hostel and how to ask about courses.",
+    "/campuses/vaishali/": "Clinical Embryology & ART at Vaishali, Bihar: B.Sc, M.Sc and PG Diploma. ITHS in collaboration with Dr. C.V. Raman University.",
+    "/campuses/hazaribagh/": "Study Clinical Embryology & ART in Jharkhand: B.Sc, M.Sc and PG Diploma at Hazaribagh, ITHS in collaboration with AISECT University.",
     "/admissions/": "Admissions 2027-28 at ITHS: who can apply, five steps, documents and ITHS-SET scholarships up to ₹1 Lakh. No entrance test for B.Sc, M.Sc or PG Diploma.",
     "/admissions/courses-after-12th/": "B.Sc courses after Class 12 with PCB at ITHS: clinical embryology, cancer biology, stem cell, nutrigenetics and molecular medicine. No entrance test.",
     "/admissions/courses-after-graduation/": "M.Sc courses in six departments and PG Diplomas in clinical embryology and nutrigenetics at ITHS. Who can apply, how long each takes, and where.",
@@ -154,7 +160,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "/admissions/important-dates/": "Important dates for ITHS admissions 2027-28. The last date to apply for ITHS-SET is May 2027. Other dates are listed here once ITHS announces them.",
     "/admissions/for-parents/": "A guide for parents: who awards the degree or diploma, hostels and security, fees and scholarships, and how to reach an ITHS admissions counsellor.",
     "/apply/": "Apply online to ITHS for 2027-28. Choose your campus and course, send your details, and an admissions counsellor will contact you about the next steps.",
-    "/iths-set/": "ITHS-SET is a free, optional online scholarship test: 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it. Apply by May 2027.",
+    "/iths-set/": "ITHS-SET is an optional online scholarship test: fee ₹99, 50 questions in 30 minutes, scholarships up to ₹1 Lakh. Anyone can take it.",
   };
   if (canonicalTitles[href]) {
     const title = canonicalTitles[href];
@@ -235,7 +241,6 @@ function EventsOverview() {
 export default async function ContentPage({ params }: Props) {
   const { slug } = await params;
   const href = getCourseDestination(normalizedPath(slug));
-  if (href === "/campuses/vaishali/" || href === "/campuses/hazaribagh/") permanentRedirect("/partnerships/university-partners/");
   if (href === "/about/iths-team/") return <IthsTeamPage />;
   const person = personByHref[href];
   if (person) return <PersonProfilePage person={person} />;
@@ -316,12 +321,12 @@ export default async function ContentPage({ params }: Props) {
         ["/images/notices/Laboratory-Exposure-Session-ITHS-1024x683.webp", "Students exploring laboratory learning"],
         ["/images/notices/New-Batch-at-ITHS-2026.webp", "Students and faculty at orientation"],
       ].map(([src, alt], index) => <div className={`events-hero-photo events-hero-photo-${index + 1}`} key={src}><img src={src} alt={alt} fetchPriority={index === 0 ? "high" : "auto"} /></div>)}
-    </div></div></section> : <section className={`page-banner page-banner-${visualTheme}`}><div className="container page-banner-inner"><div className="page-banner-copy"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>{crumbs.map((crumb, index) => <span key={crumb.href}><b aria-hidden="true">/</b>{index === crumbs.length - 1 ? <span aria-current="page">{crumb.title}</span> : <Link href={crumb.href}>{crumb.title}</Link>}</span>)}</nav><p className="eyebrow eyebrow-light">{siteConfig.name} · Academic community</p><h1>{page.title}</h1><p>{pageDescriptions[href] ?? `Explore ${page.title.toLowerCase()} at ${siteConfig.name}.`}</p></div></div></section>)}
+    </div></div></section> : <section className={`page-banner page-banner-${visualTheme}`}><div className="container page-banner-inner"><div className="page-banner-copy"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>{crumbs.map((crumb, index) => <span key={crumb.href}><b aria-hidden="true">/</b>{index === crumbs.length - 1 ? <span aria-current="page">{crumb.title}</span> : <Link href={crumb.href}>{crumb.title}</Link>}</span>)}</nav><p className="eyebrow eyebrow-light">{siteConfig.name} · Academic community</p><h1>{href === "/campuses/vaishali/" ? "Vaishali: ITHS in collaboration with Dr. C.V. Raman University" : href === "/campuses/hazaribagh/" ? "Hazaribagh: ITHS in collaboration with AISECT University" : page.title}</h1><p>{pageDescriptions[href] ?? `Explore ${page.title.toLowerCase()} at ${siteConfig.name}.`}</p></div></div></section>)}
     <section className={`page-body section-pad ${href === "/events/" ? "page-body-events" : ""} ${href === "/about/leadership/" ? "page-body-leadership" : ""} ${href.startsWith("/partnerships/") ? "page-body-partners" : ""} ${["/campuses/bhopal/", "/campuses/hoshiarpur/", "/campuses/shimla-hills/", "/campuses/mohali/", "/campuses/vaishali/", "/campuses/hazaribagh/"].includes(href) ? "page-body-campus" : ""} ${isCancerBiologyPage ? "page-body-cancer-biology" : ""} ${isCourseLandingPage ? "page-body-molecular-medicine" : ""}`}><div className={`container page-content-layout ${href === "/events/" ? "page-content-events" : href === "/contact/" ? "page-content-contact" : href === "/about/leadership/" ? "page-content-leadership-showcase" : href === "/about/" ? "page-content-leadership" : href.startsWith("/partnerships/") ? "page-content-partners" : ["/campuses/bhopal/", "/campuses/hoshiarpur/", "/campuses/shimla-hills/", "/campuses/mohali/", "/campuses/vaishali/", "/campuses/hazaribagh/"].includes(href) ? "page-content-campus" : isCancerBiologyPage ? "page-content-cancer-biology" : isCourseLandingPage ? "page-content-molecular-medicine" : ""}`}><article className={`page-article ${href === "/contact/" ? "page-article-contact" : ""}`}>
       {!isCancerBiologyPage && !isCourseLandingPage && programmes ? <><p className="eyebrow">Academic department</p><h2>Programmes in {page.title.replace("Department of ", "")}</h2><p>Explore the study options listed for this department. Programme details, eligibility, campus availability, and current admission status can be confirmed with the ITHS admissions team.</p><div className="programme-chip-list">{programmes.map(programme => <span key={programme}>{programme}</span>)}</div><Link className="button button-primary" href="/enquire/">Enquire about this department <span><SiteIcon name="arrowUpRight" /></span></Link></> : null}
 
       {href.startsWith("/programmes/") ? <><p className="eyebrow">Study pathways</p><h2>{href === "/programmes/" ? "Find a programme pathway." : page.title}</h2><p>Explore the programme levels listed for ITHS departments. Detailed curricula, eligibility, duration, fees, and campus availability will be published when confirmed for the 2027-28 admission cycle.</p><ProgrammeDirectory href={href} /></> : null}
-      {isCampusPage && campus ? <CampusDetailFinalPage campusKey={href === "/campuses/mohali/" ? "mohali" : href === "/campuses/hoshiarpur/" ? "hoshiarpur" : href === "/campuses/shimla-hills/" ? "shimla-hills" : "bhopal"} /> : null}
+      {href === "/campuses/vaishali/" ? <NewPartnerCampusPage campus="vaishali" /> : href === "/campuses/hazaribagh/" ? <NewPartnerCampusPage campus="hazaribagh" /> : isCampusPage && campus ? <CampusDetailFinalPage campusKey={href === "/campuses/mohali/" ? "mohali" : href === "/campuses/hoshiarpur/" ? "hoshiarpur" : href === "/campuses/shimla-hills/" ? "shimla-hills" : "bhopal"} /> : null}
       {isCancerBiologyPage ? <CancerBiologyPage /> : null}{isMolecularMedicinePage ? <MolecularMedicinePage /> : null}{isClinicalEmbryologyPage ? <ClinicalEmbryologyPage /> : null}{isNutrigeneticsPage ? <NutrigeneticsPage /> : null}{isStemCellPage ? <StemCellPage /> : null}{isNeurosciencePage ? <NeurosciencePage /> : null}{isBtechPage ? <BtechTissueEngineeringPage /> : null}
       {href === "/about/leadership/" ? <><LeadershipProfiles variant="showcase" /><MentorsSection /></> : null}
       {href === "/partnerships/" || href === "/partnerships/university-partners/" ? <UniversityPartnersSection /> : null}
@@ -342,7 +347,6 @@ export default async function ContentPage({ params }: Props) {
               ? "We want every student who dreams of a career in healthcare to have the chance to grow in it. Fields like cancer biology, embryology and stem cell science are shaping the future of medicine, and India needs well-trained young scientists to lead them. That is why we offer scholarships of up to ₹1 Lakh through ITHS-SET: so that talent, and not financial limits, decides who gets to learn."
               : "Our aim is to help students move from classroom learning to real laboratory practice. We hope you will work hard, stay curious and use this opportunity to build a meaningful career. We are proud to support deserving students with scholarships of up to ₹1 Lakh through ITHS-SET, and our team will stand by you at every step of your journey with ITHS."}</p>
             <p><strong>Signed:</strong> {leader.name}, {leader.badge}, ITHS</p>
-            {leader.stats && <dl className="leader-message-stats">{leader.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
             <Link className="leader-message-profile-link" href={leader.profileHref}>Read the full profile <span aria-hidden="true"><SiteIcon name="arrowRight" /></span></Link>
           </div>
         </div>
@@ -356,8 +360,8 @@ export default async function ContentPage({ params }: Props) {
       {href === "/contact/" ? <div className="contact-intro-form"><div className="contact-left-column"><div className="contact-intro-copy"><p className="eyebrow">Contact ITHS</p><h2>Contact admissions and explore our campuses.</h2><p>For programme, eligibility, fee, and campus questions, contact the admissions team or send an enquiry with your preferred course and location.</p><div className="contact-direct-lines"><a href="tel:+917696614978">Call admissions: +91 76966 14978</a><a href={admissionsGmailHref} target="_blank" rel="noopener noreferrer">{siteConfig.admissionsEmail}</a></div></div><div className="contact-campus-section"><p className="eyebrow">Our locations</p><h2>Explore our campuses.</h2><ContactDetails /></div></div><div id="admissions" className="contact-enquiry-section"><div><p className="eyebrow">Admissions enquiry</p><h2>How can we help?</h2><p>Share your details and preferred programme and campus.</p></div><AdmissionEnquiryForm /><p className="form-disclosure">Your enquiry is saved in ITHS records. For urgent help, call <a href="tel:+917696614978">+91 76966 14978</a>.</p></div></div> : null}
       {href === "/enquire/" ? <><p className="eyebrow">Admissions enquiry</p><h2>Tell us what you’re looking for.</h2><p>Share your contact details, programme, study level, and preferred campus so you can ask about eligibility, availability, or fees.</p><AdmissionEnquiryForm /><p className="form-disclosure">Your enquiry is saved in ITHS records. For urgent help, call <a href="tel:+917696614978">+91 76966 14978</a>.</p></> : null}
       {href === "/apply/" ? <><p className="eyebrow">Admissions · 2027-28</p><ApplicationPreviewForm /></> : null}
-      {href === "/iths-set/" ? <><p className="eyebrow">Scholarship test</p><h2>ITHS-SET: a scholarship test, not an entrance test</h2><p>ITHS-SET is optional, and anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to Rs 1 Lakh, based on your score. Admission does not depend on ITHS-SET.</p><p>Last date to apply: May 2027. For registration, call +91 76966 14978 or email admissions@ithsedu.in.</p><div id="register" className="registration-anchor"><IthsSetPreviewForm /></div></> : null}
-      {href === "/admissions/scholarships-iths-set/" ? <><p className="eyebrow">Scholarship information</p><h2>Scholarships through ITHS-SET</h2><p>ITHS-SET is an optional scholarship test, not an entrance test. Anyone can take it. It is free and online, with 50 questions in 30 minutes. Scholarships go up to Rs 1 Lakh, based on your score. Admission does not depend on ITHS-SET.</p><p>Last date to apply: May 2027.</p><Link className="button button-primary" href="/iths-set/">About ITHS-SET <span><SiteIcon name="arrowUpRight" /></span></Link></> : null}
+      {href === "/iths-set/" ? <><p className="eyebrow">Scholarship test</p><h2>ITHS-SET: a scholarship test, not an entrance test</h2><p>ITHS-SET is optional, and anyone can take it. The fee is ₹99. The test is online, with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, based on your score. Admission does not depend on ITHS-SET.</p><p>Last date to apply: May 2027. For registration, call +91 76966 14978 or email admissions@ithsedu.in.</p><div id="register" className="registration-anchor"><IthsSetPreviewForm /></div></> : null}
+      {href === "/admissions/scholarships-iths-set/" ? <><p className="eyebrow">Scholarship information</p><h2>Scholarships through ITHS-SET</h2><p>ITHS-SET is an optional scholarship test, not an entrance test. Anyone can take it. The fee is ₹99. The test is online, with 50 questions in 30 minutes. Scholarships go up to ₹1 Lakh, based on your score. Admission does not depend on ITHS-SET.</p><p>Last date to apply: May 2027.</p><Link className="button button-primary" href="/iths-set/">About ITHS-SET <span><SiteIcon name="arrowUpRight" /></span></Link></> : null}
       {href === "/admissions/how-to-apply/" ? <><p className="eyebrow">Admissions process</p><h2>Four steps to get started.</h2><div className="process-grid">{[["01", "Explore programmes", "Choose a subject and pathway."], ["02", "Check requirements", "Review eligibility and campus details with ITHS."], ["03", "Apply or enquire", "Use the application preview or contact admissions."], ["04", "Follow up", "ITHS will share next steps when the application process is confirmed."]].map(step => <article key={step[0]}><span>{step[0]}</span><h3>{step[1]}</h3><p>{step[2]}</p></article>)}</div><Link className="button button-primary" href="/apply/">Start application preview <span><SiteIcon name="arrowUpRight" /></span></Link></> : null}
       {isConfirmedPending && !programmes && !isCampusPage ? <><p className="eyebrow">Information update</p><h2>Details will be added as they are confirmed.</h2><p>This page is included in the ITHS website structure. The relevant records, approved content, or confirmation are pending. We’ll publish them here when ITHS provides verified information.</p><div className="content-notice"><strong>Content pending from ITHS</strong><p>For research records, publications, patents, projects, and collaborators, information will be published once verified. Partnerships and collaborators will be presented when a signed MoU is on file.</p></div></> : null}
       {!programmes && !isDirectory && !isCampusPage && !isCancerBiologyPage && !isCourseLandingPage && !leader && href !== "/events/" && href !== "/placed-students/" && href !== "/about/faculty/" && !["/contact/", "/enquire/", "/apply/", "/iths-set/", "/admissions/scholarships-iths-set/", "/admissions/how-to-apply/"].includes(href) && !isConfirmedPending ? <><p className="eyebrow">ITHS · Information</p><h2>{page.title}</h2><p>{pageCopy(href, page.title).intro}</p><ul className="profile-credentials">{pageCopy(href, page.title).points.map(point => <li key={point}>{point}</li>)}</ul>{page.status && <div className="content-notice"><strong>{page.status}</strong><p>Contact ITHS to confirm current details for this page.</p></div>}</> : null}
