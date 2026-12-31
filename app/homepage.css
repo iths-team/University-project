@@ -2042,7 +2042,7 @@ body:has([data-notice-dock]) {
 
 .home-scholarship-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(32px, 5vw, 76px);
   align-items: center;
 }
@@ -2145,7 +2145,7 @@ body:has([data-notice-dock]) {
   position: relative;
   min-width: 0;
   width: 100%;
-  aspect-ratio: 1.7;
+  aspect-ratio: 18 / 25;
 }
 
 .home-scholarship-photo {
@@ -2154,13 +2154,8 @@ body:has([data-notice-dock]) {
 }
 
 @media (max-width: 1080px) {
-  .home-scholarship-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-
   .home-scholarship-visual {
-    max-width: 620px;
+    max-width: none;
     justify-self: center;
   }
 
@@ -5028,6 +5023,10 @@ body:has([data-notice-dock]) .site-footer {
   .home-life-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .home-scholarship-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-about {
