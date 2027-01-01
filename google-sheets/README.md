@@ -1,18 +1,20 @@
 # Google Sheets enquiry sync
 
-The website keeps saving enquiries to Supabase. When configured, it also appends each new enquiry to the spreadsheet's `Enquiries` tab.
+The website continues to save submissions to Supabase and also sends each new submission to the configured Google Apps Script web app.
 
-## Set up the spreadsheet endpoint
+## Apps Script contract
 
-1. In the spreadsheet, rename the `Sheet1` tab to `Enquiries`. Keep the existing 17 headers in row 1.
-2. Open **Extensions → Apps Script**, replace the editor contents with [`Code.gs`](./Code.gs), and save.
-3. In Apps Script, open **Project Settings → Script Properties** and add `WEBHOOK_SECRET` with a long random value. Keep this value private.
-4. Choose **Deploy → New deployment → Web app**. Set **Execute as** to your account and **Who has access** to **Anyone**, then deploy and approve Google's requested spreadsheet access. Copy the Web app URL.
-5. Add these server-side environment variables to the website's Vercel project (and `.env.local` for local development):
-   - `GOOGLE_SHEETS_WEBHOOK_URL`: the Web app URL
-   - `GOOGLE_SHEETS_WEBHOOK_SECRET`: the same private value set in Script Properties
-6. Redeploy the website after adding the Vercel variables.
+The deployed Apps Script accepts `formType: "admission"` or `formType: "enquiry"`. The website maps its `admissions` forms to `admission`; `contact` and `iths_set` submissions go to `enquiry`.
 
-The web app must be publicly reachable so Vercel can call it. The shared secret is checked by Apps Script before any row is appended. Do not put either value in a `NEXT_PUBLIC_` variable or commit them to Git.
+Apps Script creates the `Admission Applications` and `Enquiries` tabs when needed. It creates headers from the submitted fields and adds newly introduced fields as columns.
 
-Rows follow the spreadsheet headers from `Submitted At` through `Source Page`. Existing enquiries are not backfilled; this sync applies to new submissions after setup.
+## Environment variables
+
+Set these server-side values in Vercel and in `.env.local` for local development:
+
+- `GOOGLE_SHEETS_WEBHOOK_URL`: the Apps Script web app `/exec` URL.
+- `GOOGLE_SHEETS_SECRET`: the same secret configured in the deployed Apps Script.
+
+The code accepts the legacy `GOOGLE_SHEETS_WEBHOOK_SECRET` name as a fallback. Never use a `NEXT_PUBLIC_` prefix or commit the secret. The `secret` in this repository's `Code.gs` is a placeholder; keep the real value only in the Apps Script project.
+
+After changing Vercel variables or website code, redeploy the Vercel project. New submissions are synced; existing records are not backfilled.

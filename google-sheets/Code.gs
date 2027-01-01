@@ -1,58 +1,94 @@
-const SPREADSHEET_ID = "1--kefA_wNjgbAqvV51FHGXSkMj4BqmyYtNXs-IKsbEA";
-const SHEET_NAME = "Enquiries";
+// Sanitized local reference for the deployed Apps Script. Keep the real secret
+// only in the Google Apps Script editor; never commit it to this repository.
+const CONFIG = {
+  spreadsheetId: "1fr2sanyN3hygcaPpI-4mITMRhLle69_DhIYnGY_3L-c",
+  secret: "REPLACE_WITH_THE_APPS_SCRIPT_SECRET",
+
+  sheets: {
+    admission: "Admission Applications",
+    enquiry: "Enquiries",
+  },
+};
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
+
   try {
-    const payload = JSON.parse(e.postData.contents || "{}");
-    const expectedSecret = PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET");
-    if (!expectedSecret || payload.secret !== expectedSecret) {
-      return jsonResponse({ ok: false, error: "Unauthorized" });
+    lock.waitLock(15000);
+
+    const data = JSON.parse(e.postData.contents || "{}");
+
+    if (data.secret !== CONFIG.secret) {
+      throw new Error("Unauthorized request");
     }
 
-    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
-    if (!sheet) throw new Error("Target sheet tab was not found");
-
-    const row = [
-      new Date().toISOString(),
-      payload.formType || "",
-      payload.name || "",
-      payload.role || "",
-      payload.age ?? "",
-      payload.phone || "",
-      payload.email || "",
-      payload.programme || "",
-      payload.campus || "",
-      payload.courseOrCity || "",
-      payload.message || "",
-      payload.callConsent ? "Yes" : "No",
-      payload.whatsappConsent ? "Yes" : "No",
-      payload.guardianName || "",
-      payload.guardianRelation || "",
-      payload.guardianMobile || "",
-      payload.sourcePage || "",
-    ].map(safeCellValue);
-
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
-      sheet.appendRow(row);
-    } finally {
-      lock.releaseLock();
+    const sheetName = CONFIG.sheets[data.formType];
+    if (!sheetName) {
+      throw new Error("Invalid form type");
     }
-    return jsonResponse({ ok: true });
+
+    const ss = SpreadsheetApp.openById(CONFIG.spreadsheetId);
+    let sheet = ss.getSheetByName(sheetName);
+    if (!sheet) {
+      sheet = ss.insertSheet(sheetName);
+    }
+
+    const fields = Object.fromEntries(
+      Object.entries(data).filter(([key]) => !["secret", "formType"].includes(key)),
+    );
+
+    if (Object.keys(fields).length === 0) {
+      throw new Error("No form data received");
+    }
+
+    const requiredHeaders = ["Submission ID", "Timestamp", ...Object.keys(fields)];
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(requiredHeaders);
+      sheet.setFrozenRows(1);
+    } else {
+      const existingHeaders = sheet
+        .getRange(1, 1, 1, sheet.getLastColumn())
+        .getValues()[0];
+
+      const missingHeaders = requiredHeaders.filter(
+        (header) => !existingHeaders.includes(header),
+      );
+
+      if (missingHeaders.length > 0) {
+        sheet.getRange(
+          1,
+          existingHeaders.length + 1,
+          1,
+          missingHeaders.length,
+        ).setValues([missingHeaders]);
+      }
+    }
+
+    const headers = sheet
+      .getRange(1, 1, 1, sheet.getLastColumn())
+      .getValues()[0];
+
+    const row = headers.map((header) => {
+      if (header === "Submission ID") return Utilities.getUuid();
+      if (header === "Timestamp") return new Date();
+      return fields[header] ?? "";
+    });
+
+    sheet.appendRow(row);
+    return response({ success: true, message: "Submission received" });
   } catch (error) {
-    console.error("Enquiry sheet append failed", error);
-    return jsonResponse({ ok: false, error: "Could not save enquiry" });
+    return response({
+      success: false,
+      message: error instanceof Error ? error.message : "Could not save submission",
+    });
+  } finally {
+    if (lock.hasLock()) lock.releaseLock();
   }
 }
 
-function safeCellValue(value) {
-  if (value === null || value === undefined) return "";
-  const text = String(value);
-  return /^[=+@\-]/.test(text) ? "'" + text : text;
-}
-
-function jsonResponse(value) {
-  return ContentService.createTextOutput(JSON.stringify(value))
+function response(data) {
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
 }

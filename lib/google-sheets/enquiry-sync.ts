@@ -22,7 +22,8 @@ type SheetEnquiry = {
 /** Best effort mirror: Supabase remains the primary enquiry store. */
 export async function syncEnquiryToGoogleSheet(enquiry: SheetEnquiry) {
   const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
-  const secret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET?.trim();
+  const secret = process.env.GOOGLE_SHEETS_SECRET?.trim()
+    || process.env.GOOGLE_SHEETS_WEBHOOK_SECRET?.trim();
   if (!url || !secret) return;
 
   // Apps Script accepts only "admission" and "enquiry" as form types.
