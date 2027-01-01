@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendAdmissionsNotification } from "@/lib/email-notifications";
+import { syncEnquiryToGoogleSheet } from "@/lib/google-sheets/enquiry-sync";
 import { getEnquiryWriteClient, insertEnquiryRecord } from "@/lib/supabase/enquiries";
 
 export const runtime = "nodejs";
@@ -119,6 +120,25 @@ export async function POST(request: Request) {
     console.error("Supabase enquiry insert failed:", error.code, error.message);
     return NextResponse.json({ error: "We could not save your enquiry. Please try again." }, { status: 500 });
   }
+
+  await syncEnquiryToGoogleSheet({
+    formType,
+    name: enquiry.name,
+    role: enquiry.role,
+    age: Number.isInteger(age) && age > 0 ? age : null,
+    phone: enquiry.phone,
+    email: enquiry.email,
+    programme: enquiry.programme,
+    campus: enquiry.campus,
+    courseOrCity: [enquiry.level, enquiry.city].filter(Boolean).join(" / "),
+    message: enquiry.message,
+    callConsent: body.consent === "on" || body.consent === true,
+    whatsappConsent: body.whatsappConsent === "on" || body.whatsappConsent === true,
+    guardianName: enquiry.guardianName,
+    guardianRelation: guardianRelationship,
+    guardianMobile: enquiry.guardianPhone,
+    sourcePage: pageUrl,
+  });
 
   const displayType = formType === "iths_set" ? "ITHS-SET enquiry" : `${formType} enquiry`;
   await sendAdmissionsNotification({
