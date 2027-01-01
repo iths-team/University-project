@@ -419,7 +419,7 @@ export function SiteHeader() {
                   const cardCount = group.label === "Life at ITHS"
                     ? (group.items?.length ?? 0)
                     : (group.columns ? group.columns.flatMap(column => column.items) : (group.items ?? [])).filter(item => item.href !== group.href).length;
-                  const isCompactSplit = !group.columns && cardCount > 0 && cardCount <= 2;
+                  const isCompactSplit = !group.columns && cardCount > 0 && cardCount <= 2 && !["Life at ITHS", "Resources"].includes(group.label);
                   const directRouteActive = navigation.some(item => item.direct && isPathActive(pathname, item.href));
                   const isGroupActive = isPathActive(pathname, group.href) || (!directRouteActive && (group.items?.some(item => isPathActive(pathname, item.href)) || group.columns?.some(column => column.items.some(item => isPathActive(pathname, item.href)))));
                   return group.direct ? <Link className={`direct-nav-link${isPathActive(pathname, group.href) ? " is-active" : ""}`} href={group.href} key={group.label} aria-current={isPathActive(pathname, group.href) ? "page" : undefined} onClick={() => setMobileOpen(false)}>{group.label}</Link> : <div className={`nav-dropdown${openMenu === group.label ? " menu-open" : ""}${group.label === "News" ? " nav-dropdown-align-right" : ""}`} key={group.label} onBlur={event => { if (!mobileOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMenu(current => current === group.label ? null : current); }}>
